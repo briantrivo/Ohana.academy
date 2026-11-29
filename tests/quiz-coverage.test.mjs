@@ -46,7 +46,6 @@ test("every chapter across all seeded courses has a valid end-of-chapter review 
     "course-ohana-ai-membership-hub",
     "course-ohana-ai-academy",
     "course-ai-agent-automation",
-    "course-ohana-internal-onboarding",
     "course-ohana-career-partner",
     "course-free-ai-starter",
   ];
@@ -90,6 +89,6 @@ test("every chapter across all seeded courses has a valid end-of-chapter review 
     }
   }
 
-  assert.equal(chapterCount, 16);
-  assert.ok(seenQuestionIds.size >= 36);
+  assert.equal(chapterCount, 15);
+  assert.ok(seenQuestionIds.size >= 34);
 });

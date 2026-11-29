@@ -810,92 +810,6 @@ export const INITIAL_COURSES: Course[] = [
     ],
   },
   {
-    id: "course-ohana-internal-onboarding",
-    slug: "van-hoa-va-he-sinh-thai-astronixa-ohana",
-    title: "[Nội Bộ] Văn Hóa & Hệ Sinh Thái Astronixa Ohana — One Universe, One Family",
-    subtitle:
-      "Chương trình đào tạo hội nhập bắt buộc dành cho Nhân sự, Quản lý và Đối tác phát triển thị trường trên toàn quốc của Ohana.",
-    category: "Đào Tạo Nội Bộ Ohana",
-    accessType: "internal",
-    price: 0,
-    thumbnail: "/ohana/ohana_community_standee.jpg",
-    instructor: {
-      name: "Ban Điều Hành Astronixa Ohana",
-      role: "Học Viện Đào Tạo Nội Bộ",
-      avatar: "/ohana/astronixa_logo.jpg",
-    },
-    level: "Nội bộ Bắt buộc",
-    totalDuration: "3 giờ 30 phút",
-    studentsCount: 640,
-    rating: 5.0,
-    badge: "Đào Tạo Nội Bộ",
-    internalPasscode: "OHANA-NOIBO-2026",
-    highlights: [
-      "Tầm nhìn chiến lược Hệ sinh thái Ohana Super App & văn hóa Một Vũ Trụ - Một Gia Đình",
-      "Quy chuẩn tác phong, nhận diện thương hiệu và quy tắc truyền thông chuẩn Ohana Career",
-      "Bài kiểm tra chuẩn hóa hội nhập & Cấp chứng nhận Nhân sự / Đối tác chính thức",
-    ],
-    certificateIssuer: "Ban Nhân Sự & Đào Tạo — Công Ty TNHH Astronixa",
-    createdAt: "2026-10-25T00:00:00.000Z",
-    chapters: [
-      {
-        id: "ch-in-1",
-        title: "Phần 1: Tầm Nhìn, Sứ Mệnh & Hệ Sinh Thái Sản Phẩm Ohana",
-        lessons: [
-          {
-            id: "les-in-1",
-            title: "Bài 1: Triết lý 'One Universe - One Family' & Tổng quan Ohana Super App",
-            duration: "25:00",
-            videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
-            summary:
-              "Hiểu sâu về giá trị cốt lõi, hệ sinh thái kết nối cộng đồng, thương mại và giáo dục công nghệ của Astronixa Ohana.",
-          },
-          {
-            id: "les-in-2",
-            title: "Bài 2: Quy chuẩn hình ảnh & Văn hóa giao tiếp chuyên nghiệp cùng khách hàng",
-            duration: "29:30",
-            videoUrl: "https://vimeo.com/76979871",
-            summary:
-              "Hướng dẫn sử dụng bộ nhận diện thương hiệu, hình ảnh sự kiện và chuẩn mực tư vấn tận tâm của người Ohana.",
-          },
-          {
-            id: "les-in-3",
-            title: "Bài 3: Kiểm tra Hội nhập Nội bộ Ohana (Cấp chứng nhận hoàn thành)",
-            duration: "10:00",
-            videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
-            summary: "Hoàn thành bài kiểm tra để ghi nhận hoàn tất chương trình Onboarding trên hệ thống.",
-            quiz: [
-              {
-                id: "q-in-1",
-                question: "Khẩu hiệu cốt lõi thể hiện tinh thần gắn kết của hệ sinh thái Astronixa Ohana là gì?",
-                options: [
-                  "Đi nhanh một mình",
-                  "One Universe — One Family (Một Vũ Trụ — Một Gia Đình)",
-                  "Chỉ tập trung bán hàng ngắn hạn",
-                  "Mỗi cá nhân một quy trình riêng",
-                ],
-                correctIndex: 1,
-                explanation: "One Universe — One Family là kim chỉ nam gắn kết đội ngũ và cộng đồng Ohana trên toàn quốc.",
-              },
-              {
-                id: "q-in-2",
-                question: "Khi chia sẻ thông tin khóa học hoặc chính sách tới khách hàng, nhân sự Ohana cần tuân thủ điều gì?",
-                options: [
-                  "Tự ý thay đổi mức học phí và cam kết ngoài quy định",
-                  "Sử dụng đúng tài liệu chuẩn, minh bạch thông tin tài khoản Công ty TNHH Astronixa",
-                  "Sử dụng tài khoản cá nhân không rõ nguồn gốc để thu học phí công ty",
-                  "Không cần hỗ trợ học viên sau khi đăng ký",
-                ],
-                correctIndex: 1,
-                explanation: "Sự minh bạch, chuẩn xác và đồng hành trọn đời cùng học viên là uy tín sống còn của Ohana.",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
     id: "course-ohana-career-partner",
     slug: "quy-trinh-phat-trien-thi-truong-ohana-career",
     title: "SALE & NETWORK - ĐÀO TẠO XÂY HỆ THỐNG BÁN HÀNG SẢN PHẨM SỐ OHANA",
@@ -1687,16 +1601,11 @@ export function createInitialDatabase(): LMSDatabase {
       "user-student": ["course-free-ai-starter"],
       "user-internal": [
         "course-free-ai-starter",
-        "course-ohana-internal-onboarding",
         "course-ohana-career-partner",
       ],
       "user-admin": INITIAL_COURSES.map((c) => c.id),
     },
-    progress: {
-      "user-internal": {
-        "course-ohana-internal-onboarding": ["les-in-1"],
-      },
-    },
+    progress: {},
     quizScores: {},
   };
 }
