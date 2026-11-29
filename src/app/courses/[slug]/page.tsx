@@ -150,7 +150,7 @@ export default function CourseDetailPage() {
                   {course.title}
                 </h1>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                   {course.subtitle}
                 </p>
 
