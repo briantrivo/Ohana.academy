@@ -24,6 +24,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { CourseResourcesSection } from "@/components/CourseResourcesSection";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
 import { isCourseInMembership } from "@/lib/membership";
@@ -563,6 +564,12 @@ export default function LearnCoursePage() {
                     )}
                   </div>
                 )}
+
+                <CourseResourcesSection
+                  course={course}
+                  unlocked={unlocked}
+                  showWhenEmpty={course.id === "course-ai-agent-automation"}
+                />
 
                 {/* Quiz Section if available */}
                 {activeLesson.quiz && activeLesson.quiz.length > 0 && (

@@ -77,6 +77,8 @@ export async function POST(req: NextRequest) {
         body.accessType === "membership"
           ? true
           : Boolean(body.includedInMembership),
+      resources:
+        body.resources !== undefined ? body.resources : existingCourse?.resources,
       chapters: body.chapters || [],
       createdAt: body.createdAt || new Date().toISOString(),
     };

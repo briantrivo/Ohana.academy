@@ -10,6 +10,14 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface CourseResource {
+  title: string;
+  url: string;
+  fileName?: string;
+  fileSize?: number;
+  uploadedAt?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -18,13 +26,7 @@ export interface Lesson {
   isFreePreview?: boolean;
   publishedAt?: string;
   summary: string;
-  resources?: {
-    title: string;
-    url: string;
-    fileName?: string;
-    fileSize?: number;
-    uploadedAt?: string;
-  }[];
+  resources?: CourseResource[];
   quiz?: QuizQuestion[];
 }
 
@@ -68,6 +70,7 @@ export interface Course {
   certificateImage?: string;
   internalPasscode?: string;
   includedInMembership?: boolean;
+  resources?: CourseResource[];
   chapters: Chapter[];
   createdAt: string;
 }

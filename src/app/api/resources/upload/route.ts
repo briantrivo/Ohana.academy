@@ -112,28 +112,35 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let targetLessonFound = false;
-    for (const chapter of course.chapters) {
-      const lesson = chapter.lessons.find((l) => l.id === lessonId);
-      if (lesson) {
-        if (!lesson.resources) lesson.resources = [];
-        lesson.resources.push({
-          title,
-          url: resourceUrl,
-          ...(fileName ? { fileName } : {}),
-          ...(fileSize ? { fileSize } : {}),
-          uploadedAt: new Date().toISOString(),
-        });
-        targetLessonFound = true;
-        break;
-      }
-    }
+    const newResource = {
+      title,
+      url: resourceUrl,
+      ...(fileName ? { fileName } : {}),
+      ...(fileSize ? { fileSize } : {}),
+      uploadedAt: new Date().toISOString(),
+    };
 
-    if (!targetLessonFound) {
-      return NextResponse.json(
-        { error: "Không tìm thấy bài giảng để đính kèm tài liệu." },
-        { status: 404 }
-      );
+    if (!lessonId || lessonId === "__course__") {
+      if (!course.resources) course.resources = [];
+      course.resources.push(newResource);
+    } else {
+      let targetLessonFound = false;
+      for (const chapter of course.chapters) {
+        const lesson = chapter.lessons.find((l) => l.id === lessonId);
+        if (lesson) {
+          if (!lesson.resources) lesson.resources = [];
+          lesson.resources.push(newResource);
+          targetLessonFound = true;
+          break;
+        }
+      }
+
+      if (!targetLessonFound) {
+        return NextResponse.json(
+          { error: "Không tìm thấy bài giảng để đính kèm tài liệu." },
+          { status: 404 }
+        );
+      }
     }
 
     await writeServerDb(db);
@@ -168,7 +175,7 @@ export async function DELETE(req: NextRequest) {
     const indexStr = searchParams.get("index");
     const index = indexStr !== null ? Number(indexStr) : -1;
 
-    if (!courseId || !lessonId || Number.isNaN(index) || index < 0) {
+    if (!courseId || Number.isNaN(index) || index < 0) {
       return NextResponse.json(
         { error: "Thiếu thông tin tài liệu cần xóa." },
         { status: 400 }
@@ -181,32 +188,49 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Không tìm thấy khóa học." }, { status: 404 });
     }
 
+    const cleanupStoredFile = async (removed?: { url?: string }) => {
+      if (removed?.url?.startsWith("/api/resources/file/")) {
+        const storedName = decodeURIComponent(
+          removed.url.replace("/api/resources/file/", "")
+        );
+        const safeBase = path.basename(storedName);
+        if (isSupabaseConfigured()) {
+          const sb = getSupabaseAdmin();
+          if (sb) {
+            await sb.storage
+              .from(SUPABASE_RESOURCES_BUCKET)
+              .remove([safeBase])
+              .catch(() => {});
+          }
+        } else {
+          const filePath = path.join(resolveUploadsDir(), safeBase);
+          if (fs.existsSync(filePath)) {
+            try {
+              fs.unlinkSync(filePath);
+            } catch {}
+          }
+        }
+      }
+    };
+
+    if (!lessonId || lessonId === "__course__") {
+      if (course.resources && course.resources[index]) {
+        const [removed] = course.resources.splice(index, 1);
+        await cleanupStoredFile(removed);
+        await writeServerDb(db);
+        return NextResponse.json({
+          success: true,
+          db: buildClientStateView(db, authUser),
+        });
+      }
+      return NextResponse.json({ error: "Không tìm thấy tài liệu." }, { status: 404 });
+    }
+
     for (const chapter of course.chapters) {
       const lesson = chapter.lessons.find((l) => l.id === lessonId);
       if (lesson && lesson.resources && lesson.resources[index]) {
         const [removed] = lesson.resources.splice(index, 1);
-        if (removed?.url?.startsWith("/api/resources/file/")) {
-          const storedName = decodeURIComponent(
-            removed.url.replace("/api/resources/file/", "")
-          );
-          const safeBase = path.basename(storedName);
-          if (isSupabaseConfigured()) {
-            const sb = getSupabaseAdmin();
-            if (sb) {
-              await sb.storage
-                .from(SUPABASE_RESOURCES_BUCKET)
-                .remove([safeBase])
-                .catch(() => {});
-            }
-          } else {
-            const filePath = path.join(resolveUploadsDir(), safeBase);
-            if (fs.existsSync(filePath)) {
-              try {
-                fs.unlinkSync(filePath);
-              } catch {}
-            }
-          }
-        }
+        await cleanupStoredFile(removed);
         await writeServerDb(db);
         return NextResponse.json({
           success: true,

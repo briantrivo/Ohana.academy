@@ -9,6 +9,7 @@ import {
   signToken,
   verifyToken,
 } from "@/lib/auth-crypto";
+import { canAccessCourseWithMembership } from "@/lib/membership";
 import { readServerDb } from "@/lib/server-db";
 import { LMSDatabase, UserProfile, UserRecord } from "@/types/lms";
 
@@ -93,6 +94,24 @@ export function buildClientStateView(
   const safeCourses = db.courses.map((c) => {
     if (isAdmin) return c;
     const { internalPasscode: _hidden, ...rest } = c;
+    const canAccess =
+      c.accessType === "free" ||
+      Boolean(
+        authUser &&
+          uid &&
+          canAccessCourseWithMembership(
+            c,
+            authUser,
+            db.enrollments[uid] || [],
+            db.subscriptions?.[uid]
+          )
+      );
+    if (!canAccess && rest.resources && rest.resources.length > 0) {
+      return {
+        ...rest,
+        resources: rest.resources.map((r) => ({ ...r, url: "" })),
+      };
+    }
     return rest;
   });
 

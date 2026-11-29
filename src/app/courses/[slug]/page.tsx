@@ -28,6 +28,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { CourseResourcesSection } from "@/components/CourseResourcesSection";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
 import { formatVND } from "@/lib/video";
@@ -499,6 +500,12 @@ export default function CourseDetailPage() {
                   })}
                 </div>
               </div>
+
+              <CourseResourcesSection
+                course={course}
+                unlocked={unlocked}
+                showWhenEmpty={course.id === "course-ai-agent-automation"}
+              />
 
               {course.gallery && course.gallery.length > 0 && (
                 <div className="space-y-4">

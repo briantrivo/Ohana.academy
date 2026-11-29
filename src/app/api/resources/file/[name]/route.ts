@@ -41,6 +41,28 @@ export async function GET(
   let authorized = authUser?.role === "admin";
   if (!authorized) {
     for (const course of db.courses) {
+      const hasCourseFile = (course.resources || []).some(
+        (r) => r.url === targetUrl
+      );
+      if (hasCourseFile) {
+        if (course.accessType === "free") {
+          authorized = true;
+          break;
+        }
+        if (
+          authUser &&
+          canAccessCourseWithMembership(
+            course,
+            authUser,
+            db.enrollments[authUser.id] || [],
+            db.subscriptions?.[authUser.id]
+          )
+        ) {
+          authorized = true;
+          break;
+        }
+      }
+
       for (const ch of course.chapters) {
         for (const les of ch.lessons) {
           const hasThisFile = (les.resources || []).some(

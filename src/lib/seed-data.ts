@@ -565,7 +565,7 @@ export const INITIAL_COURSES: Course[] = [
       avatar: "/ohana/astronixa_logo.jpg",
     },
     level: "Thực chiến ứng dụng",
-    totalDuration: "2 Buổi Online + Bộ 5 AI Agent",
+    totalDuration: "3 Buổi Online + Bộ 5 AI Agent",
     studentsCount: 312,
     rating: 4.9,
     badge: "Best Seller • Tặng 5 AI Agent",
@@ -601,20 +601,29 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://www.youtube.com/watch?v=F4Zu5ZZAG7I",
             summary:
               "Xây dựng trợ lý AI chuyên trách xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ và lập báo cáo.",
+          },
+          {
+            id: "les-ag-3",
+            title:
+              "Thực Chiến Antigravity & 3 AI Agent Tự Tạo Content, Banner, Video Đa Kênh",
+            duration: "21:44",
+            videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw",
+            summary:
+              "Hướng dẫn thực chiến triển khai Google Antigravity kết hợp 3 AI Agent tự động sản xuất nội dung, thiết kế banner và dựng video quảng bá đa nền tảng.",
             quiz: [
               {
                 id: "q-ag-1",
                 question:
-                  "Đâu là 2 trụ cột chính trong chuyên đề Tuần 02 — Content Engine & Hệ Thống AI Agent?",
+                  "Đâu là 2 trụ cột chính giúp hệ thống 5 AI Agent vận hành tự động 24/7 mang lại nguồn khách hàng bền vững?",
                 options: [
                   "Chỉ viết bài thủ công mỗi ngày không cần lên lịch",
-                  "Hệ thống Content 30 ngày thương hiệu tự động lên lịch + Trợ lý AI Agent xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ & lập báo cáo",
+                  "Hệ thống Content 30 ngày thương hiệu tự động lên lịch + Bộ AI Agent tạo Content, Banner, Video, Landing Page & Chăm sóc khách hàng",
                   "Chỉ sử dụng AI để dịch văn bản đơn lẻ",
                   "Không cần cá nhân hóa phong cách thương hiệu",
                 ],
                 correctIndex: 1,
                 explanation:
-                  "Chuyên đề Tuần 02 giúp học viên làm chủ đồng thời Hệ thống Content 30 ngày thương hiệu và Hệ thống AI Agent tự động hóa công việc.",
+                  "Kết hợp Google Antigravity, Hệ thống Content 30 ngày và Bộ 5 AI Agent giúp tự động hóa toàn diện từ nội dung, hình ảnh, video đến chăm sóc khách hàng.",
               },
             ],
           },
