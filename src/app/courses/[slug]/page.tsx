@@ -703,7 +703,7 @@ export default function CourseDetailPage() {
                   ) : (
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
-                        <span className="text-3xl font-extrabold text-cyan-300 font-display">
+                        <span className="text-[36px] sm:text-[40px] leading-none font-extrabold font-display price-metallic-gold">
                           {formatVND(course.price)}
                         </span>
                         {course.originalPrice && course.originalPrice > course.price && (

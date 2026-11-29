@@ -176,10 +176,11 @@ export function CourseCard({ course }: { course: Course }) {
         <div>
           {course.accessType === "membership" ? (
             <div>
-              <span className="text-sm font-extrabold text-amber-300 font-display flex items-center gap-1">
-                <Crown className="w-3.5 h-3.5" /> Từ 299.000đ/tháng
+              <span className="text-[18px] leading-tight font-extrabold font-display flex items-center gap-1.5">
+                <Crown className="w-4 h-4 text-amber-300 shrink-0" />
+                <span className="price-metallic-gold">Từ 299.000đ/tháng</span>
               </span>
-              <span className="block text-[11px] text-slate-400">
+              <span className="block text-[11px] text-slate-400 mt-0.5">
                 Gói Hội Viên Cập Nhật
               </span>
             </div>
@@ -204,7 +205,7 @@ export function CourseCard({ course }: { course: Course }) {
                   {formatVND(course.originalPrice)}
                 </span>
               )}
-              <span className="text-lg font-extrabold text-cyan-300 font-display">
+              <span className="text-[24px] leading-tight font-extrabold font-display price-metallic-gold">
                 {formatVND(course.price)}
               </span>
               {course.includedInMembership && (
