@@ -423,11 +423,23 @@ export default function CourseDetailPage() {
                           <div className="divide-y divide-slate-800/80">
                             {chapter.bannerUrl && (
                               <div className="p-3 bg-slate-950/60">
-                                <img
-                                  src={chapter.bannerUrl}
-                                  alt={chapter.title}
-                                  className="w-full max-h-64 object-cover rounded-xl border border-slate-800"
-                                />
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setLightboxImage({
+                                      src: chapter.bannerUrl!,
+                                      title: chapter.title,
+                                    })
+                                  }
+                                  className="block w-full overflow-hidden rounded-xl border border-slate-800/90 hover:border-cyan-400/50 transition-colors cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                                  aria-label={`Phóng to poster ${chapter.title}`}
+                                >
+                                  <img
+                                    src={chapter.bannerUrl}
+                                    alt={chapter.title}
+                                    className="w-full h-auto block"
+                                  />
+                                </button>
                               </div>
                             )}
                             {chapter.lessons.map((lesson, lIdx) => {

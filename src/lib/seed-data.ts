@@ -580,9 +580,10 @@ export const INITIAL_COURSES: Course[] = [
     chapters: [
       {
         id: "ch-ag-1",
-        title: "TUẦN 02: Content Engine & Hệ Thống AI Agent",
-        subtitle: "Sản phẩm: Ma trận 30 ngày bài viết + Trợ lý ảo riêng",
-        bannerUrl: "/ohana/banner_tuan_02_content_agent.jpg",
+        title: "NỘI DUNG KHÓA HỌC: XÂY DỰNG 5 AI AGENT LÀM VIỆC CHO BẠN 24/7",
+        subtitle:
+          "Chiến lược vận hành xây dựng thương hiệu cá nhân hoàn toàn tự động, Marketing sản phẩm dịch vụ để bạn có nguồn khách hàng vô tận.",
+        bannerUrl: "/ohana/poster_5_ai_agent_24_7_antigravity.jpg",
         lessons: [
           {
             id: "les-ag-1",
