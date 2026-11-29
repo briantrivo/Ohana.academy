@@ -12,6 +12,7 @@ import {
   generateReferralCode,
   resolveReferrerForOrder,
   createCommissionForPaidOrder,
+  collectReferredLeadsForUser,
 } from "../src/lib/affiliate.ts";
 
 const FIXED_NOW = Date.parse("2026-11-28T17:30:00.000Z");
@@ -403,4 +404,151 @@ test("getAffiliateTierProgress reports accurate milestones, overrides, and natur
   assert.equal(pNatural3.nextTier, null);
   assert.equal(pNatural3.amountToNextTier, 0);
   assert.equal(pNatural3.progressPercent, 100);
+});
+
+test("collectReferredLeadsForUser returns F1 leads with full email/phone, fallback order phone, and conversion status", () => {
+  const users = [
+    {
+      id: "u-ref",
+      name: "CTV Chính",
+      email: "ctv@ohana.vn",
+      phone: "0909000111",
+      role: "student",
+      referredByUserId: "u-ref", // self must not appear
+      createdAt: "2026-11-20T00:00:00.000Z",
+    },
+    {
+      id: "u-lead-reg",
+      name: "Nguyễn Mới Đăng Ký",
+      email: "lead1@gmail.com",
+      phone: "0912345678",
+      role: "student",
+      referredByUserId: "u-ref",
+      createdAt: "2026-11-29T10:00:00.000Z",
+    },
+    {
+      id: "u-lead-pending",
+      name: "Trần Chờ Thanh Toán",
+      email: "lead2@gmail.com",
+      phone: "", // missing on profile, should fallback from pending order customerPhone
+      role: "student",
+      referredByUserId: "u-ref",
+      createdAt: "2026-11-28T10:00:00.000Z",
+    },
+    {
+      id: "u-lead-buyer",
+      name: "Lê Đã Mua Khóa",
+      email: "buyer3@gmail.com",
+      phone: "0988777666",
+      role: "student",
+      referredByUserId: "u-ref",
+      createdAt: "2026-11-27T10:00:00.000Z",
+    },
+    {
+      id: "u-other-ctv-lead",
+      name: "Khách Người Khác",
+      email: "other@gmail.com",
+      phone: "0977111222",
+      role: "student",
+      referredByUserId: "u-someone-else",
+      createdAt: "2026-11-29T12:00:00.000Z",
+    },
+  ];
+
+  const orders = [
+    {
+      orderCode: "OHANA700001",
+      orderType: "course",
+      courseTitle: "XÂY DỰNG 5 AI AGENT 24/7",
+      userId: "u-lead-pending",
+      customerPhone: "0933444555",
+      finalAmount: 499000,
+      status: "pending",
+      createdAt: "2026-11-28T11:00:00.000Z",
+    },
+    {
+      orderCode: "OHANA700002",
+      orderType: "membership",
+      courseTitle: "Gói Hội Viên 1 Năm",
+      userId: "u-lead-buyer",
+      customerPhone: "0988777666",
+      finalAmount: 2490000,
+      status: "paid",
+      createdAt: "2026-11-27T12:00:00.000Z",
+    },
+  ];
+
+  const subscriptions = {
+    "u-lead-buyer": {
+      userId: "u-lead-buyer",
+      expiresAt: "2027-11-27T00:00:00.000Z",
+    },
+  };
+
+  const commissions = [
+    {
+      id: "aff-1",
+      orderCode: "OHANA700002",
+      orderType: "membership",
+      itemTitle: "Gói Hội Viên 1 Năm",
+      orderAmount: 2490000,
+      commissionRate: 0.2,
+      commissionAmount: 498000,
+      referrerUserId: "u-ref",
+      buyerUserId: "u-lead-buyer",
+      status: "paid",
+      createdAt: "2026-11-27T12:05:00.000Z",
+    },
+    {
+      id: "aff-cancelled",
+      orderCode: "OHANA700003",
+      orderType: "course",
+      itemTitle: "Hủy",
+      orderAmount: 500000,
+      commissionRate: 0.1,
+      commissionAmount: 50000,
+      referrerUserId: "u-ref",
+      buyerUserId: "u-lead-buyer",
+      status: "cancelled",
+      createdAt: "2026-11-27T13:00:00.000Z",
+    },
+  ];
+
+  const leads = collectReferredLeadsForUser({
+    referrerUserId: "u-ref",
+    users,
+    orders,
+    subscriptions,
+    commissions,
+    nowMs: FIXED_NOW,
+  });
+
+  // Should contain exactly 3 leads belonging to u-ref, sorted newest registered first
+  assert.equal(leads.length, 3);
+  assert.deepEqual(
+    leads.map((l) => l.id),
+    ["u-lead-reg", "u-lead-pending", "u-lead-buyer"]
+  );
+
+  // Registered only
+  assert.equal(leads[0].email, "lead1@gmail.com");
+  assert.equal(leads[0].phone, "0912345678");
+  assert.equal(leads[0].status, "registered");
+  assert.equal(leads[0].ordersCount, 0);
+
+  // Pending order with phone fallback from order
+  assert.equal(leads[1].email, "lead2@gmail.com");
+  assert.equal(leads[1].phone, "0933444555");
+  assert.equal(leads[1].status, "pending_order");
+  assert.equal(leads[1].pendingOrdersCount, 1);
+  assert.equal(leads[1].lastItemTitle, "XÂY DỰNG 5 AI AGENT 24/7");
+
+  // Purchased buyer with active membership and valid commission total (cancelled excluded)
+  assert.equal(leads[2].email, "buyer3@gmail.com");
+  assert.equal(leads[2].phone, "0988777666");
+  assert.equal(leads[2].status, "purchased");
+  assert.equal(leads[2].hasActiveMembership, true);
+  assert.equal(leads[2].ordersCount, 1);
+  assert.equal(leads[2].totalSpent, 2490000);
+  assert.equal(leads[2].totalCommissionGenerated, 498000);
 });

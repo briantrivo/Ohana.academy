@@ -14,11 +14,15 @@ import {
   Landmark,
   Link2,
   LogIn,
+  Mail,
+  MessageCircle,
+  Phone,
   Save,
   Share2,
   Sparkles,
   Star,
   TrendingUp,
+  Users,
   Wallet,
 } from "lucide-react";
 import { useLMS } from "@/context/LMSContext";
@@ -30,7 +34,12 @@ import {
   getAffiliateTierProgress,
 } from "@/lib/affiliate";
 import { formatCurrencyVND } from "@/lib/video";
-import { AffiliateCommission, AffiliatePayoutInfo } from "@/types/lms";
+import {
+  AffiliateCommission,
+  AffiliatePayoutInfo,
+  ReferredLeadItem,
+  ReferredLeadStatus,
+} from "@/types/lms";
 
 interface AffiliateResponse {
   eligible: boolean;
@@ -39,12 +48,21 @@ interface AffiliateResponse {
   tierProgress?: AffiliateTierProgress;
   tiers?: AffiliateTierConfig[];
   summary: {
+    totalLeads?: number;
     totalOrders: number;
     pendingAmount: number;
     paidAmount: number;
     totalEarned: number;
   };
+  referredLeads?: ReferredLeadItem[];
   commissions: AffiliateCommission[];
+}
+
+function formatZaloLink(phone: string): string | null {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (digits.length < 9) return null;
+  const local = digits.startsWith("84") ? `0${digits.slice(2)}` : digits;
+  return `https://zalo.me/${local}`;
 }
 
 function getTierAccent(level: 1 | 2 | 3) {
@@ -221,6 +239,7 @@ export default function AffiliatePage() {
     null
   );
   const [copiedKey, setCopiedKey] = useState("");
+  const [leadFilter, setLeadFilter] = useState<"all" | ReferredLeadStatus>("all");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -466,7 +485,8 @@ export default function AffiliatePage() {
             {formatCurrencyVND(tierProgress.cumulativeEarned)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
-            Từ {affData.summary.totalOrders} đơn thành công (dùng xét hạng Sao)
+            {affData.summary.totalLeads ?? (affData.referredLeads?.length || 0)} khách đăng ký •{" "}
+            {affData.summary.totalOrders} đơn thành công
           </div>
         </div>
         <div className="glow-card rounded-2xl p-5 border border-amber-500/30">
@@ -744,6 +764,191 @@ export default function AffiliatePage() {
         </form>
       </div>
 
+      {/* Referred Leads Table (F1 Customers) */}
+      {(() => {
+        const allLeads = affData.referredLeads || [];
+        const regCount = allLeads.filter((l) => l.status === "registered").length;
+        const pendingCount = allLeads.filter((l) => l.status === "pending_order").length;
+        const boughtCount = allLeads.filter((l) => l.status === "purchased").length;
+        const filteredLeads =
+          leadFilter === "all"
+            ? allLeads
+            : allLeads.filter((l) => l.status === leadFilter);
+
+        return (
+          <div className="glow-card rounded-3xl overflow-hidden border border-cyan-500/25">
+            <div className="p-5 sm:p-6 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <Users className="w-5 h-5 text-cyan-400" />
+                  Khách Hàng Đã Đăng Ký Qua Link Của Bạn ({allLeads.length})
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  Danh sách học viên tạo tài khoản hoặc lên đơn từ link giới thiệu của bạn — hiển thị đầy đủ Email &amp; SĐT để bạn chủ động nhắn Zalo chăm sóc và chốt đơn.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    { id: "all", label: `Tất cả (${allLeads.length})` },
+                    { id: "registered", label: `Mới đăng ký (${regCount})` },
+                    { id: "pending_order", label: `Chờ thanh toán (${pendingCount})` },
+                    { id: "purchased", label: `Đã mua (${boughtCount})` },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setLeadFilter(tab.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                      leadFilter === tab.id
+                        ? "bg-cyan-500 text-slate-950"
+                        : "bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredLeads.length === 0 ? (
+              <div className="p-10 text-center text-xs sm:text-sm text-slate-400">
+                {allLeads.length === 0
+                  ? "Chưa có ai đăng ký tài khoản qua link của bạn. Khi khách bấm vào link ?ref= và đăng nhập Google / đăng ký Email, thông tin liên hệ của họ sẽ tự động hiện tại đây!"
+                  : "Không có khách hàng nào ở trạng thái lọc này."}
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-900/90 text-slate-400 uppercase text-[11px]">
+                    <tr>
+                      <th className="px-4 py-3">Khách Hàng &amp; Ngày ĐK</th>
+                      <th className="px-4 py-3">Email &amp; Số Điện Thoại Chăm Sóc</th>
+                      <th className="px-4 py-3">Trạng Thái Chuyển Đổi</th>
+                      <th className="px-4 py-3">Đơn Hàng &amp; Hoa Hồng</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/80">
+                    {filteredLeads.map((lead) => {
+                      const zaloUrl = formatZaloLink(lead.phone);
+                      return (
+                        <tr key={lead.id} className="hover:bg-slate-900/40 align-top">
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-white">{lead.name}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5">
+                              ĐK:{" "}
+                              {lead.registeredAt
+                                ? new Date(lead.registeredAt).toLocaleDateString("vi-VN")
+                                : "—"}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 space-y-1.5">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <Mail className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                              <a
+                                href={`mailto:${lead.email}`}
+                                className="text-cyan-300 hover:underline font-mono text-[11px] break-all"
+                              >
+                                {lead.email}
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(lead.email, `lead-email-${lead.id}`)}
+                                className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 cursor-pointer"
+                              >
+                                {copiedKey === `lead-email-${lead.id}` ? "Đã chép" : "Copy"}
+                              </button>
+                            </div>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              {lead.phone ? (
+                                <>
+                                  <a
+                                    href={`tel:${lead.phone}`}
+                                    className="font-mono font-bold text-white hover:text-emerald-300 text-[11px]"
+                                  >
+                                    {lead.phone}
+                                  </a>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(lead.phone, `lead-phone-${lead.id}`)}
+                                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 cursor-pointer"
+                                  >
+                                    {copiedKey === `lead-phone-${lead.id}` ? "Đã chép" : "Copy"}
+                                  </button>
+                                  {zaloUrl && (
+                                    <a
+                                      href={zaloUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-300 text-[10px] font-bold"
+                                    >
+                                      <MessageCircle className="w-3 h-3" /> Nhắn Zalo
+                                    </a>
+                                  )}
+                                </>
+                              ) : (
+                                <span className="text-[11px] text-slate-500 italic">
+                                  Chưa cập nhật SĐT (đăng nhập Google)
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 space-y-1">
+                            {lead.status === "purchased" ? (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">
+                                <CheckCircle2 className="w-3 h-3" /> Đã mua hàng
+                              </span>
+                            ) : lead.status === "pending_order" ? (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+                                <Clock className="w-3 h-3" /> Chờ thanh toán VietQR
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[11px] font-bold">
+                                Mới đăng ký • Học thử
+                              </span>
+                            )}
+                            {lead.hasActiveMembership && (
+                              <div className="text-[10px] text-amber-300 font-semibold">
+                                ★ Đang là Hội Viên VIP
+                              </div>
+                            )}
+                            {lead.lastItemTitle && (
+                              <div className="text-[11px] text-slate-400 max-w-[220px] truncate">
+                                {lead.lastItemTitle}
+                              </div>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            {lead.ordersCount > 0 ? (
+                              <div>
+                                <div className="font-bold text-slate-200">
+                                  {lead.ordersCount} đơn • {formatCurrencyVND(lead.totalSpent)}
+                                </div>
+                                <div className="font-display font-extrabold text-emerald-400 mt-0.5">
+                                  +{formatCurrencyVND(lead.totalCommissionGenerated)}
+                                </div>
+                              </div>
+                            ) : lead.pendingOrdersCount > 0 ? (
+                              <span className="text-[11px] text-amber-300 font-semibold">
+                                {lead.pendingOrdersCount} đơn đang chờ chuyển khoản
+                              </span>
+                            ) : (
+                              <span className="text-[11px] text-slate-500">Chưa phát sinh đơn</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
       {/* Commission History Table */}
       <div className="glow-card rounded-3xl overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between gap-4">
@@ -783,9 +988,14 @@ export default function AffiliatePage() {
                         {new Date(c.createdAt).toLocaleDateString("vi-VN")}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 space-y-0.5">
                       <div className="font-bold text-white">{c.buyerName}</div>
-                      <div className="text-[11px] text-slate-500">{c.buyerEmail}</div>
+                      <div className="text-[11px] text-cyan-300 font-mono">{c.buyerEmail}</div>
+                      {c.buyerPhone && (
+                        <div className="text-[11px] text-emerald-300 font-mono">
+                          SĐT: {c.buyerPhone}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-slate-200 max-w-xs">
                       <div className="truncate">{c.itemTitle}</div>

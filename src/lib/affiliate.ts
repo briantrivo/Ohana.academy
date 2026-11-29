@@ -83,6 +83,7 @@ export interface AffiliateUserLike {
   referredByUserId?: string;
   affiliateEnabled?: boolean;
   affiliateTierOverride?: AffiliateTierLevel | null;
+  createdAt?: string;
 }
 
 export interface AffiliateOrderLike {
@@ -92,10 +93,29 @@ export interface AffiliateOrderLike {
   userId: string;
   customerName?: string;
   customerEmail?: string;
+  customerPhone?: string;
   finalAmount: number;
   status: string;
   referrerUserId?: string;
   referralCode?: string;
+  createdAt?: string;
+}
+
+export type ReferredLeadStatus = "registered" | "pending_order" | "purchased";
+
+export interface ReferredLeadItem {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  registeredAt: string;
+  status: ReferredLeadStatus;
+  ordersCount: number;
+  pendingOrdersCount: number;
+  totalSpent: number;
+  totalCommissionGenerated: number;
+  hasActiveMembership: boolean;
+  lastItemTitle?: string;
 }
 
 export interface AffiliateSubscriptionLike {
@@ -402,4 +422,111 @@ export function createCommissionForPaidOrder(params: {
     status: "pending",
     createdAt: new Date(nowMs).toISOString(),
   };
+}
+
+/**
+ * Tổng hợp danh sách khách hàng F1 đã đăng ký qua link giới thiệu (?ref=...)
+ * của một đối tác Affiliate, gồm đầy đủ email, SĐT (fallback từ đơn hàng) & trạng thái mua.
+ */
+export function collectReferredLeadsForUser(params: {
+  referrerUserId: string;
+  users: AffiliateUserLike[];
+  orders?: AffiliateOrderLike[];
+  subscriptions?: Record<string, AffiliateSubscriptionLike>;
+  commissions?: Pick<
+    AffiliateCommissionLike,
+    "referrerUserId" | "buyerUserId" | "commissionAmount" | "status"
+  >[];
+  nowMs?: number;
+}): ReferredLeadItem[] {
+  const {
+    referrerUserId,
+    users = [],
+    orders = [],
+    subscriptions = {},
+    commissions = [],
+    nowMs = Date.now(),
+  } = params;
+  if (!referrerUserId) return [];
+
+  const referredUsers = (users || []).filter(
+    (u) => u.referredByUserId === referrerUserId && u.id !== referrerUserId
+  );
+
+  const items: ReferredLeadItem[] = referredUsers.map((u) => {
+    const userOrders = (orders || [])
+      .filter((o) => o.userId === u.id)
+      .slice()
+      .sort((a, b) => {
+        const ta = a.createdAt ? Date.parse(a.createdAt) : 0;
+        const tb = b.createdAt ? Date.parse(b.createdAt) : 0;
+        return tb - ta;
+      });
+
+    const paidOrders = userOrders.filter(
+      (o) => o.status === "paid" && Number(o.finalAmount || 0) > 0
+    );
+    const pendingOrders = userOrders.filter(
+      (o) => o.status === "pending" && Number(o.finalAmount || 0) > 0
+    );
+    const totalSpent = paidOrders.reduce(
+      (sum, o) => sum + Math.max(0, Math.round(Number(o.finalAmount) || 0)),
+      0
+    );
+    const totalCommissionGenerated = (commissions || [])
+      .filter(
+        (c) =>
+          c.referrerUserId === referrerUserId &&
+          c.buyerUserId === u.id &&
+          c.status !== "cancelled"
+      )
+      .reduce(
+        (sum, c) =>
+          sum + Math.max(0, Math.round(Number(c.commissionAmount) || 0)),
+        0
+      );
+
+    const sub = subscriptions?.[u.id];
+    const hasActiveMembership = Boolean(
+      sub?.expiresAt && Date.parse(sub.expiresAt) > nowMs
+    );
+
+    const status: ReferredLeadStatus =
+      paidOrders.length > 0 || hasActiveMembership
+        ? "purchased"
+        : pendingOrders.length > 0
+          ? "pending_order"
+          : "registered";
+
+    const profilePhone = String(u.phone || "").trim();
+    const orderPhone =
+      userOrders
+        .map((o) => String(o.customerPhone || "").trim())
+        .find(Boolean) || "";
+    const phone = profilePhone || orderPhone;
+
+    const lastItemTitle =
+      paidOrders[0]?.courseTitle || pendingOrders[0]?.courseTitle || undefined;
+
+    return {
+      id: u.id,
+      name: String(u.name || "").trim() || u.email,
+      email: u.email,
+      phone,
+      registeredAt: u.createdAt || "",
+      status,
+      ordersCount: paidOrders.length,
+      pendingOrdersCount: pendingOrders.length,
+      totalSpent,
+      totalCommissionGenerated,
+      hasActiveMembership,
+      lastItemTitle,
+    };
+  });
+
+  return items.sort((a, b) => {
+    const ta = a.registeredAt ? Date.parse(a.registeredAt) : 0;
+    const tb = b.registeredAt ? Date.parse(b.registeredAt) : 0;
+    return tb - ta;
+  });
 }

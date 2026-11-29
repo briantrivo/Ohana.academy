@@ -2,12 +2,16 @@ import type {
   AffiliateTierConfig,
   AffiliateTierLevel,
   AffiliateTierProgress,
+  ReferredLeadItem,
+  ReferredLeadStatus,
 } from "../lib/affiliate";
 
 export type {
   AffiliateTierConfig,
   AffiliateTierLevel,
   AffiliateTierProgress,
+  ReferredLeadItem,
+  ReferredLeadStatus,
 };
 
 export type CourseAccessType = "commercial" | "internal" | "free" | "membership";
@@ -116,6 +120,7 @@ export interface AffiliateCommission {
   buyerUserId: string;
   buyerName: string;
   buyerEmail: string;
+  buyerPhone?: string;
   status: AffiliateCommissionStatus;
   referrerTier?: AffiliateTierLevel;
   payoutNote?: string;

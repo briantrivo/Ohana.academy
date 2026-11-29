@@ -2057,6 +2057,9 @@ export default function AdminStudioPage() {
                   const coursePct = Math.round(tierProg.currentTier.courseRate * 100);
                   const membershipPct = Math.round(tierProg.currentTier.membershipRate * 100);
                   const activeOverride = u.affiliateTierOverride ?? null;
+                  const leadsCount = db.users.filter(
+                    (x) => x.referredByUserId === u.id && x.id !== u.id
+                  ).length;
 
                   return (
                     <div
@@ -2098,6 +2101,7 @@ export default function AdminStudioPage() {
                           <div className="text-[11px] text-slate-400 truncate mt-0.5">
                             {u.email}
                             {u.referralCode ? ` • Mã: ${u.referralCode}` : ""}
+                            {` • ${leadsCount} F1`}
                             {` • Tích lũy: ${formatCurrencyVND(tierProg.cumulativeEarned)}`}
                           </div>
                           {u.affiliatePayout?.accountNo && (

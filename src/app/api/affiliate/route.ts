@@ -3,10 +3,10 @@ import { buildClientStateView, getAuthUser } from "@/lib/auth";
 import {
   AFFILIATE_TIERS,
   VIETQR_BANKS,
+  collectReferredLeadsForUser,
   generateReferralCode,
   getUserAffiliateTierProgress,
   isUserAffiliateEligible,
-  maskEmail,
 } from "@/lib/affiliate";
 import { sanitizeUser } from "@/lib/auth-crypto";
 import { readServerDb, writeServerDb } from "@/lib/server-db";
@@ -46,12 +46,34 @@ export async function GET(req: NextRequest) {
     await writeServerDb(db);
   }
 
-  const ownCommissions = (db.affiliateCommissions || [])
-    .filter((c) => c.referrerUserId === userRecord.id)
-    .map((c) => ({
-      ...c,
-      buyerEmail: maskEmail(c.buyerEmail),
-    }));
+  const ownCommissions = eligible
+    ? (db.affiliateCommissions || [])
+        .filter((c) => c.referrerUserId === userRecord.id)
+        .map((c) => {
+          const buyerUser = (db.users || []).find((u) => u.id === c.buyerUserId);
+          const matchedOrder = (db.orders || []).find(
+            (o) => o.orderCode === c.orderCode
+          );
+          const phone =
+            String(buyerUser?.phone || "").trim() ||
+            String(matchedOrder?.customerPhone || "").trim();
+          return {
+            ...c,
+            buyerEmail: buyerUser?.email || c.buyerEmail,
+            buyerPhone: phone || undefined,
+          };
+        })
+    : [];
+
+  const referredLeads = eligible
+    ? collectReferredLeadsForUser({
+        referrerUserId: userRecord.id,
+        users: db.users || [],
+        orders: db.orders || [],
+        subscriptions: db.subscriptions || {},
+        commissions: db.affiliateCommissions || [],
+      })
+    : [];
 
   const pendingAmount = ownCommissions
     .filter((c) => c.status === "pending")
@@ -72,11 +94,13 @@ export async function GET(req: NextRequest) {
     tierProgress,
     tiers: AFFILIATE_TIERS,
     summary: {
+      totalLeads: referredLeads.length,
       totalOrders: ownCommissions.filter((c) => c.status !== "cancelled").length,
       pendingAmount,
       paidAmount,
       totalEarned: pendingAmount + paidAmount,
     },
+    referredLeads,
     commissions: ownCommissions,
   });
 }
