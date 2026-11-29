@@ -339,6 +339,8 @@ export default function CourseDetailPage() {
 
               {course.accessType === "free" && (
                 <FreeCommunityZaloCard
+                  locked={!user}
+                  loginHref={`/login?next=${encodeURIComponent(`/courses/${course.slug}`)}`}
                   onZoomQr={(src, title) => setLightboxImage({ src, title })}
                 />
               )}
@@ -408,7 +410,11 @@ export default function CourseDetailPage() {
                     Đề Cương Chi Tiết ({totalLessons} buổi học &amp; workshop)
                   </h2>
                   <span className="text-xs text-cyan-300">
-                    Bấm bài có nhãn &ldquo;Học thử&rdquo; để xem ngay
+                    {unlocked
+                      ? "Đã mở khóa toàn bộ bài học"
+                      : course.accessType === "free"
+                      ? "Học thử Tập 1.1 & 1.2 • Đăng nhập để mở khóa toàn bộ"
+                      : "Bấm bài có nhãn \u201cHọc thử\u201d để xem ngay"}
                   </span>
                 </div>
 
@@ -524,6 +530,15 @@ export default function CourseDetailPage() {
                                       >
                                         Học thử
                                       </button>
+                                    )}
+                                    {!canPlay && course.accessType === "free" && (
+                                      <Link
+                                        href={`/login?next=${encodeURIComponent(`/courses/${course.slug}`)}`}
+                                        className="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-semibold inline-flex items-center gap-1"
+                                      >
+                                        <Lock className="w-3 h-3 text-amber-300" />
+                                        Đăng nhập mở khóa
+                                      </Link>
                                     )}
                                     <span className="text-xs text-slate-400 font-mono">
                                       {lesson.duration}

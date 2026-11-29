@@ -94,22 +94,29 @@ export function buildClientStateView(
   const safeCourses = db.courses.map((c) => {
     if (isAdmin) return c;
     const { internalPasscode: _hidden, ...rest } = c;
-    const canAccess =
-      c.accessType === "free" ||
-      Boolean(
-        authUser &&
-          uid &&
-          canAccessCourseWithMembership(
-            c,
-            authUser,
-            db.enrollments[uid] || [],
-            db.subscriptions?.[uid]
-          )
-      );
-    if (!canAccess && rest.resources && rest.resources.length > 0) {
+    const canAccess = Boolean(
+      authUser &&
+        uid &&
+        canAccessCourseWithMembership(
+          c,
+          authUser,
+          db.enrollments[uid] || [],
+          db.subscriptions?.[uid]
+        )
+    );
+    if (!canAccess) {
       return {
         ...rest,
-        resources: rest.resources.map((r) => ({ ...r, url: "" })),
+        resources:
+          rest.resources && rest.resources.length > 0
+            ? rest.resources.map((r) => ({ ...r, url: "" }))
+            : rest.resources,
+        chapters: rest.chapters.map((ch) => ({
+          ...ch,
+          lessons: ch.lessons.map((l) =>
+            l.isFreePreview ? l : { ...l, videoUrl: "" }
+          ),
+        })),
       };
     }
     return rest;

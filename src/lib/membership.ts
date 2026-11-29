@@ -309,6 +309,7 @@ export function canAccessCourseWithMembership(
 ): boolean {
   if (!user) return false;
   if (user.role === "admin") return true;
+  if (course.accessType === "free") return true;
   if (course.accessType === "internal" && user.role === "internal") {
     return true;
   }

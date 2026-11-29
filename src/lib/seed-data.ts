@@ -1485,7 +1485,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "08:55",
             videoUrl:
               "https://www.youtube.com/watch?v=42oGBNOSHDI&list=PLRdJ-g96H2DE",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "So sánh trực diện mô hình kinh doanh truyền thống với mô hình hệ thống công nghệ và cơ chế đòn bẩy nhân bản cấp số nhân.",
           },
@@ -1496,7 +1496,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "09:09",
             videoUrl:
               "https://www.youtube.com/watch?v=WeWinEZqTfY&list=PLRdJ-g96H2DE",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Nhận diện xu hướng dịch chuyển dòng tiền toàn cầu và bí mật sức mạnh dữ liệu lớn (Big Data) phía sau các nền tảng tỷ đô.",
           },
@@ -1507,7 +1507,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "06:38",
             videoUrl:
               "https://www.youtube.com/watch?v=ZwwCL9IAMfc&list=PLRdJ-g96H2DE",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Định vị vai trò của bản thân trong kỷ nguyên ứng dụng số & AI: lựa chọn đúng nền tảng và xu thế quan trọng hơn nỗ lực đơn lẻ.",
           },
@@ -1518,7 +1518,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "17:45",
             videoUrl:
               "https://www.youtube.com/watch?v=E5DmG7lEUi8&list=PLRdJ-g96H2DE",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Góc nhìn sâu sắc về giá trị quỹ thời gian 80 năm cuộc đời và chiến lược đầu tư thời gian thông minh để kiến tạo tự do tài chính.",
             quiz: [
@@ -1568,7 +1568,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "09:46",
             videoUrl:
               "https://www.youtube.com/watch?v=7D4bmOtybrY&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Phân biệt Outbound và Inbound Marketing 0đ cùng Quy tắc 20 điểm chạm giúp xây dựng nguồn khách hàng chủ động tìm đến mỗi ngày.",
           },
@@ -1579,7 +1579,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "15:14",
             videoUrl:
               "https://www.youtube.com/watch?v=cvp8ByV908A&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Quy trình chuẩn hóa Profile Zalo cá nhân tạo niềm tin ngay lập tức và chiến lược thu gom 3 tệp dữ liệu khách hàng chất lượng bằng AI.",
           },
@@ -1590,7 +1590,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "28:24",
             videoUrl:
               "https://www.youtube.com/watch?v=l3mwlrkxBDM&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Giải mã cấu trúc Phễu Marketing 4 tầng và công thức nuôi dưỡng 3-7-30-30-30 chuyển hóa khách hàng lạnh thành khách hàng VIP trung thành.",
           },
@@ -1601,7 +1601,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "21:51",
             videoUrl:
               "https://www.youtube.com/watch?v=Wq0q0CDhkgw&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Hướng dẫn đóng gói Lead Magnet (Bộ quà tặng 0đ) hút data tự động và thực hành demo kết nối tệp khách hàng tiềm năng trên Zalo.",
           },
@@ -1612,7 +1612,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "21:44",
             videoUrl:
               "https://www.youtube.com/watch?v=9OwZ849UnTw&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Thực hành trực tiếp với Antigravity và mô hình 3 AI Agent phối hợp tự động sản xuất nội dung, thiết kế banner và dựng video đa nền tảng.",
           },
@@ -1623,7 +1623,7 @@ export const INITIAL_COURSES: Course[] = [
             duration: "19:41",
             videoUrl:
               "https://www.youtube.com/watch?v=huyctzehhEk&list=PLHhoCPIawago",
-            isFreePreview: true,
+            isFreePreview: false,
             summary:
               "Tổng hợp kiến trúc Skill & Workflow vận hành tự động và bức tranh ứng dụng hệ sinh thái SaaS Ohana AI để mở rộng thu nhập bền vững.",
             quiz: [

@@ -728,14 +728,18 @@ export default function LearnCoursePage() {
                 <Lock className="w-8 h-8 text-purple-300" />
               </div>
               <h2 className="font-display text-2xl font-extrabold text-white">
-                {isCourseInMembership(course) && mySubscription && !hasActiveMembership
+                {course.accessType === "free"
+                  ? "Đăng Ký / Đăng Nhập Để Mở Khóa Toàn Bộ Khóa Học"
+                  : isCourseInMembership(course) && mySubscription && !hasActiveMembership
                   ? "Gói Hội Viên Membership Đã Hết Hạn"
                   : isCourseInMembership(course)
                   ? "Nội Dung Dành Riêng Cho Hội Viên Membership"
                   : "Nội Dung Dành Cho Học Viên Đã Kích Hoạt"}
               </h2>
               <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                {isCourseInMembership(course) && mySubscription && !hasActiveMembership
+                {course.accessType === "free"
+                  ? "Bạn đang xem chế độ khách (chỉ xem học thử Tập 1.1 & 1.2). Hãy đăng ký tài khoản miễn phí hoặc đăng nhập để mở khóa ngay trọn bộ 12 tập bài giảng và mã QR Group Zalo Cộng Đồng Ohana AI."
+                  : isCourseInMembership(course) && mySubscription && !hasActiveMembership
                   ? `Gói Hội viên của bạn đã hết hạn vào ngày ${new Date(
                       mySubscription.expiresAt
                     ).toLocaleDateString(
@@ -749,12 +753,18 @@ export default function LearnCoursePage() {
                 {!user && (
                   <Link
                     href={`/login?next=${encodeURIComponent(`/learn/${course.slug}`)}`}
-                    className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold inline-flex items-center gap-2 border border-slate-700"
+                    className={`px-6 py-3 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2 ${
+                      course.accessType === "free"
+                        ? "btn-gradient shadow-lg"
+                        : "bg-slate-800 hover:bg-slate-700 border border-slate-700"
+                    }`}
                   >
-                    Đăng Nhập Tài Khoản
+                    {course.accessType === "free"
+                      ? "Đăng Ký / Đăng Nhập Mở Khóa Miễn Phí"
+                      : "Đăng Nhập Tài Khoản"}
                   </Link>
                 )}
-                {isCourseInMembership(course) ? (
+                {course.accessType === "free" ? null : isCourseInMembership(course) ? (
                   <Link
                     href="/membership"
                     className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 shadow-lg"
@@ -945,7 +955,11 @@ export default function LearnCoursePage() {
           )}
 
           {course.accessType === "free" && (
-            <FreeCommunityZaloCard variant="sidebar" />
+            <FreeCommunityZaloCard
+              variant="sidebar"
+              locked={!user}
+              loginHref={`/login?next=${encodeURIComponent(`/learn/${course.slug}`)}`}
+            />
           )}
         </aside>
       </div>
