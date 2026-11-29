@@ -776,8 +776,22 @@ export default function LearnCoursePage() {
           <div className="max-h-[70vh] overflow-y-auto divide-y divide-slate-800/80">
             {course.chapters.map((chapter) => (
               <div key={chapter.id} className="p-3 space-y-1.5">
-                <div className="px-2 py-1 text-xs font-extrabold text-slate-300 uppercase tracking-wide">
-                  {chapter.title}
+                <div className="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/[0.10] via-cyan-500/[0.09] to-purple-500/[0.06] border border-cyan-500/25 border-l-2 border-l-amber-400 shadow-[0_0_16px_rgba(0,223,216,0.08)]">
+                  <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide leading-snug">
+                    {(() => {
+                      const m = chapter.title.match(/^([^:]{2,28}:)\s*(.+)$/);
+                      return m ? (
+                        <>
+                          <span className="hero-prefix-accent">{m[1]}</span>{" "}
+                          <span className="hero-tagline-accent">{m[2]}</span>
+                        </>
+                      ) : (
+                        <span className="hero-tagline-accent">
+                          {chapter.title}
+                        </span>
+                      );
+                    })()}
+                  </div>
                 </div>
                 {chapter.lessons.map((lesson) => {
                   const isActive = activeLesson?.id === lesson.id;

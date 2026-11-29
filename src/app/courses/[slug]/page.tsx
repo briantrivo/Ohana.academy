@@ -399,8 +399,20 @@ export default function CourseDetailPage() {
                           className="w-full px-5 py-4 flex items-center justify-between gap-4 bg-slate-900/70 hover:bg-slate-900 transition-colors text-left cursor-pointer"
                         >
                           <div>
-                            <div className="text-sm sm:text-base font-bold text-white">
-                              {chapter.title}
+                            <div className="text-sm sm:text-base font-extrabold leading-snug">
+                              {(() => {
+                                const m = chapter.title.match(/^([^:]{2,28}:)\s*(.+)$/);
+                                return m ? (
+                                  <>
+                                    <span className="hero-prefix-accent">{m[1]}</span>{" "}
+                                    <span className="hero-title-shimmer">{m[2]}</span>
+                                  </>
+                                ) : (
+                                  <span className="hero-title-shimmer">
+                                    {chapter.title}
+                                  </span>
+                                );
+                              })()}
                             </div>
                             {chapter.subtitle && (
                               <div className="text-xs text-cyan-300/90 mt-0.5">

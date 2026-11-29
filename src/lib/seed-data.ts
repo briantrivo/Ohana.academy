@@ -271,10 +271,6 @@ export const INITIAL_COURSES: Course[] = [
             summary:
               "Tổng quan lộ trình 3 buổi làm chủ AI từ số 0 và cách ứng dụng AI đột phá doanh số cho 7 nhóm ngành nghề kinh doanh thực tế.",
             resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Buổi 1 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLfgrGuKaRnYY",
-              },
               { title: "Combo Tài Liệu Prompt Thiết Kế Banner Thương Mại (PDF)", url: "#prompt-pack" },
             ],
           },
@@ -334,10 +330,6 @@ export const INITIAL_COURSES: Course[] = [
             summary:
               "Hướng dẫn cấu hình Trợ lý AI viết bài bán hàng tự động trên Gemini Gem theo công thức 4IS và kho 50 câu hook giữ chân người đọc.",
             resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Buổi 2 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLetC2FIqwUZM",
-              },
               { title: "Khung 4IS & 50 Content Hook Chốt Đơn Đa Ngành", url: "#video-script" },
             ],
           },
@@ -763,12 +755,6 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://www.youtube.com/watch?v=qa_af5u0fTY&list=PLal05KouIuHs",
             isFreePreview: true,
             summary: "Tổng quan cấu trúc Ngôi Nhà Doanh Nghiệp 8 tầng và lộ trình AI Affiliate 4 Module bài bản tại Ohana Career.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 1 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLal05KouIuHs",
-              },
-            ],
           },
           {
             id: "les-sn-1-2",
@@ -818,12 +804,6 @@ export const INITIAL_COURSES: Course[] = [
             duration: "12:44",
             videoUrl: "https://www.youtube.com/watch?v=TjEph3J8zjI&list=PLBciTYuHnthY",
             summary: "Hệ thống hóa trọn bộ 6 quyền lợi vàng và cấu trúc chính sách trả thưởng minh bạch của Astronixa.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 2 & 3 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLBciTYuHnthY",
-              },
-            ],
           },
           {
             id: "les-sn-2-2",
@@ -873,12 +853,6 @@ export const INITIAL_COURSES: Course[] = [
             duration: "13:22",
             videoUrl: "https://www.youtube.com/watch?v=vzsgjcg-ghk&list=PLWmog_beKivk",
             summary: "Làm rõ bản chất giữa Mục đích, Mục tiêu và Kế hoạch cùng 6 ý nghĩa cốt lõi dẫn dắt hành động mỗi ngày.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 4 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLWmog_beKivk",
-              },
-            ],
           },
           {
             id: "les-sn-3-2",
@@ -928,12 +902,6 @@ export const INITIAL_COURSES: Course[] = [
             duration: "09:35",
             videoUrl: "https://www.youtube.com/watch?v=9zhJ0_Kt8x0&list=PLS3VcuBRTYgM",
             summary: "Tư duy coi danh sách khách hàng là nguồn vốn doanh nghiệp cùng 3 bước khởi động cho thành viên mới.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 5 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLS3VcuBRTYgM",
-              },
-            ],
           },
           {
             id: "les-sn-4-2",
@@ -983,12 +951,6 @@ export const INITIAL_COURSES: Course[] = [
             duration: "14:11",
             videoUrl: "https://www.youtube.com/watch?v=WQFqrHQ-IOM&list=PLLhuZqkrm-2g",
             summary: "Hiểu rõ vì sao sự kiện là đòn bẩy sống còn và 5 loại sự kiện cốt lõi giúp nhân bản hệ thống nhanh.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 6 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLLhuZqkrm-2g",
-              },
-            ],
           },
           {
             id: "les-sn-5-2",
@@ -1038,12 +1000,6 @@ export const INITIAL_COURSES: Course[] = [
             duration: "22:04",
             videoUrl: "https://www.youtube.com/watch?v=YTzKwGdyJwM&list=PLFFu0RaHp_c8",
             summary: "Quy trình tuyển dụng chuẩn mực bắt đầu từ nghệ thuật sưởi ấm chân thành, 4 bước setup và 6 quy tắc vàng.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 7 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLFFu0RaHp_c8",
-              },
-            ],
           },
           {
             id: "les-sn-6-2",
@@ -1134,12 +1090,6 @@ export const INITIAL_COURSES: Course[] = [
             isFreePreview: true,
             summary:
               "Phân tích rõ công thức X = Y giữa hành động và kết quả, sự khác biệt cốt lõi giữa đi làm kiếm thu nhập tuyến tính và xây dựng tài sản bền vững.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 1 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLRdJ-g96H2DE",
-              },
-            ],
           },
           {
             id: "les-free-1-2",
@@ -1215,12 +1165,6 @@ export const INITIAL_COURSES: Course[] = [
             isFreePreview: true,
             summary:
               "Phân biệt Outbound và Inbound Marketing 0đ cùng Quy tắc 20 điểm chạm giúp xây dựng nguồn khách hàng chủ động tìm đến mỗi ngày.",
-            resources: [
-              {
-                title: "Mở trọn bộ Danh sách phát YouTube Bài 2 (6 Tập)",
-                url: "https://www.youtube.com/playlist?list=PLHhoCPIawago",
-              },
-            ],
           },
           {
             id: "les-free-2-2",
