@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cổng Đối Tác Affiliate — Hoa Hồng 10% Đến 20% Trọn Đời",
+  description:
+    "Chia sẻ 1 link duy nhất trên toàn hệ thống Ohana Academy: nhận 10% mọi gói thương mại và 20% trọn đời cho Gói Hội Viên Membership.",
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: "/affiliate",
+    title: "Chương Trình Affiliate Ohana Academy — Hoa Hồng 10% Đến 20%",
+    description:
+      "Chia sẻ 1 link duy nhất: nhận 10% mọi Khóa/Gói Thương Mại & 20% trọn đời cho Gói Hội Viên Membership.",
+    images: [
+      {
+        url: "/ohana/banner_ohana_ai_mastery_cyber.jpg",
+        width: 1024,
+        height: 576,
+        type: "image/jpeg",
+        alt: "Chương Trình Affiliate Ohana Academy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Chương Trình Affiliate Ohana Academy — Hoa Hồng 10% Đến 20%",
+    description:
+      "Chia sẻ 1 link duy nhất, tự động ghi nhận hoa hồng 10%–20% trên toàn hệ thống.",
+    images: ["/ohana/banner_ohana_ai_mastery_cyber.jpg"],
+  },
+};
+
+export default function AffiliateLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}

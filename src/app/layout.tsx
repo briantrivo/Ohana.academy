@@ -18,10 +18,46 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "700"],
 });
 
+const SITE_URL = "https://ohanaai-academy.vercel.app";
+const DEFAULT_OG_IMAGE = "/ohana/banner_ohana_ai_academy_cyber.jpg";
+
 export const metadata: Metadata = {
-  title: "OHANA ACADEMY | Nền Tảng Đào Tạo Nội Bộ & Khóa Học Thực Chiến Astronixa",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "OHANA ACADEMY | Nền Tảng Đào Tạo Nội Bộ & Khóa Học Thực Chiến Astronixa",
+    template: "%s | OHANA ACADEMY",
+  },
   description:
-    "Hệ thống E-Learning chính thức của Ohana & Astronixa: Đào tạo nội bộ đội ngũ toàn quốc, khóa học cộng đồng miễn phí và chương trình làm chủ AI kinh doanh thực chiến.",
+    "Hệ thống E-Learning chính thức của Ohana & Astronixa: Đào tạo AI kinh doanh thực chiến ra sản phẩm thật (5 AI Agent 24/7, Gemini Pro 5 TB, Hội viên VIP cập nhật hàng tuần), VietQR kích hoạt 3 giây & Affiliate 10–20%.",
+  icons: {
+    icon: "/ohana/astronixa_logo.jpg",
+    apple: "/ohana/astronixa_logo.jpg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: SITE_URL,
+    siteName: "OHANA ACADEMY — Astronixa E-Learning",
+    title: "OHANA ACADEMY — Hệ Thống E-Learning Thực Chiến & Đào Tạo AI Astronixa",
+    description:
+      "Làm chủ AI kinh doanh thực chiến: Xây dựng 5 AI Agent 24/7, Gói Tài khoản Gemini Pro 5 TB, Hội Viên VIP cập nhật hàng tuần, thanh toán VietQR tự động 3 giây & Affiliate 10–20% trọn đời.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1024,
+        height: 576,
+        type: "image/jpeg",
+        alt: "OHANA ACADEMY — Làm Chủ AI Kinh Doanh Thực Chiến",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OHANA ACADEMY — Hệ Thống E-Learning Thực Chiến & Đào Tạo AI Astronixa",
+    description:
+      "Làm chủ AI kinh doanh thực chiến, VietQR tự động kích hoạt sau 3 giây & cơ chế Affiliate 10–20% toàn hệ thống.",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({
