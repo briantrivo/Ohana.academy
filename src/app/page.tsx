@@ -90,7 +90,7 @@ export default function HomePage() {
               </p>
 
               {/* Quick Dual-Mode Action Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 items-stretch">
                 <button
                   type="button"
                   onClick={() => {
@@ -99,18 +99,19 @@ export default function HomePage() {
                       .getElementById("catalog")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="text-left p-4 rounded-2xl bg-purple-950/35 hover:bg-purple-900/40 border border-purple-500/35 transition-all cursor-pointer group"
+                  className="text-left p-4 rounded-2xl bg-purple-950/35 hover:bg-purple-900/40 border border-purple-500/35 transition-all cursor-pointer group flex flex-col justify-start"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-300 uppercase tracking-wider">
-                      <Building2 className="w-4 h-4" /> Hướng 1: Nội Bộ Ohana
+                  <div className="flex items-start justify-between gap-2 w-full">
+                    <span className="inline-flex items-start gap-1.5 text-xs font-bold text-purple-300 uppercase tracking-wider leading-snug">
+                      <Building2 className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>Hướng 1: Thành Viên Nội Bộ Ohana</span>
                     </span>
-                    <ArrowRight className="w-4 h-4 text-purple-300 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-purple-300 group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                  <div className="text-sm font-bold text-white mt-1.5">
-                    Đào Tạo Nhân Sự &amp; Đối Tác
+                  <div className="text-sm font-bold text-white mt-2 leading-snug">
+                    Đào Tạo Nhân Sự Affiliate &amp; Khách Hàng Đối Tác
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
                     Đăng nhập tài khoản nội bộ hoặc dùng mã nhân sự để mở khóa toàn bộ học phần nội bộ.
                   </p>
                 </button>
@@ -123,20 +124,28 @@ export default function HomePage() {
                       .getElementById("catalog")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="text-left p-4 rounded-2xl bg-cyan-950/30 hover:bg-cyan-900/35 border border-cyan-500/35 transition-all cursor-pointer group"
+                  className="text-left p-4 rounded-2xl bg-cyan-950/30 hover:bg-cyan-900/35 border border-cyan-500/35 transition-all cursor-pointer group flex flex-col justify-start"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 uppercase tracking-wider">
-                      <QrCode className="w-4 h-4" /> Hướng 2: Thương Mại &amp; Phễu
+                  <div className="flex items-start justify-between gap-2 w-full">
+                    <span className="inline-flex items-start gap-1.5 text-xs font-bold text-cyan-300 uppercase tracking-wider leading-snug">
+                      <QrCode className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        Hướng 2: Khóa học Thương Mại &amp; Chương Trình Đào Tạo Trao Giá Trị Miễn Phí.
+                      </span>
                     </span>
-                    <ArrowRight className="w-4 h-4 text-cyan-300 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-cyan-300 group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                  <div className="text-sm font-bold text-white mt-1.5">
-                    Bán Khóa Học Quét VietQR
+                  <div className="text-sm font-bold text-white mt-2 leading-snug">
+                    Khóa Học Thực Chiến Theo Nhu Cầu, Thanh Toán Nhanh, Sở Hữu 1 lần ứng dụng trọn đời.
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    Học thử miễn phí, đăng nhập Google/Email, chuyển khoản ACB tự động kích hoạt.
-                  </p>
+                  <div className="text-[11px] text-slate-400 mt-1 space-y-1 leading-relaxed">
+                    <p>
+                      Học thử miễn phí, đăng nhập Google/Email, chuyển khoản ACB tự động kích hoạt 24/7.
+                    </p>
+                    <p className="text-cyan-200/90 font-medium">
+                      Chương trình Affiliate AI hấp dẫn giới thiệu nhận hoa hồng vĩnh viễn theo Gói Member Ship.
+                    </p>
+                  </div>
                 </button>
               </div>
 
