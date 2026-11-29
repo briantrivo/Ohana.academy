@@ -94,6 +94,36 @@ export const SAMPLE_MEMBERSHIP_COURSE: Course = {
           publishedAt: "2026-11-25T09:00:00.000Z",
           summary:
             "Hướng dẫn triển khai trợ lý AI hỗ trợ tư vấn khách hàng, cá nhân hóa nội dung chăm sóc và tối ưu hiệu suất làm việc nhóm.",
+          quiz: [
+            {
+              id: "q-mem-1",
+              question:
+                "Quy trình sản xuất Video AI & Poster đa kênh trong 15 phút (Cập Nhật #01) mang lại lợi thế nào cho chủ kinh doanh?",
+              options: [
+                "Phải thuê thêm đội thiết kế riêng tốn chi phí cao",
+                "Rút ngắn thời gian làm truyền thông thủ công mà vẫn giữ hình ảnh thương hiệu đồng bộ trên Facebook, Zalo và Ohana",
+                "Chỉ dùng được một lần duy nhất không thể nhân bản",
+                "Không thể áp dụng cho ngành dịch vụ hay bán lẻ",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Kết hợp công cụ AI tạo ảnh, viết kịch bản và dựng video giúp duy trì nhịp truyền thông đa kênh nhanh, đều và đồng nhất nhận diện.",
+            },
+            {
+              id: "q-mem-2",
+              question:
+                "Hệ thống AI tự động hóa chăm sóc & chốt đơn (Cập Nhật #02) đạt tỷ lệ chuyển đổi cao nhất khi kết hợp yếu tố nào?",
+              options: [
+                "Gửi tin nhắn mẫu chung chung giống hệt nhau cho mọi khách",
+                "Cá nhân hóa kịch bản chăm sóc theo điểm chạm khách hàng, nạp dữ liệu sản phẩm chuẩn và kết nối người tư vấn kịp thời",
+                "Bỏ qua hoàn toàn câu hỏi thực tế của khách hàng",
+                "Chỉ gửi báo giá ngay mà không tư vấn nhu cầu",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Trợ lý AI được nạp dữ liệu sản phẩm chính xác kết hợp kịch bản chăm sóc cá nhân hóa giúp tăng niềm tin và tỷ lệ chốt đơn bền vững.",
+            },
+          ],
         },
       ],
     },
@@ -313,6 +343,36 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://www.youtube.com/watch?v=p9S_nIeaoYM&list=PLfgrGuKaRnYY",
             summary:
               "Chuyển hóa ảnh tĩnh AI thành video quảng cáo có chuyển động mượt mà thông qua case study thực tế F&B & thương hiệu Ohana.",
+            quiz: [
+              {
+                id: "q-b1-1",
+                question:
+                  "Để tạo ảnh Avatar doanh nhân và Poster thương mại sắc nét chuẩn Studio ngay lần đầu bằng AI (Buổi 1), cần viết câu lệnh theo công thức nào?",
+                options: [
+                  "Chỉ gõ 2–3 từ ngắn gọn không mô tả bối cảnh",
+                  "Prompt 6 yếu tố (Chủ thể, Trang phục/Thần thái, Bối cảnh, Ánh sáng, Góc máy, Phong cách/Tỷ lệ) kết hợp ảnh tham chiếu chuẩn",
+                  "Không bao giờ dùng ảnh tham chiếu khuôn mặt",
+                  "Viết ngẫu nhiên không cần tỷ lệ khung hình",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Công thức Prompt 6 yếu tố kết hợp ảnh tham chiếu giúp giữ nguyên thần thái nhân vật và tạo ra ấn phẩm thương mại chuẩn Studio.",
+              },
+              {
+                id: "q-b1-2",
+                question:
+                  "Quy trình chuẩn để biến ảnh tĩnh AI thành Video quảng cáo hút khách trong Tập 6/6 là gì?",
+                options: [
+                  "Dùng ảnh mờ vỡ nét để AI tự đoán sản phẩm",
+                  "Thiết kế ảnh gốc/Poster chuẩn bố cục trước rồi chuyển sang công cụ tạo chuyển động Video AI kèm thông điệp rõ ràng",
+                  "Đăng ảnh tĩnh thô không có kịch bản hay thông điệp",
+                  "Chỉ chèn nhạc nền mà không hiển thị sản phẩm",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Ảnh gốc có bố cục, ánh sáng và nhận diện chuẩn là nền tảng giúp video AI chuyển động mượt và truyền tải đúng thông điệp bán hàng.",
+              },
+            ],
           },
         ],
       },
@@ -380,6 +440,36 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://www.youtube.com/playlist?list=PLfgrGuKaRnYY",
             summary:
               "Cầm tay chỉ việc: Tự tay xuất bản trọn bộ 10 banner 1080x1080 và video AI hoàn chỉnh cho chính dự án kinh doanh của bạn.",
+            quiz: [
+              {
+                id: "q-b2-1",
+                question:
+                  "Khi huấn luyện Trợ lý AI viết bài bán hàng trên Gemini Gem trong Buổi 2, bộ công thức nào giúp bài viết thu hút và chốt đơn hiệu quả?",
+                options: [
+                  "Viết lan man dài hàng nghìn chữ không có mở đầu thu hút",
+                  "Khung cấu trúc bài bán hàng 4IS kết hợp kho 50 Content Hook mở đầu giữ chân người đọc",
+                  "Sao chép nguyên văn bài của đối thủ không chỉnh sửa",
+                  "Chỉ đăng giá sản phẩm mà không nêu lợi ích khách hàng",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Khung 4IS kết hợp 50 Content Hook giúp Trợ lý AI trên Gemini Gem viết bài ngắn gọn, đúng tâm lý mua hàng cho đa ngành.",
+              },
+              {
+                id: "q-b2-2",
+                question:
+                  "Sản phẩm đầu ra thực chiến của Buổi 2 & Workshop 1 kết hợp công cụ Vũ Tư AI là gì?",
+                options: [
+                  "Chỉ đọc lý thuyết mà không xuất bản sản phẩm",
+                  "Bộ 10 Banner 1080x1080 và Video AI 40 giây có thoại tự nhiên áp dụng ngay cho dự án kinh doanh cá nhân",
+                  "Một đoạn văn bản nháp chưa có hình ảnh",
+                  "Chỉ tạo duy nhất 1 ảnh đại diện",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Mỗi học viên hoàn thiện trọn bộ 10 Banner 1080x1080 cùng Video AI 40 giây để đăng bán hàng ngay sau Workshop 1.",
+              },
+            ],
           },
         ],
       },
@@ -412,6 +502,36 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://vimeo.com/76979871",
             summary:
               "Đóng gói trợ lý ảo riêng của bạn và nạp dữ liệu bảng giá, sản phẩm độc quyền để bot phục vụ công việc hàng ngày.",
+            quiz: [
+              {
+                id: "q-w2-1",
+                question:
+                  "Hệ thống Content Engine 30 ngày (Buổi 3) giúp cá nhân và doanh nghiệp giải quyết vấn đề lớn nhất nào?",
+                options: [
+                  "Bí ý tưởng, đăng bài thất thường và thiếu phong cách thương hiệu nhất quán",
+                  "Không cần xác định tệp khách hàng mục tiêu",
+                  "Tự động bỏ qua việc kiểm duyệt chất lượng nội dung",
+                  "Chỉ áp dụng được cho 1 kênh mạng xã hội duy nhất",
+                ],
+                correctIndex: 0,
+                explanation:
+                  "Content Engine 30 ngày chuẩn hóa ý tưởng, cấu trúc và giọng văn cá nhân hóa, giúp lên lịch nội dung đều đặn trọn cả tháng.",
+              },
+              {
+                id: "q-w2-2",
+                question:
+                  "Vì sao cần nạp dữ liệu độc quyền (bảng giá, thông tin sản phẩm, FAQ) khi đóng gói Trợ lý AI riêng ở Workshop 2?",
+                options: [
+                  "Để Trợ lý AI trả lời chung chung như công cụ công cộng",
+                  "Giúp Trợ lý AI hiểu sâu sản phẩm, báo giá chính xác và phản hồi đúng quy trình riêng của doanh nghiệp",
+                  "Không có tác dụng gì đến câu trả lời của AI",
+                  "Chỉ để làm tăng dung lượng bộ nhớ",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Nạp tri thức độc quyền giúp Trợ lý AI hoạt động như nhân sự am hiểu thực sự sản phẩm và chính sách của chính bạn.",
+              },
+            ],
           },
         ],
       },
@@ -444,6 +564,36 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://vimeo.com/76979871",
             summary:
               "Chuyên gia trực tiếp audit và chỉnh sửa giao diện Landing Page của bạn để tối đa tỷ lệ chốt đơn.",
+            quiz: [
+              {
+                id: "q-w3-1",
+                question:
+                  "Thứ tự chuẩn của một Phễu Bán Hàng (Sales Funnel) chuyển đổi cao được xây dựng trong Tuần 03 là gì?",
+                options: [
+                  "Chốt gói đắt nhất ngay khi khách chưa biết thương hiệu",
+                  "Mồi câu giá trị (Lead Magnet) → Sản phẩm đầu phễu/chủ lực → Chăm sóc & gia tăng giá trị (Upsell)",
+                  "Chỉ chạy quảng cáo mà không cần trang đích hay chăm sóc",
+                  "Thu thập thông tin khách hàng rồi bỏ trống không liên hệ",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Phễu bán hàng từng bước tạo niềm tin từ Lead Magnet đến sản phẩm chủ lực và Upsell giúp tối ưu chi phí và giá trị vòng đời khách hàng.",
+              },
+              {
+                id: "q-w3-2",
+                question:
+                  "Khi Audit tối ưu Landing Page bán hàng ở Workshop 3, yếu tố nào tác động mạnh nhất đến tỷ lệ chốt đơn?",
+                options: [
+                  "Chèn càng nhiều chữ dài đặc kín màn hình càng tốt",
+                  "Tiêu đề đánh trúng nỗi đau/lợi ích, minh chứng uy tín rõ ràng, hiển thị chuẩn di động và nút CTA nổi bật",
+                  "Ẩn nút đăng ký xuống tận cuối trang không ai thấy",
+                  "Dùng 10 phông chữ khác nhau trên cùng 1 trang",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Bố cục rõ ràng, thông điệp đúng nhu cầu, bằng chứng thực tế và CTA dễ bấm trên điện thoại quyết định tỷ lệ chuyển đổi của Landing Page.",
+              },
+            ],
           },
         ],
       },
@@ -585,6 +735,36 @@ export const INITIAL_COURSES: Course[] = [
             videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw",
             summary:
               "Hướng dẫn thực chiến triển khai Google Antigravity kết hợp 3 AI Agent tự động sản xuất nội dung, thiết kế banner và dựng video quảng bá đa nền tảng.",
+            quiz: [
+              {
+                id: "q-ag-1-1",
+                question:
+                  "Trong Buổi 1 thực chiến Google Antigravity, mô hình 3 AI Agent phối hợp cùng nhau thực hiện những đầu việc cốt lõi nào?",
+                options: [
+                  "Chỉ trả lời tin nhắn văn bản đơn lẻ",
+                  "Tự động sản xuất nội dung (Content), thiết kế Banner thương hiệu và dựng Video quảng bá đa kênh",
+                  "Chỉ chỉnh sửa bảng tính kế toán nội bộ",
+                  "Không thể phối hợp nhiều công cụ cùng lúc",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Mô hình 3 AI Agent trên Antigravity giúp đồng bộ trọn chuỗi Content + Banner + Video đa nền tảng nhanh chóng và nhất quán.",
+              },
+              {
+                id: "q-ag-1-2",
+                question:
+                  "Lợi ích lớn nhất khi ứng dụng Google Antigravity và đội ngũ AI Agent thay cho thao tác thủ công là gì?",
+                options: [
+                  "Tăng thời gian làm việc thủ công mỗi ngày",
+                  "Tiết kiệm chi phí, giảm thao tác lặp lại và duy trì nhịp marketing xây thương hiệu cá nhân 24/7",
+                  "Chỉ hoạt động được khi có 10 nhân sự trực máy",
+                  "Không thể tùy biến theo ngành nghề kinh doanh",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Tự động hóa quy trình bằng AI Agent giúp một cá nhân hoặc đội nhóm tinh gọn vận hành hệ thống marketing liên tục 24/7.",
+              },
+            ],
           },
           {
             id: "les-ag-2",
@@ -608,6 +788,20 @@ export const INITIAL_COURSES: Course[] = [
                 correctIndex: 1,
                 explanation:
                   "Kết hợp Google Antigravity, Hệ thống Content 30 ngày và Bộ 5 AI Agent giúp tự động hóa toàn diện từ nội dung, hình ảnh, video đến chăm sóc khách hàng.",
+              },
+              {
+                id: "q-ag-2",
+                question:
+                  "Trong Buổi 2, vai trò cốt lõi của việc đóng gói Skill & Workflow tự động trên Hệ sinh thái SaaS Ohana AI là gì?",
+                options: [
+                  "Viết lại toàn bộ câu lệnh thủ công từ đầu mỗi lần chạy",
+                  "Chuẩn hóa quy trình theo từng bước rõ ràng để AI Agent thực thi nhất quán, ít lỗi và dễ nhân bản cho đội nhóm",
+                  "Chỉ dùng để lưu trữ ảnh tĩnh không tự động hóa",
+                  "Loại bỏ hoàn toàn nhu cầu xây dựng thương hiệu cá nhân",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Đóng gói Skill & Workflow chuẩn hóa giúp hệ thống AI chạy đúng kịch bản lặp lại ổn định và dễ dàng chuyển giao cho cộng tác viên/đội ngũ.",
               },
             ],
           },
@@ -782,6 +976,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "16:33",
             videoUrl: "https://www.youtube.com/watch?v=9wWnzvdW6Nc&list=PLal05KouIuHs",
             summary: "7 tâm thái cốt lõi của người làm chủ sự nghiệp và 2 bước hành động ngay giúp Leader mở rộng thị trường.",
+            quiz: [
+              {
+                id: "q-sn-1-1",
+                question:
+                  "Trong Bài 1 (Ngôi Nhà Doanh Nghiệp 8 Tầng), vì sao người phát triển hệ thống Ohana cần xây dựng \"Niềm tin 100%\" thay vì 99%?",
+                options: [
+                  "Vì 99% đã quá đủ để bỏ qua việc học tập",
+                  "Chỉ cần 1% nghi ngờ sẽ làm lung lay hành động khi gặp từ chối; niềm tin tuyệt đối vào tầm nhìn, công cụ, đội ngũ và bản thân là nền móng bền vững",
+                  "Chỉ cần tin vào người tuyến trên mà không cần tin bản thân",
+                  "Niềm tin không ảnh hưởng đến kết quả xây đội ngũ",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Niềm tin 100% vào công cụ Astronixa, đội ngũ Upline – Downline và bản thân là nền móng để vượt qua trở ngại và dẫn dắt đội nhóm.",
+              },
+              {
+                id: "q-sn-1-2",
+                question:
+                  "Đâu là tinh thần cốt lõi của \"7 Tâm Thái Người Làm Chủ\" trong hệ thống Ohana Career?",
+                options: [
+                  "Chờ đợi tuyến trên làm thay toàn bộ công việc",
+                  "Chủ động học tập, nhận trách nhiệm 100%, phối hợp chặt chẽ Upline – Downline và kiên trì hành động theo lộ trình 8 bài",
+                  "Làm việc cảm tính không cần bám theo hệ thống",
+                  "Chỉ tập trung bán lẻ một lần rồi dừng lại",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Người làm chủ luôn chủ động học hỏi, chịu trách nhiệm 100% kết quả của mình và đồng hành kỷ luật cùng hệ thống Ohana-C.",
+              },
+            ],
           },
         ],
       },
@@ -831,6 +1055,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "19:03",
             videoUrl: "https://www.youtube.com/watch?v=cWixRdLa4Ro&list=PLBciTYuHnthY",
             summary: "Lộ trình chinh phục chiến dịch RP 30.000$, công thức nhân bản 1 ra 6 và bảng thang giá trị Ohana.",
+            quiz: [
+              {
+                id: "q-sn-2-1",
+                question:
+                  "Chính sách trả thưởng Astronixa Ohana trong Bài 2 & 3 nổi bật với hệ thống quyền lợi nào?",
+                options: [
+                  "Chỉ có duy nhất 1 khoản thưởng bán lẻ nhỏ",
+                  "6 quyền lợi vàng gồm Hoa hồng Affiliate trực tiếp, Leadership Bonus theo chênh lệch nhánh, quyền lợi cổ phần/cổ tức và chiến dịch thưởng RP",
+                  "Không có chính sách phát triển lãnh đạo hay cổ phần",
+                  "Phụ thuộc hoàn toàn vào may mắn không có sơ đồ minh bạch",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Sơ đồ trả thưởng Astronixa minh bạch với 6 quyền lợi vàng kết hợp thu nhập ngắn hạn (Affiliate) và tài sản dài hạn (Leadership, cổ tức, cổ phần).",
+              },
+              {
+                id: "q-sn-2-2",
+                question:
+                  "Ý nghĩa của Công thức \"1 ra 6\" và Quy tắc cân bằng 40% khi xây dựng hệ thống Ohana là gì?",
+                options: [
+                  "Chỉ dồn toàn bộ thành viên vào một nhánh duy nhất",
+                  "Xây dựng cơ cấu nhánh cân đối, nhân bản chuẩn mực giúp hệ thống tăng trưởng bền vững và tối ưu quyền lợi lãnh đạo",
+                  "Ngừng hỗ trợ đội ngũ sau khi tuyển xong",
+                  "Không cần theo dõi cơ cấu các nhánh phát triển",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Áp dụng quy tắc cân bằng 40% và công thức nhân bản 1 ra 6 giúp đội ngũ phát triển đồng đều, bền vững và đạt các mốc thưởng lớn.",
+              },
+            ],
           },
         ],
       },
@@ -880,6 +1134,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "11:01",
             videoUrl: "https://www.youtube.com/watch?v=YZQe_8KkAa0&list=PLWmog_beKivk",
             summary: "14 đầu việc kỷ luật hằng ngày của Leader Ohana giúp duy trì nhịp tăng trưởng đều đặn cho cả đội nhóm.",
+            quiz: [
+              {
+                id: "q-sn-3-1",
+                question:
+                  "Theo Bài 4, mô hình SMART để thiết lập mục tiêu 2026 hiệu quả bao gồm 5 tiêu chí nào?",
+                options: [
+                  "Chung chung, Không đo lường, Bất khả thi, Xa thực tế, Không hạn chót",
+                  "Cụ thể (Specific), Đo lường được (Measurable), Khả thi (Achievable), Thực tế (Relevant) và Có thời hạn (Time-bound)",
+                  "Chỉ cần viết ra giấy một lần rồi cất đi",
+                  "Chỉ đặt mục tiêu ngắn hạn 1 ngày không cần tầm nhìn 5 năm",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Mục tiêu SMART giúp biến mong muốn mơ hồ thành con số cụ thể, có hạn chót rõ ràng để đo lường tiến độ từng tuần, từng tháng.",
+              },
+              {
+                id: "q-sn-3-2",
+                question:
+                  "Chìa khóa biến mục tiêu 5 năm (2026–2030) thành kết quả thực tế theo Tập 6/6 là gì?",
+                options: [
+                  "Chỉ đợi đến khi có cảm hứng mới hành động",
+                  "Chia nhỏ thành kế hoạch năm – quý – tháng và duy trì kỷ luật hoàn thành đều đặn 14 đầu việc lịch ngày của Leader Ohana",
+                  "Đổi mục tiêu liên tục mỗi tuần",
+                  "Không cần đánh giá Bánh Xe Cuộc Đời 8 lĩnh vực",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Kỷ luật thực thi đều đặn 14 đầu việc mỗi ngày giúp duy trì nhịp độ tăng trưởng bền bỉ cho bản thân và toàn đội nhóm.",
+              },
+            ],
           },
         ],
       },
@@ -929,6 +1213,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "22:53",
             videoUrl: "https://www.youtube.com/watch?v=xkAOtka823M&list=PLS3VcuBRTYgM",
             summary: "Kỹ năng thiết lập cuộc hẹn tỷ lệ cao, nắm chắc nền tảng pháp lý minh bạch và mục tiêu chiến dịch thi đua.",
+            quiz: [
+              {
+                id: "q-sn-4-1",
+                question:
+                  "Trong Bài 5, vì sao danh sách 100–200 khách hàng tiềm năng được ví như \"nguồn vốn của doanh nghiệp\"?",
+                options: [
+                  "Chỉ để lưu cho đẹp mắt không cần phân loại",
+                  "Là nguyên liệu đầu vào để phân loại thị trường Nóng – Ấm – Lạnh, xác định 4 tầm khách hàng và lên lịch tiếp cận chủ động theo quy luật 80/20",
+                  "Chỉ nên ghi nhớ trong đầu không cần viết ra file",
+                  "Chỉ liên hệ người thân trong gia đình rồi dừng lại",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Danh sách khách hàng được phân loại rõ thị trường Nóng – Ấm – Lạnh và 4 tầm khách hàng giúp bạn luôn chủ động nguồn đầu vào và ưu tiên đúng đối tượng.",
+              },
+              {
+                id: "q-sn-4-2",
+                question:
+                  "Mục đích của việc điền chuẩn Form HD và gửi vào Group Tham Vấn trước khi thiết lập cuộc hẹn là gì?",
+                options: [
+                  "Làm mất thêm thời gian không cần thiết",
+                  "Giúp Leader/tuyến trên nắm rõ chân dung, nhu cầu và phân tích Profile Zalo/FB để tham vấn chiến lược tiếp cận chốt hẹn hiệu quả nhất",
+                  "Thay thế hoàn toàn việc trò chuyện với khách hàng",
+                  "Chỉ áp dụng cho người đã làm lâu năm",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Điền Form HD chuẩn giúp đội ngũ tham vấn đánh giá đúng nhu cầu và đưa ra kịch bản tiếp cận sắc bén ngay trước buổi hẹn.",
+              },
+            ],
           },
         ],
       },
@@ -978,6 +1292,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "17:21",
             videoUrl: "https://www.youtube.com/watch?v=4uSVkkyhz0A&list=PLLhuZqkrm-2g",
             summary: "Ứng dụng công cụ Zalo OA Tích Vàng, Landing Page và công thức đưa đều đặn 5–10 khách chất lượng mỗi sự kiện.",
+            quiz: [
+              {
+                id: "q-sn-5-1",
+                question:
+                  "Trong Bài 6, vì sao kỹ năng \"Mượn lực sự kiện\" (Business Meeting, Workshop AI...) được ví như \"1 lần bằng nói 100 lần\"?",
+                options: [
+                  "Vì không cần mời khách hàng tham dự",
+                  "Môi trường chuyên nghiệp, năng lượng cộng đồng và phần chia sẻ chuẩn hóa từ diễn giả giúp khách hàng cảm nhận trọn vẹn giá trị và dễ ra quyết định",
+                  "Vì sự kiện chỉ tổ chức một lần mỗi năm",
+                  "Vì người mời có thể về sớm ngay khi sự kiện vừa bắt đầu",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Sự kiện hội tụ đầy đủ năng lượng đội ngũ, minh chứng thực tế và chuyên gia chia sẻ, giúp khuếch đại niềm tin gấp nhiều lần so với tự nói đơn lẻ.",
+              },
+              {
+                id: "q-sn-5-2",
+                question:
+                  "Checklist chuẩn mực TRƯỚC – TRONG – SAU sự kiện của Leader Ohana là gì?",
+                options: [
+                  "Đến muộn, kể hết nội dung trước và không cần liên hệ lại sau sự kiện",
+                  "Đến sớm 30 phút đón khách, giao lưu chéo tuyến trên không spoil nội dung trước, ghi chép \"Cuốn Sổ Triệu Đô\" và họp After ngay sau sự kiện",
+                  "Ngồi xem điện thoại riêng suốt buổi sự kiện",
+                  "Chờ 2 tuần sau sự kiện mới nhắn tin hỏi thăm khách",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Tuân thủ đầy đủ quy trình Trước – Trong – Sau sự kiện và chăm sóc trong 24–48 giờ vàng giúp tối đa tỷ lệ chuyển đổi từ 5–10 khách mỗi sự kiện.",
+              },
+            ],
           },
         ],
       },
@@ -1027,6 +1371,36 @@ export const INITIAL_COURSES: Course[] = [
             duration: "21:49",
             videoUrl: "https://www.youtube.com/watch?v=2sCYLCY6ySI&list=PLFFu0RaHp_c8",
             summary: "Cập nhật thông tin công nghệ hệ sinh thái Astronixa và demo trực tiếp AI Agent Zalo OA trên Ohana Super App.",
+            quiz: [
+              {
+                id: "q-sn-6-1",
+                question:
+                  "Trong Bài 7, tâm thế chuẩn xác nhất khi thực hiện quy trình \"Sưởi ấm & Mở nắp chai\" tuyển dụng là gì?",
+                options: [
+                  "Ép buộc khách hàng nghe cơ hội ngay khi chưa hỏi thăm nhu cầu",
+                  "Tâm thế \"Tò mò yêu thương\" — lắng nghe chân thành, bắt sóng đúng nỗi đau/khao khát để khách hàng chủ động hỏi về cơ hội",
+                  "Gửi hàng loạt tin nhắn quảng cáo rập khuôn cho người lạ",
+                  "Tranh luận gay gắt khi khách hàng chưa sẵn sàng",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Tâm thế Tò mò yêu thương kết hợp 4 bước Mở nắp chai giúp cuộc trò chuyện tự nhiên, tạo thiện cảm và khơi gợi nhu cầu thật từ khách hàng.",
+              },
+              {
+                id: "q-sn-6-2",
+                question:
+                  "Kết hợp kỹ thuật \"Mở nắp chai\" với công cụ công nghệ (AI Agent Zalo OA trên Ohana Super App) mang lại đòn bẩy gì?",
+                options: [
+                  "Thay thế hoàn toàn tình cảm và sự chân thành với đối tác",
+                  "Vừa giữ sự kết nối ấm áp của con người vừa tận dụng tự động hóa để chăm sóc, quản trị và nhân bản hệ thống nhanh trong 3–5 năm",
+                  "Chỉ dùng được cho lập trình viên chuyên nghiệp",
+                  "Không áp dụng được cho đội ngũ phát triển thị trường",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Kết hợp kỹ năng kết nối con người với đòn bẩy công nghệ Ohana Super App & AI Agent Zalo OA giúp rút ngắn hành trình xây dựng sự nghiệp bền vững.",
+              },
+            ],
           },
         ],
       },
@@ -1137,6 +1511,36 @@ export const INITIAL_COURSES: Course[] = [
             isFreePreview: true,
             summary:
               "Góc nhìn sâu sắc về giá trị quỹ thời gian 80 năm cuộc đời và chiến lược đầu tư thời gian thông minh để kiến tạo tự do tài chính.",
+            quiz: [
+              {
+                id: "q-free-1-1",
+                question:
+                  "Theo công thức X = Y (Hành Động & Kết Quả) trong Bài 1, điều kiện tiên quyết để tạo ra kết quả mới khác biệt là gì?",
+                options: [
+                  "Giữ nguyên hành động cũ và chờ may mắn thay đổi",
+                  "Thay đổi hành động cũ (X), xác lập mục tiêu rõ ràng và ứng dụng đòn bẩy hệ thống công nghệ để tạo dựng tài sản bền vững",
+                  "Chỉ tập trung làm công việc thủ công lặp lại mỗi ngày",
+                  "Không cần xác lập mục tiêu hay kế hoạch dài hạn",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Muốn có kết quả Y mới thì bắt buộc phải thay đổi hành động X cũ, chuyển từ tư duy kiếm tiền tuyến tính sang xây dựng hệ thống tài sản.",
+              },
+              {
+                id: "q-free-1-2",
+                question:
+                  "Bài học về dòng tiền Big Data và \"Tỷ Phú Thời Gian 80 Năm\" trong Bài 1 nhấn mạnh thông điệp cốt lõi nào?",
+                options: [
+                  "Quỹ thời gian là vô hạn nên có thể trì hoãn tùy ý",
+                  "Lựa chọn đúng xu thế công nghệ & nền tảng quan trọng hơn nỗ lực đơn lẻ; cần đầu tư quỹ thời gian thông minh vào xây dựng tài sản",
+                  "Chỉ có các tập đoàn lớn mới tận dụng được xu thế ứng dụng số",
+                  "Nỗ lực mù quáng không cần quan tâm hướng dịch chuyển dòng tiền",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Mỗi người đều có quỹ thời gian hữu hạn 80 năm — lựa chọn đúng xu thế công nghệ & đòn bẩy hệ thống quyết định chất lượng cuộc sống.",
+              },
+            ],
           },
         ],
       },
@@ -1216,30 +1620,30 @@ export const INITIAL_COURSES: Course[] = [
               {
                 id: "q-free-1",
                 question:
-                  "Trong Bài 1 (Tư Duy Hành Động & Kết Quả), nguyên tắc cốt lõi để tạo ra kết quả mới khác biệt là gì?",
-                options: [
-                  "Giữ nguyên hành động cũ và chờ may mắn thay đổi",
-                  "Thay đổi hành động (X), lựa chọn đúng xu thế công nghệ & quản trị quỹ thời gian để xây dựng tài sản bền vững",
-                  "Chỉ tập trung vào công việc thủ công lặp lại mỗi ngày",
-                  "Không cần xác lập mục tiêu rõ ràng",
-                ],
-                correctIndex: 1,
-                explanation:
-                  "Theo công thức X = Y, muốn có kết quả mới phải thay đổi hành động, nắm bắt xu thế công nghệ và sử dụng đòn bẩy hệ thống.",
-              },
-              {
-                id: "q-free-2",
-                question:
                   "Trong Bài 2 (Traffic AI Agent & Funnel Marketing 0đ), công thức nào giúp chuyển hóa khách lạ thành khách hàng VIP bền vững?",
                 options: [
                   "Gửi tin nhắn spam liên tục một lần duy nhất",
-                  "Chuẩn hóa Profile uy tín, đóng gói quà 0đ hút data, áp dụng Phễu 4 tầng & Quy tắc 20 điểm chạm kết hợp 3 AI Agent đa kênh",
+                  "Chuẩn hóa Profile Zalo uy tín, đóng gói bộ quà 0đ hút data, áp dụng Phễu 4 tầng (3-7-30-30-30) & Quy tắc 20 điểm chạm",
                   "Không cần chuẩn hóa thương hiệu cá nhân",
                   "Chỉ bán hàng ngay ở lần chạm đầu tiên không chăm sóc",
                 ],
                 correctIndex: 1,
                 explanation:
-                  "Sự kết hợp giữa Inbound 0đ, Phễu 4 tầng (3-7-30-30-30), Lead Magnet và AI Agent tự động giúp nuôi dưỡng niềm tin và chuyển đổi tự nhiên.",
+                  "Kết hợp Inbound 0đ, Profile uy tín, bộ quà tặng Lead Magnet và Phễu 4 tầng (3-7-30-30-30) giúp nuôi dưỡng niềm tin và chuyển đổi tự nhiên.",
+              },
+              {
+                id: "q-free-2",
+                question:
+                  "Mô hình Antigravity kết hợp 3 AI Agent và kiến trúc Skill/Workflow trong Tập 5–6 Bài 2 giải quyết bài toán nào?",
+                options: [
+                  "Chỉ tạo ra 1 ảnh đơn lẻ rồi phải làm thủ công phần còn lại",
+                  "Tự động hóa trọn quy trình tạo Content, thiết kế Banner, dựng Video đa kênh và vận hành bền vững trên Hệ sinh thái SaaS Ohana AI",
+                  "Làm tăng chi phí quảng cáo và nhân sự mỗi tháng",
+                  "Không thể áp dụng cho người mới bắt đầu kinh doanh",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Đóng gói Skill & Workflow trên Antigravity giúp 3 AI Agent tự động sản xuất nội dung, banner và video đa kênh liên tục 0đ quảng cáo.",
               },
             ],
           },

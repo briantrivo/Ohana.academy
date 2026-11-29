@@ -573,11 +573,14 @@ export default function LearnCoursePage() {
 
                 {/* Quiz Section if available */}
                 {activeLesson.quiz && activeLesson.quiz.length > 0 && (
-                  <div className="pt-4 border-t border-slate-800 space-y-4">
+                  <div
+                    id="lesson-quiz"
+                    className="pt-4 border-t border-slate-800 space-y-4"
+                  >
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
                         <HelpCircle className="w-5 h-5 text-purple-400" />
-                        Bài Kiểm Tra Sát Hạch Kiến Thức
+                        Bài Thi Ôn Tập &amp; Sát Hạch Cuối Bài
                       </h3>
                       {currentQuizScore !== undefined && (
                         <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 text-xs font-bold">
@@ -645,7 +648,7 @@ export default function LearnCoursePage() {
                       })}
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       {!quizSubmitted ? (
                         <button
                           type="button"
@@ -655,16 +658,37 @@ export default function LearnCoursePage() {
                           Nộp Bài &amp; Chấm Điểm Tự Động
                         </button>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setQuizAnswers({});
-                            setQuizSubmitted(false);
-                          }}
-                          className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
-                        >
-                          Làm Lại Bài Kiểm Tra
-                        </button>
+                        <>
+                          {(() => {
+                            const total = activeLesson.quiz?.length || 1;
+                            const correct = (activeLesson.quiz || []).filter(
+                              (q) => quizAnswers[q.id] === q.correctIndex
+                            ).length;
+                            const pct = Math.round((correct / total) * 100);
+                            return (
+                              <span
+                                role="status"
+                                className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold ${
+                                  pct >= 80
+                                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+                                    : "bg-amber-500/15 border-amber-500/40 text-amber-300"
+                                }`}
+                              >
+                                Kết quả: {correct}/{total} câu đúng ({pct}%)
+                              </span>
+                            );
+                          })()}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuizAnswers({});
+                              setQuizSubmitted(false);
+                            }}
+                            className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
+                          >
+                            Làm Lại Bài Thi
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -842,11 +866,26 @@ export default function LearnCoursePage() {
                                 Học thử
                               </span>
                             )}
-                            {lesson.quiz && lesson.quiz.length > 0 && (
-                              <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
-                                Bài thi
-                              </span>
-                            )}
+                            {lesson.quiz && lesson.quiz.length > 0 && (() => {
+                              const lessonScore = user
+                                ? db.quizScores[user.id]?.[lesson.id]
+                                : undefined;
+                              return (
+                                <span
+                                  className={`px-1.5 py-0.5 rounded font-bold ${
+                                    lessonScore !== undefined
+                                      ? lessonScore >= 80
+                                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/35"
+                                        : "bg-amber-500/20 text-amber-300 border border-amber-500/35"
+                                      : "bg-purple-500/20 text-purple-300 border border-purple-500/30"
+                                  }`}
+                                >
+                                  {lessonScore !== undefined
+                                    ? `Bài thi • ${lessonScore}%`
+                                    : "Bài thi"}
+                                </span>
+                              );
+                            })()}
                           </div>
 
                           {/* Ô Xanh: Ký hiệu Tải tài liệu tại đây */}
