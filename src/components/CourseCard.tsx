@@ -98,6 +98,11 @@ export function CourseCard({ course }: { course: Course }) {
               {course.title}
             </h3>
           </Link>
+          {course.tagline && (
+            <p className="text-xs font-semibold hero-tagline-accent mt-1.5 line-clamp-2 leading-snug">
+              {course.tagline}
+            </p>
+          )}
           <p className="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
             {course.subtitle}
           </p>

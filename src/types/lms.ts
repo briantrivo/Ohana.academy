@@ -40,6 +40,7 @@ export interface Course {
   id: string;
   slug: string;
   title: string;
+  tagline?: string;
   subtitle: string;
   category: string;
   accessType: CourseAccessType;

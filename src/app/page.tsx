@@ -38,6 +38,7 @@ export default function HomePage() {
       const matchQuery =
         !q ||
         course.title.toLowerCase().includes(q) ||
+        (course.tagline?.toLowerCase().includes(q) ?? false) ||
         course.subtitle.toLowerCase().includes(q) ||
         course.category.toLowerCase().includes(q);
       return matchTab && matchQuery;

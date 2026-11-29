@@ -29,7 +29,57 @@ body {
 .gradient-text {
   background: linear-gradient(135deg, #00dfd8 0%, #a855f7 55%, #ec4899 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@keyframes heroShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-prefix-accent {
+  background: linear-gradient(95deg, #fde047 0%, #fbbf24 38%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.28));
+}
+
+.hero-title-shimmer {
+  background: linear-gradient(
+    105deg,
+    #ffffff 0%,
+    #a5f3fc 28%,
+    #ffffff 50%,
+    #e9d5ff 74%,
+    #67e8f9 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heroShimmer 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(0, 223, 216, 0.18));
+}
+
+.hero-tagline-accent {
+  background: linear-gradient(95deg, #fef08a 0%, #67e8f9 52%, #e9d5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-shimmer {
+    animation: none;
+    background-position: 0% 50%;
+  }
 }
 
 .glow-card {

@@ -242,9 +242,14 @@ export default function LearnCoursePage() {
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Thông tin khóa học
           </Link>
-          <h1 className="font-display text-lg sm:text-2xl font-extrabold text-white">
-            {course.title}
+          <h1 className="font-display text-lg sm:text-2xl font-extrabold leading-snug">
+            <span className="hero-title-shimmer">{course.title}</span>
           </h1>
+          {course.tagline && (
+            <p className="text-xs sm:text-sm font-semibold hero-tagline-accent mt-0.5">
+              {course.tagline}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-4 shrink-0">

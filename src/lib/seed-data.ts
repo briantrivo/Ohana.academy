@@ -698,7 +698,9 @@ export const INITIAL_COURSES: Course[] = [
   {
     id: "course-ohana-career-partner",
     slug: "quy-trinh-phat-trien-thi-truong-ohana-career",
-    title: "SALE & NETWORK - Phát Triển Thị Trường & Chăm Sóc Đối Tác Ohana Career",
+    title: "SALE & NETWORK - ĐÀO TẠO XÂY HỆ THỐNG BÁN HÀNG SẢN PHẨM SỐ OHANA",
+    tagline:
+      "Hướng Dẫn Phát Triển Hệ thống Affiliate Công Nghệ & Đối Tác Ohana Career",
     subtitle:
       "Chương trình đào tạo Hệ thống Astronixa được xây dựng theo lộ trình bài bản gồm 8 chương, giúp học viên phát triển toàn diện từ tư duy, kỹ năng đến năng lực xây dựng hệ thống kinh doanh bền vững.\n\nChương trình bắt đầu với việc xây dựng niềm tin, thái độ tích cực, xác định mục tiêu và lập kế hoạch rõ ràng. Học viên tiếp tục được hướng dẫn cách lập danh sách khách hàng, phát triển kỹ năng tiếp cận, tuyển dụng và xây dựng đội ngũ hiệu quả.\n\nBên cạnh đó, chương trình đào tạo kỹ năng truyền đạt thông tin, xử lý từ chối, sử dụng công nghệ Web/App của Astronixa, kỹ năng chốt và giải đáp các câu hỏi thường gặp.\n\nCuối cùng, học viên được trang bị phương pháp chăm sóc khách hàng, gắn kết hệ thống thông qua các sự kiện và nâng cao tư duy tham vấn để đồng hành, hỗ trợ đội nhóm phát triển lâu dài, phát triển quản lý chủ chốt trong cộng đồng Ohana.\n\nĐây là nền tảng giúp mỗi thành viên xây dựng sự nghiệp vững chắc, tạo giá trị cho cộng đồng và phát triển bền vững cùng Astronixa.",
     category: "Đào Tạo Nội Bộ Ohana",

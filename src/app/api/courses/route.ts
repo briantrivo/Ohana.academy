@@ -40,10 +40,16 @@ export async function POST(req: NextRequest) {
       (c) => c.id === body.id || c.slug === body.slug
     );
 
+    const existingCourse = existingIdx >= 0 ? db.courses[existingIdx] : undefined;
+
     const courseRecord: Course = {
       id: body.id || `course-${Date.now()}`,
       slug: body.slug,
       title: body.title,
+      tagline:
+        body.tagline !== undefined
+          ? String(body.tagline).trim() || undefined
+          : existingCourse?.tagline,
       subtitle: body.subtitle || "",
       category: body.category || "Chuyên đề Ohana",
       accessType: body.accessType || "commercial",

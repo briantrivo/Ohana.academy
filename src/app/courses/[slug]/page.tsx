@@ -81,6 +81,11 @@ export default function CourseDetailPage() {
     (sum, ch) => sum + ch.lessons.length,
     0
   );
+  const titleMatch = course.title.match(/^(.+?)\s([—–-])\s(.+)$/);
+  const hasShortPrefix = Boolean(titleMatch && titleMatch[1].length <= 28);
+  const titlePrefix = hasShortPrefix && titleMatch ? titleMatch[1] : null;
+  const titleSeparator = hasShortPrefix && titleMatch ? titleMatch[2] : null;
+  const titleMain = hasShortPrefix && titleMatch ? titleMatch[3] : course.title;
 
   const toggleChapter = (id: string) => {
     setOpenChapters((prev) => ({
@@ -146,9 +151,38 @@ export default function CourseDetailPage() {
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-                  {course.title}
-                </h1>
+                <div className="space-y-3">
+                  <h1 className="font-display text-2xl sm:text-4xl font-extrabold leading-[1.18] tracking-tight">
+                    {titlePrefix ? (
+                      <>
+                        <span className="hero-prefix-accent">{titlePrefix}</span>
+                        <span className="text-cyan-400/90 font-normal mx-2">
+                          {titleSeparator}
+                        </span>
+                        <span className="hero-title-shimmer">{titleMain}</span>
+                      </>
+                    ) : (
+                      <span className="hero-title-shimmer">{course.title}</span>
+                    )}
+                  </h1>
+
+                  {course.tagline && (
+                    <div className="flex items-stretch gap-3 pt-0.5">
+                      <span
+                        aria-hidden="true"
+                        className="w-1 rounded-full bg-gradient-to-b from-amber-300 via-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.55)] shrink-0"
+                      />
+                      <p className="font-display text-base sm:text-xl font-bold leading-snug tracking-tight hero-tagline-accent">
+                        {course.tagline}
+                      </p>
+                    </div>
+                  )}
+
+                  <div
+                    aria-hidden="true"
+                    className="h-px w-48 sm:w-72 bg-gradient-to-r from-amber-400/50 via-cyan-400/50 to-transparent"
+                  />
+                </div>
 
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                   {course.subtitle}
