@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { normalizeAffiliateTierOverride } from "@/lib/affiliate";
 import { hashPasswordWithSalt } from "@/lib/auth-crypto";
 import { DEFAULT_INITIAL_COUPONS } from "@/lib/coupons";
 import { DEFAULT_MEMBERSHIP_PLANS } from "@/lib/membership";
@@ -13,6 +14,7 @@ import {
   ActivationCode,
   AffiliateCommission,
   AffiliatePayoutInfo,
+  AffiliateTierLevel,
   CertificateRecord,
   CouponRecord,
   Course,
@@ -213,6 +215,9 @@ export async function readServerDb(): Promise<LMSDatabase> {
       referralCode: row.referral_code ? String(row.referral_code) : undefined,
       referredByUserId: row.referred_by_user_id ? String(row.referred_by_user_id) : undefined,
       affiliateEnabled: Boolean(row.affiliate_enabled),
+      affiliateTierOverride: normalizeAffiliateTierOverride(
+        row.affiliate_tier_override
+      ),
       affiliatePayout:
         row.affiliate_payout && typeof row.affiliate_payout === "object"
           ? (row.affiliate_payout as AffiliatePayoutInfo)
@@ -343,6 +348,12 @@ export async function readServerDb(): Promise<LMSDatabase> {
             buyerName: String(row.buyer_name || ""),
             buyerEmail: String(row.buyer_email || ""),
             status: (row.status as AffiliateCommission["status"]) || "pending",
+            referrerTier:
+              row.referrer_tier === 1 ||
+              row.referrer_tier === 2 ||
+              row.referrer_tier === 3
+                ? (row.referrer_tier as AffiliateTierLevel)
+                : undefined,
             payoutNote: row.payout_note ? String(row.payout_note) : undefined,
             createdAt: String(row.created_at),
             paidAt: row.paid_at ? String(row.paid_at) : undefined,
@@ -421,6 +432,9 @@ export async function writeServerDb(db: LMSDatabase): Promise<LMSDatabase> {
           referral_code: u.referralCode || null,
           referred_by_user_id: u.referredByUserId || null,
           affiliate_enabled: Boolean(u.affiliateEnabled),
+          affiliate_tier_override: normalizeAffiliateTierOverride(
+            u.affiliateTierOverride
+          ),
           affiliate_payout: u.affiliatePayout || null,
           created_at: u.createdAt,
           last_login_at: u.lastLoginAt || null,
@@ -604,6 +618,7 @@ export async function writeServerDb(db: LMSDatabase): Promise<LMSDatabase> {
           buyer_name: c.buyerName,
           buyer_email: c.buyerEmail,
           status: c.status,
+          referrer_tier: c.referrerTier ?? null,
           payout_note: c.payoutNote || null,
           created_at: c.createdAt,
           paid_at: c.paidAt || null,

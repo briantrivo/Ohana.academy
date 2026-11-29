@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Mở quyền Affiliate cho người mua mới & tính hoa hồng (10% khóa lẻ / 20% Membership) cho người giới thiệu
+        // Mở quyền Affiliate cho người mua mới & tính hoa hồng theo cấp bậc (1–3 Sao) cho người giới thiệu
         const buyer = db.users.find((u) => u.id === order.userId);
         if (buyer && !buyer.referralCode) {
           buyer.referralCode = generateReferralCode(buyer.name, buyer.id);

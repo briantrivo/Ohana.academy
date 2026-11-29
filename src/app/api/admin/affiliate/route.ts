@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildClientStateView, getAuthUser } from "@/lib/auth";
-import { generateReferralCode } from "@/lib/affiliate";
+import {
+  generateReferralCode,
+  normalizeAffiliateTierOverride,
+} from "@/lib/affiliate";
 import { readServerDb, writeServerDb } from "@/lib/server-db";
 
 async function requireAdmin(req: NextRequest) {
@@ -114,6 +117,47 @@ export async function POST(req: NextRequest) {
       user.affiliateEnabled = enabled;
       if (enabled && !user.referralCode) {
         user.referralCode = generateReferralCode(user.name, user.id);
+      }
+      await writeServerDb(db);
+      return NextResponse.json({
+        success: true,
+        db: buildClientStateView(db, auth.authUser),
+      });
+    }
+
+    if (action === "set_user_affiliate_tier") {
+      const userId = String(body.userId || "").trim();
+      const rawTier = body.tierOverride;
+      const isResetToAuto =
+        rawTier === null ||
+        rawTier === undefined ||
+        rawTier === "" ||
+        rawTier === "auto" ||
+        Number(rawTier) === 1;
+      const tierOverride = isResetToAuto
+        ? null
+        : normalizeAffiliateTierOverride(rawTier);
+
+      if (!isResetToAuto && tierOverride === null) {
+        return NextResponse.json(
+          { error: "Cấp đặc cách chỉ hỗ trợ Tự động, Affiliate 2 Sao hoặc Affiliate 3 Sao." },
+          { status: 400 }
+        );
+      }
+
+      const user = db.users.find((u) => u.id === userId);
+      if (!user) {
+        return NextResponse.json(
+          { error: "Không tìm thấy tài khoản học viên." },
+          { status: 404 }
+        );
+      }
+      user.affiliateTierOverride = tierOverride;
+      if (tierOverride) {
+        user.affiliateEnabled = true;
+        if (!user.referralCode) {
+          user.referralCode = generateReferralCode(user.name, user.id);
+        }
       }
       await writeServerDb(db);
       return NextResponse.json({

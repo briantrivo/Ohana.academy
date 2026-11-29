@@ -1,3 +1,15 @@
+import type {
+  AffiliateTierConfig,
+  AffiliateTierLevel,
+  AffiliateTierProgress,
+} from "../lib/affiliate";
+
+export type {
+  AffiliateTierConfig,
+  AffiliateTierLevel,
+  AffiliateTierProgress,
+};
+
 export type CourseAccessType = "commercial" | "internal" | "free" | "membership";
 
 export type VideoProvider = "youtube" | "vimeo" | "mp4";
@@ -105,6 +117,7 @@ export interface AffiliateCommission {
   buyerName: string;
   buyerEmail: string;
   status: AffiliateCommissionStatus;
+  referrerTier?: AffiliateTierLevel;
   payoutNote?: string;
   createdAt: string;
   paidAt?: string;
@@ -122,6 +135,7 @@ export interface UserProfile {
   referralCode?: string;
   referredByUserId?: string;
   affiliateEnabled?: boolean;
+  affiliateTierOverride?: AffiliateTierLevel | null;
   affiliatePayout?: AffiliatePayoutInfo;
 }
 

@@ -693,14 +693,14 @@ export const INITIAL_COURSES: Course[] = [
     tagline:
       "Chiến lược vận hành xây dựng thương hiệu cá nhân hoàn toàn tự động, Marketing sản phẩm dịch vụ để bạn có nguồn khách hàng vô tận.",
     subtitle:
-      "- Nhận ngay BỘ QUÀ TẶNG HỆ THỐNG 5 AI AGENT làm việc ngày đêm cho bạn như:\n+ Trợ Lý 1: AI Post Bài tự động xây Thương Hiệu cá nhân đa nền tảng.\n+ Trợ Lý 2: AI Làm Video Marketing Google Flow thu hút khách hàng tiềm năng.\n+ Trợ Lý 3: AI Làm Landing Page trang bán hàng siêu chuyển đổi.\n+ Trợ Lý 4: AI Dựng Video Remotion quảng bá chi tiết sản phẩm dịch vụ.\n+ Trợ Lý 5: AI Tự động Chăm sóc & Hâm nóng khách hàng.\n- Hướng dẫn Set Up Full Quy trình từ cơ bản tới nâng cao: Giúp bạn tiết kiệm chi phí, Tăng Doanh Thu và Lợi Nhuận, Giảm thời gian làm việc thủ công.\n- Hệ thống Content 30 ngày thương hiệu: Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng.\n- Tham gia group cộng đồng Học Viên để được hỏi đáp cho từng trường hợp cụ thể.\n- Được làm Affiliate nhận ngay 10-20% Hoa hồng cho tất cả các khóa học của Ohana AI Academy.\n- Được Tham gia Workshop Thực Hành MIỄN PHÍ mỗi tháng.\n- Ngoài ra được hướng dẫn kết nối cơ hội dự án của Trí đang phát triển, cộng tác viên phân phối và việc làm thực tế ngay sau khóa học nhằm tạo thêm nguồn thu nhập bền vững.",
+      "- Nhận ngay BỘ QUÀ TẶNG HỆ THỐNG 5 AI AGENT làm việc ngày đêm cho bạn như:\n+ Trợ Lý 1: AI Post Bài tự động xây Thương Hiệu cá nhân đa nền tảng.\n+ Trợ Lý 2: AI Làm Video Marketing Google Flow thu hút khách hàng tiềm năng.\n+ Trợ Lý 3: AI Làm Landing Page trang bán hàng siêu chuyển đổi.\n+ Trợ Lý 4: AI Dựng Video Remotion quảng bá chi tiết sản phẩm dịch vụ.\n+ Trợ Lý 5: AI Tự động Chăm sóc & Hâm nóng khách hàng.\n- Hướng dẫn Set Up Full Quy trình từ cơ bản tới nâng cao: Giúp bạn tiết kiệm chi phí, Tăng Doanh Thu và Lợi Nhuận, Giảm thời gian làm việc thủ công.\n- Hệ thống Content 30 ngày thương hiệu: Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng.\n- Tham gia group cộng đồng Học Viên để được hỏi đáp cho từng trường hợp cụ thể.\n- Được làm Affiliate nhận hoa hồng 10%–30% (theo cấp 1–3 Sao) cho toàn bộ hệ thống sản phẩm & Membership Ohana AI Academy.\n- Được Tham gia Workshop Thực Hành MIỄN PHÍ mỗi tháng.\n- Ngoài ra được hướng dẫn kết nối cơ hội dự án của Trí đang phát triển, cộng tác viên phân phối và việc làm thực tế ngay sau khóa học nhằm tạo thêm nguồn thu nhập bền vững.",
     category: "AI Agent & Vận Hành",
     accessType: "commercial",
     price: 499000,
     originalPrice: 1990000,
     thumbnail: "/ohana/banner_xay_dung_5_ai_agent_24_7.jpg",
     scheduleInfo:
-      "Tặng trọn bộ 5 AI Agent làm việc 24/7 • Workshop Thực Hành MIỄN PHÍ mỗi tháng • Quyền lợi Affiliate 10–20% toàn hệ thống Ohana AI Academy",
+      "Tặng trọn bộ 5 AI Agent làm việc 24/7 • Workshop Thực Hành MIỄN PHÍ mỗi tháng • Quyền lợi Affiliate 1–3 Sao (10–30%) toàn hệ thống Ohana AI Academy",
     instructor: {
       name: "Brian Võ (Võ Quốc Trí)",
       role: "Market Director — Astronixa Ohana",
@@ -714,7 +714,7 @@ export const INITIAL_COURSES: Course[] = [
     highlights: [
       "Tặng trọn bộ Hệ thống 5 AI Agent làm việc 24/7: AI Post bài đa nền tảng, Video Google Flow, Landing Page chuyển đổi, Video Remotion & AI Chăm sóc khách hàng",
       "Hướng dẫn Set Up Full Quy trình từ cơ bản tới nâng cao cùng Hệ thống Content 30 ngày thương hiệu tự động lên lịch cả tháng",
-      "Tham gia Group cộng đồng Học Viên hỏi đáp 1:1, Workshop Thực Hành MIỄN PHÍ mỗi tháng & nhận Affiliate 10–20% hoa hồng mọi khóa học",
+      "Tham gia Group cộng đồng Học Viên hỏi đáp 1:1, Workshop Thực Hành MIỄN PHÍ mỗi tháng & nhận Affiliate 1–3 Sao (10–30% hoa hồng mọi khóa học)",
       "Kết nối trực tiếp cơ hội dự án đang phát triển, cộng tác viên phân phối và việc làm thực tế ngay sau khóa học để tạo thu nhập bền vững",
     ],
     certificateIssuer: "Ohana Academy — Astronixa Ecosystem",

@@ -1,7 +1,56 @@
 export const AFFILIATE_COOKIE_NAME = "ohana_ref";
 export const AFFILIATE_COOKIE_DAYS = 30;
-export const AFFILIATE_RATE_COURSE = 0.1; // 10% Khóa Thương Mại
-export const AFFILIATE_RATE_MEMBERSHIP = 0.2; // 20% Gói Hội Viên Membership
+export const AFFILIATE_RATE_COURSE = 0.1; // 10% Khóa Thương Mại (1 Sao mặc định)
+export const AFFILIATE_RATE_MEMBERSHIP = 0.2; // 20% Gói Hội Viên Membership (1 Sao mặc định)
+
+export type AffiliateTierLevel = 1 | 2 | 3;
+
+export interface AffiliateTierConfig {
+  level: AffiliateTierLevel;
+  name: string;
+  shortLabel: string;
+  minCumulativeEarned: number;
+  courseRate: number;
+  membershipRate: number;
+}
+
+export interface AffiliateTierProgress {
+  currentTier: AffiliateTierConfig;
+  autoTier: AffiliateTierConfig;
+  nextTier: AffiliateTierConfig | null;
+  cumulativeEarned: number;
+  amountToNextTier: number;
+  progressPercent: number;
+  manualOverrideLevel: AffiliateTierLevel | null;
+  isManualOverride: boolean;
+}
+
+export const AFFILIATE_TIERS: readonly AffiliateTierConfig[] = [
+  {
+    level: 1,
+    name: "Affiliate 1 Sao",
+    shortLabel: "1 Sao",
+    minCumulativeEarned: 0,
+    courseRate: 0.1,
+    membershipRate: 0.2,
+  },
+  {
+    level: 2,
+    name: "Affiliate 2 Sao",
+    shortLabel: "2 Sao",
+    minCumulativeEarned: 2_000_000,
+    courseRate: 0.13,
+    membershipRate: 0.25,
+  },
+  {
+    level: 3,
+    name: "Affiliate 3 Sao",
+    shortLabel: "3 Sao",
+    minCumulativeEarned: 10_000_000,
+    courseRate: 0.16,
+    membershipRate: 0.3,
+  },
+];
 
 export const VIETQR_BANKS: { id: string; name: string }[] = [
   { id: "ACB", name: "ACB — Ngân hàng Á Châu" },
@@ -33,6 +82,7 @@ export interface AffiliateUserLike {
   referralCode?: string;
   referredByUserId?: string;
   affiliateEnabled?: boolean;
+  affiliateTierOverride?: AffiliateTierLevel | null;
 }
 
 export interface AffiliateOrderLike {
@@ -70,20 +120,126 @@ export interface AffiliateCommissionLike {
   buyerName: string;
   buyerEmail: string;
   status: "pending" | "paid" | "cancelled";
+  referrerTier?: AffiliateTierLevel;
   payoutNote?: string;
   createdAt: string;
   paidAt?: string;
 }
 
+export function normalizeAffiliateTierOverride(
+  value: unknown
+): AffiliateTierLevel | null {
+  const num = Number(value);
+  if (num === 2 || num === 3) return num;
+  return null;
+}
+
+/** Tổng hoa hồng tích lũy hợp lệ (pending + paid, loại trừ đơn hủy cancelled). */
+export function calculateCumulativeCommissionEarned(
+  referrerUserId: string,
+  commissions: Pick<
+    AffiliateCommissionLike,
+    "referrerUserId" | "commissionAmount" | "status"
+  >[] = []
+): number {
+  if (!referrerUserId) return 0;
+  let total = 0;
+  for (const item of commissions || []) {
+    if (item.referrerUserId !== referrerUserId) continue;
+    if (item.status === "cancelled") continue;
+    total += Math.max(0, Math.round(Number(item.commissionAmount) || 0));
+  }
+  return total;
+}
+
+function getAutoTierFromEarned(safeEarned: number): AffiliateTierConfig {
+  if (safeEarned >= AFFILIATE_TIERS[2].minCumulativeEarned) {
+    return AFFILIATE_TIERS[2];
+  }
+  if (safeEarned >= AFFILIATE_TIERS[1].minCumulativeEarned) {
+    return AFFILIATE_TIERS[1];
+  }
+  return AFFILIATE_TIERS[0];
+}
+
+export function resolveAffiliateTier(
+  cumulativeEarned: number,
+  manualOverrideLevel?: AffiliateTierLevel | null
+): AffiliateTierConfig {
+  const safeEarned = Math.max(0, Math.round(Number(cumulativeEarned) || 0));
+  const autoTier = getAutoTierFromEarned(safeEarned);
+  const overrideLevel = normalizeAffiliateTierOverride(manualOverrideLevel);
+  if (!overrideLevel) return autoTier;
+  const overrideTier = AFFILIATE_TIERS.find((t) => t.level === overrideLevel);
+  if (!overrideTier) return autoTier;
+  return overrideTier.level > autoTier.level ? overrideTier : autoTier;
+}
+
+export function getAffiliateTierProgress(
+  cumulativeEarned: number,
+  manualOverrideLevel?: AffiliateTierLevel | null
+): AffiliateTierProgress {
+  const safeEarned = Math.max(0, Math.round(Number(cumulativeEarned) || 0));
+  const autoTier = getAutoTierFromEarned(safeEarned);
+  const normalizedOverride = normalizeAffiliateTierOverride(manualOverrideLevel);
+  const currentTier = resolveAffiliateTier(safeEarned, normalizedOverride);
+  const isManualOverride = currentTier.level > autoTier.level;
+  const nextTier =
+    AFFILIATE_TIERS.find((t) => t.level === currentTier.level + 1) || null;
+  const amountToNextTier = nextTier
+    ? Math.max(0, nextTier.minCumulativeEarned - safeEarned)
+    : 0;
+  const progressPercent = nextTier
+    ? Math.min(
+        100,
+        Math.max(0, Math.round((safeEarned / nextTier.minCumulativeEarned) * 100))
+      )
+    : 100;
+
+  return {
+    currentTier,
+    autoTier,
+    nextTier,
+    cumulativeEarned: safeEarned,
+    amountToNextTier,
+    progressPercent,
+    manualOverrideLevel: normalizedOverride,
+    isManualOverride,
+  };
+}
+
+export function getUserAffiliateTierProgress(
+  user: AffiliateUserLike | null | undefined,
+  commissions: Pick<
+    AffiliateCommissionLike,
+    "referrerUserId" | "commissionAmount" | "status"
+  >[] = []
+): AffiliateTierProgress {
+  if (!user) {
+    return getAffiliateTierProgress(0, null);
+  }
+  const cumulativeEarned = calculateCumulativeCommissionEarned(
+    user.id,
+    commissions
+  );
+  return getAffiliateTierProgress(cumulativeEarned, user.affiliateTierOverride);
+}
+
 export function calculateAffiliateCommission(
   orderType: "course" | "membership" | undefined,
-  finalAmount: number
+  finalAmount: number,
+  tierOrLevel?: AffiliateTierConfig | AffiliateTierLevel
 ): { rate: number; amount: number } {
   const safeAmount = Math.max(0, Math.round(Number(finalAmount) || 0));
+  const resolvedTier =
+    typeof tierOrLevel === "number"
+      ? AFFILIATE_TIERS.find((t) => t.level === tierOrLevel) ||
+        AFFILIATE_TIERS[0]
+      : tierOrLevel || AFFILIATE_TIERS[0];
   const rate =
     orderType === "membership"
-      ? AFFILIATE_RATE_MEMBERSHIP
-      : AFFILIATE_RATE_COURSE;
+      ? resolvedTier.membershipRate
+      : resolvedTier.courseRate;
   return {
     rate,
     amount: Math.round(safeAmount * rate),
@@ -208,7 +364,19 @@ export function createCommissionForPaidOrder(params: {
   if (alreadyExists) return null;
 
   const orderType = order.orderType === "membership" ? "membership" : "course";
-  const { rate, amount } = calculateAffiliateCommission(orderType, orderAmount);
+  const cumulativeBeforeOrder = calculateCumulativeCommissionEarned(
+    referrer.id,
+    existingCommissions
+  );
+  const referrerTier = resolveAffiliateTier(
+    cumulativeBeforeOrder,
+    referrer.affiliateTierOverride
+  );
+  const { rate, amount } = calculateAffiliateCommission(
+    orderType,
+    orderAmount,
+    referrerTier
+  );
   if (amount <= 0) return null;
 
   return {
@@ -219,6 +387,7 @@ export function createCommissionForPaidOrder(params: {
     orderAmount,
     commissionRate: rate,
     commissionAmount: amount,
+    referrerTier: referrerTier.level,
     referrerUserId: referrer.id,
     referrerName: referrer.name || referrer.email,
     referrerEmail: referrer.email,

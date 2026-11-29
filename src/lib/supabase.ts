@@ -98,6 +98,7 @@ alter table ohana_users add column if not exists referral_code text;
 alter table ohana_users add column if not exists referred_by_user_id text;
 alter table ohana_users add column if not exists affiliate_enabled boolean not null default false;
 alter table ohana_users add column if not exists affiliate_payout jsonb;
+alter table ohana_users add column if not exists affiliate_tier_override integer;
 
 create table if not exists ohana_affiliate_commissions (
   id text primary key,
@@ -116,10 +117,13 @@ create table if not exists ohana_affiliate_commissions (
   buyer_name text not null,
   buyer_email text not null,
   status text not null default 'pending',
+  referrer_tier integer,
   payout_note text,
   created_at timestamptz not null default now(),
   paid_at timestamptz
 );
+
+alter table ohana_affiliate_commissions add column if not exists referrer_tier integer;
 
 create table if not exists ohana_membership_plans (
   id text primary key,

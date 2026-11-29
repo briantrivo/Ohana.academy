@@ -96,6 +96,7 @@ export function sanitizeUser(user: UserRecord): UserProfile {
     referralCode: user.referralCode,
     referredByUserId: user.referredByUserId,
     affiliateEnabled: user.affiliateEnabled,
+    affiliateTierOverride: user.affiliateTierOverride ?? null,
     affiliatePayout: user.affiliatePayout,
   };
 }

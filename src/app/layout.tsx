@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | OHANA ACADEMY",
   },
   description:
-    "Hệ thống E-Learning chính thức của Ohana & Astronixa: Đào tạo AI kinh doanh thực chiến ra sản phẩm thật (5 AI Agent 24/7, Gemini Pro 5 TB, Hội viên VIP cập nhật hàng tuần), VietQR kích hoạt 3 giây & Affiliate 10–20%.",
+    "Hệ thống E-Learning chính thức của Ohana & Astronixa: Đào tạo AI kinh doanh thực chiến ra sản phẩm thật (5 AI Agent 24/7, Gemini Pro 5 TB, Hội viên VIP cập nhật hàng tuần), VietQR kích hoạt 3 giây & Affiliate 1–3 Sao tới 30%.",
   icons: {
     icon: "/ohana/astronixa_logo.jpg",
     apple: "/ohana/astronixa_logo.jpg",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "OHANA ACADEMY — Astronixa E-Learning",
     title: "OHANA ACADEMY — Hệ Thống E-Learning Thực Chiến & Đào Tạo AI Astronixa",
     description:
-      "Làm chủ AI kinh doanh thực chiến: Xây dựng 5 AI Agent 24/7, Gói Tài khoản Gemini Pro 5 TB, Hội Viên VIP cập nhật hàng tuần, thanh toán VietQR tự động 3 giây & Affiliate 10–20% trọn đời.",
+      "Làm chủ AI kinh doanh thực chiến: Xây dựng 5 AI Agent 24/7, Gói Tài khoản Gemini Pro 5 TB, Hội Viên VIP cập nhật hàng tuần, thanh toán VietQR tự động 3 giây & Affiliate 1–3 Sao tới 30% trọn đời.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "OHANA ACADEMY — Hệ Thống E-Learning Thực Chiến & Đào Tạo AI Astronixa",
     description:
-      "Làm chủ AI kinh doanh thực chiến, VietQR tự động kích hoạt sau 3 giây & cơ chế Affiliate 10–20% toàn hệ thống.",
+      "Làm chủ AI kinh doanh thực chiến, VietQR tự động kích hoạt sau 3 giây & cơ chế Affiliate 1–3 Sao (10%–30%) toàn hệ thống.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

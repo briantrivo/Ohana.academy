@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BadgePercent,
   CheckCircle2,
   Clock,
@@ -16,10 +17,18 @@ import {
   Save,
   Share2,
   Sparkles,
+  Star,
+  TrendingUp,
   Wallet,
 } from "lucide-react";
 import { useLMS } from "@/context/LMSContext";
-import { VIETQR_BANKS } from "@/lib/affiliate";
+import {
+  AFFILIATE_TIERS,
+  AffiliateTierConfig,
+  AffiliateTierProgress,
+  VIETQR_BANKS,
+  getAffiliateTierProgress,
+} from "@/lib/affiliate";
 import { formatCurrencyVND } from "@/lib/video";
 import { AffiliateCommission, AffiliatePayoutInfo } from "@/types/lms";
 
@@ -27,6 +36,8 @@ interface AffiliateResponse {
   eligible: boolean;
   referralCode: string | null;
   payout: AffiliatePayoutInfo | null;
+  tierProgress?: AffiliateTierProgress;
+  tiers?: AffiliateTierConfig[];
   summary: {
     totalOrders: number;
     pendingAmount: number;
@@ -34,6 +45,162 @@ interface AffiliateResponse {
     totalEarned: number;
   };
   commissions: AffiliateCommission[];
+}
+
+function getTierAccent(level: 1 | 2 | 3) {
+  if (level === 3) {
+    return {
+      badge: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+      cardActive: "border-emerald-400/70 bg-emerald-950/35 shadow-[0_0_24px_rgba(16,185,129,0.18)]",
+      starColor: "text-emerald-300",
+      rateColor: "text-emerald-300",
+    };
+  }
+  if (level === 2) {
+    return {
+      badge: "bg-amber-500/20 border-amber-400/50 text-amber-200",
+      cardActive: "border-amber-400/70 bg-amber-950/35 shadow-[0_0_24px_rgba(245,158,11,0.18)]",
+      starColor: "text-amber-300",
+      rateColor: "text-amber-300",
+    };
+  }
+  return {
+    badge: "bg-cyan-500/15 border-cyan-400/45 text-cyan-200",
+    cardActive: "border-cyan-400/60 bg-cyan-950/30 shadow-[0_0_20px_rgba(6,182,212,0.14)]",
+    starColor: "text-cyan-300",
+    rateColor: "text-cyan-300",
+  };
+}
+
+function StarIcons({ level, className = "w-3.5 h-3.5" }: { level: 1 | 2 | 3; className?: string }) {
+  return (
+    <span className="inline-flex items-center gap-0.5">
+      {Array.from({ length: level }).map((_, idx) => (
+        <Star key={idx} className={`${className} fill-current`} />
+      ))}
+    </span>
+  );
+}
+
+function AffiliateTiersShowcase({
+  tiers,
+  currentLevel,
+  tierProgress,
+}: {
+  tiers: readonly AffiliateTierConfig[];
+  currentLevel?: 1 | 2 | 3;
+  tierProgress?: AffiliateTierProgress;
+}) {
+  return (
+    <div className="space-y-4">
+      {tierProgress && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-white">
+                {tierProgress.nextTier
+                  ? `Tiến độ thăng hạng ${tierProgress.nextTier.name} (${Math.round(tierProgress.nextTier.courseRate * 100)}% Khóa • ${Math.round(tierProgress.nextTier.membershipRate * 100)}% Membership)`
+                  : "Chúc mừng! Bạn đang ở hạng cao nhất Affiliate 3 Sao (16% Khóa • 30% Membership)"}
+              </span>
+              {tierProgress.isManualOverride && (
+                <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px] font-bold">
+                  Đặc cách từ Admin
+                </span>
+              )}
+            </div>
+            <span className="text-xs font-mono font-bold text-cyan-300">
+              {tierProgress.progressPercent}%
+            </span>
+          </div>
+
+          <div className="w-full h-2.5 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 transition-all duration-500"
+              style={{ width: `${Math.max(4, tierProgress.progressPercent)}%` }}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span>
+              Hoa hồng tích lũy hợp lệ (chờ trả + đã trả):{" "}
+              <strong className="text-white">
+                {formatCurrencyVND(tierProgress.cumulativeEarned)}
+              </strong>
+            </span>
+            {tierProgress.nextTier ? (
+              <span>
+                Mục tiêu {formatCurrencyVND(tierProgress.nextTier.minCumulativeEarned)} •{" "}
+                <strong className="text-amber-300">
+                  Còn thiếu {formatCurrencyVND(tierProgress.amountToNextTier)}
+                </strong>
+              </span>
+            ) : (
+              <span className="text-emerald-300 font-semibold">
+                Đã mở khóa tối đa quyền lợi hoa hồng toàn hệ thống
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+        {tiers.map((t) => {
+          const accent = getTierAccent(t.level);
+          const isActive = currentLevel === t.level;
+          const coursePct = Math.round(t.courseRate * 100);
+          const membershipPct = Math.round(t.membershipRate * 100);
+          return (
+            <div
+              key={t.level}
+              className={`rounded-2xl p-4 sm:p-5 border transition-all ${
+                isActive
+                  ? accent.cardActive
+                  : "bg-slate-900/80 border-slate-800/90 hover:border-slate-700"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className={`inline-flex items-center gap-1.5 font-display font-extrabold text-sm ${accent.starColor}`}>
+                  <StarIcons level={t.level} />
+                  <span>{t.name}</span>
+                </div>
+                {isActive && (
+                  <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${accent.badge}`}>
+                    Hạng hiện tại
+                  </span>
+                )}
+              </div>
+
+              <div className="text-[11px] text-slate-400 mt-1.5">
+                {t.minCumulativeEarned === 0
+                  ? "Mặc định khi kích hoạt Affiliate (tích lũy < 2.000.000đ)"
+                  : `Hoa hồng tích lũy chạm mốc ≥ ${formatCurrencyVND(t.minCumulativeEarned)}`}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 mt-3.5">
+                <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div className={`font-display text-xl font-extrabold ${accent.rateColor}`}>
+                    {coursePct}%
+                  </div>
+                  <div className="text-[10px] text-slate-400 font-semibold mt-0.5">
+                    Khóa Thương Mại
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div className="font-display text-xl font-extrabold text-amber-300">
+                    {membershipPct}%
+                  </div>
+                  <div className="text-[10px] text-slate-400 font-semibold mt-0.5">
+                    Hội Viên VIP
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default function AffiliatePage() {
@@ -146,32 +313,17 @@ export default function AffiliatePage() {
               <Gift className="w-3.5 h-3.5" /> Quyền Lợi Affiliate Dành Cho Học Viên Ohana
             </span>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white">
-              Chia Sẻ Tri Thức — Nhận Hoa Hồng 10% Đến 20%
+              Chia Sẻ Tri Thức — Nhận Hoa Hồng 10% Đến 30%
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Đăng nhập để nhận link giới thiệu cá nhân. Nhận ngay{" "}
-              <strong className="text-cyan-300">10%</strong> cho mỗi đơn Khóa học Thương mại và{" "}
-              <strong className="text-amber-300">20% trọn đời</strong> cho mỗi lượt đăng ký &amp; gia
-              hạn Gói Hội Viên Membership!
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              Đăng nhập để nhận link giới thiệu cá nhân. Hệ thống thăng hạng{" "}
+              <strong className="text-cyan-300">Affiliate 1 → 2 → 3 Sao</strong>: nhận tới{" "}
+              <strong className="text-cyan-300">16%</strong> mỗi đơn Khóa Thương Mại và tới{" "}
+              <strong className="text-amber-300">30% trọn đời</strong> cho Gói Hội Viên Membership!
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-lg mx-auto">
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30">
-              <div className="text-2xl font-display font-extrabold text-cyan-300">10%</div>
-              <div className="text-xs font-bold text-white mt-0.5">Khóa Học Thương Mại</div>
-              <div className="text-[11px] text-slate-400 mt-1">
-                VD: Khóa 6.600.000đ → nhận 660.000đ/đơn thành công
-              </div>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30">
-              <div className="text-2xl font-display font-extrabold text-amber-300">20%</div>
-              <div className="text-xs font-bold text-white mt-0.5">Hội Viên Membership</div>
-              <div className="text-[11px] text-slate-400 mt-1">
-                Tính cả lần đầu &amp; mọi kỳ gia hạn tiếp theo (trọn đời)
-              </div>
-            </div>
-          </div>
+          <AffiliateTiersShowcase tiers={AFFILIATE_TIERS} />
 
           <div className="space-y-3 max-w-sm mx-auto pt-2">
             {googleEnabled && (
@@ -214,31 +366,17 @@ export default function AffiliatePage() {
               Quyền Lợi Dành Riêng Cho Học Viên Đã Mua Khóa / Hội Viên VIP
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-              Mở Khóa Quyền Lợi Affiliate Nhận Hoa Hồng 10% – 20%
+              Mở Khóa Quyền Lợi Affiliate Nhận Hoa Hồng 10% – 30%
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
               Chức năng <strong>Affiliate (Giới thiệu nhận hoa hồng)</strong> sẽ tự động mở ngay sau
               khi tài khoản <strong>{user.email}</strong> sở hữu ít nhất 1 Khóa học Thương mại hoặc
-              đăng ký Gói Hội Viên Membership (chỉ từ 299.000đ/tháng).
+              đăng ký Gói Hội Viên Membership (chỉ từ 299.000đ/tháng). Tích lũy từ 2 triệu và 10 triệu
+              sẽ tự động lên cấp 2 Sao &amp; 3 Sao!
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-lg mx-auto">
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30">
-              <div className="text-2xl font-display font-extrabold text-cyan-300">10%</div>
-              <div className="text-xs font-bold text-white mt-0.5">Khóa Học Thương Mại</div>
-              <div className="text-[11px] text-slate-400 mt-1">
-                Giới thiệu 1 học viên khóa 6.6tr nhận ngay 660.000đ
-              </div>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30">
-              <div className="text-2xl font-display font-extrabold text-amber-300">20%</div>
-              <div className="text-xs font-bold text-white mt-0.5">Hội Viên Membership</div>
-              <div className="text-[11px] text-slate-400 mt-1">
-                Nhận 20% thu nhập định kỳ trên mọi kỳ gia hạn của khách
-              </div>
-            </div>
-          </div>
+          <AffiliateTiersShowcase tiers={affData.tiers || AFFILIATE_TIERS} />
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
@@ -261,15 +399,33 @@ export default function AffiliatePage() {
 
   const refCode = affData.referralCode || "";
   const unifiedRefUrl = `${origin}/?ref=${encodeURIComponent(refCode)}`;
+  const tiersList = affData.tiers || AFFILIATE_TIERS;
+  const tierProgress =
+    affData.tierProgress ||
+    getAffiliateTierProgress(
+      affData.summary.totalEarned,
+      user.affiliateTierOverride
+    );
+  const currentTier = tierProgress.currentTier;
+  const coursePct = Math.round(currentTier.courseRate * 100);
+  const membershipPct = Math.round(currentTier.membershipRate * 100);
+  const tierAccent = getTierAccent(currentTier.level);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-20 space-y-8">
       {/* Header */}
       <div className="glow-card rounded-3xl p-6 sm:p-8 border border-emerald-500/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
-            ĐỐI TÁC AFFILIATE OHANA ACADEMY • ĐÃ KÍCH HOẠT
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+              <Sparkles className="w-3.5 h-3.5" />
+              ĐỐI TÁC AFFILIATE OHANA ACADEMY • ĐÃ KÍCH HOẠT
+            </div>
+            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-extrabold ${tierAccent.badge}`}>
+              <StarIcons level={currentTier.level} />
+              <span>{currentTier.name}</span>
+              {tierProgress.isManualOverride && <span>• Đặc cách</span>}
+            </div>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
             Xin chào, {user.name} — Mã Giới Thiệu:{" "}
@@ -277,11 +433,11 @@ export default function AffiliatePage() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
             Chỉ cần chia sẻ <strong>1 link duy nhất</strong> bên dưới: khi khách truy cập qua link,
-            hệ thống lưu cookie <strong>30 ngày</strong> &amp; gắn mã trọn đời khi đăng ký. Khách
-            mua bất kỳ sản phẩm nào trên trang đều tự tính hoa hồng{" "}
-            <strong className="text-cyan-300">10% Gói/Khóa Thương Mại</strong> và{" "}
-            <strong className="text-amber-300">20% Gói Hội Viên Membership</strong> (bao gồm cả
-            các kỳ gia hạn sau).
+            hệ thống lưu cookie <strong>30 ngày</strong> &amp; gắn mã trọn đời khi đăng ký. Với hạng{" "}
+            <strong className={tierAccent.starColor}>{currentTier.name}</strong>, bạn đang được hưởng{" "}
+            <strong className="text-cyan-300">{coursePct}% Gói/Khóa Thương Mại</strong> và{" "}
+            <strong className="text-amber-300">{membershipPct}% Gói Hội Viên Membership</strong>{" "}
+            (bao gồm cả các kỳ gia hạn sau).
           </p>
         </div>
 
@@ -305,12 +461,12 @@ export default function AffiliatePage() {
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glow-card rounded-2xl p-5">
-          <div className="text-xs text-slate-400">Tổng hoa hồng phát sinh</div>
+          <div className="text-xs text-slate-400">Tổng hoa hồng tích lũy</div>
           <div className="font-display text-2xl font-extrabold text-white mt-1">
-            {formatCurrencyVND(affData.summary.totalEarned)}
+            {formatCurrencyVND(tierProgress.cumulativeEarned)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
-            Từ {affData.summary.totalOrders} đơn giới thiệu thành công
+            Từ {affData.summary.totalOrders} đơn thành công (dùng xét hạng Sao)
           </div>
         </div>
         <div className="glow-card rounded-2xl p-5 border border-amber-500/30">
@@ -329,15 +485,38 @@ export default function AffiliatePage() {
           </div>
           <div className="text-[11px] text-slate-400 mt-1">Đã hoàn tất chi trả</div>
         </div>
-        <div className="glow-card rounded-2xl p-5">
-          <div className="text-xs text-slate-400">Mức hoa hồng của bạn</div>
-          <div className="font-display text-xl font-extrabold text-cyan-300 mt-1">
-            10% • 20%
+        <div className={`glow-card rounded-2xl p-5 border ${tierAccent.badge.split(" ")[1] || "border-cyan-500/30"}`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs text-slate-400">Hạng &amp; Tỷ lệ của bạn</span>
+            <span className={`inline-flex items-center gap-1 text-[11px] font-bold ${tierAccent.starColor}`}>
+              <StarIcons level={currentTier.level} className="w-3 h-3" /> {currentTier.shortLabel}
+            </span>
+          </div>
+          <div className={`font-display text-xl font-extrabold mt-1 ${tierAccent.rateColor}`}>
+            {coursePct}% • {membershipPct}%
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
-            10% Khóa lẻ / 20% Membership
+            {coursePct}% Khóa lẻ / {membershipPct}% Membership
           </div>
         </div>
+      </div>
+
+      {/* Star Rank Progress & 3-Tier Matrix */}
+      <div className="glow-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
+            <Award className="w-5 h-5 text-amber-400" />
+            Lộ Trình Thăng Hạng Affiliate (1 Sao → 2 Sao → 3 Sao)
+          </h2>
+          <span className="text-[11px] text-slate-400">
+            Chạm mốc tích lũy là lên hạng ngay • Đơn kế tiếp tự động nhận tỷ lệ mới
+          </span>
+        </div>
+        <AffiliateTiersShowcase
+          tiers={tiersList}
+          currentLevel={currentTier.level}
+          tierProgress={tierProgress}
+        />
       </div>
 
       {/* Main Grid: Unified Share Link + Payout Settings */}
@@ -394,11 +573,12 @@ export default function AffiliatePage() {
                   Gói / Khóa Thương Mại
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-display text-sm font-extrabold">
-                  10%
+                  {coursePct}%
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Tự động tính 10% giá trị thanh toán khi khách mua bất kỳ sản phẩm thương mại nào:
+                Tự động tính {coursePct}% giá trị thanh toán ở hạng {currentTier.name} khi khách
+                mua bất kỳ sản phẩm thương mại nào:
               </p>
               <ul className="space-y-1.5 text-[11px]">
                 {commercialCourses.map((c) => (
@@ -408,7 +588,7 @@ export default function AffiliatePage() {
                   >
                     <span className="truncate">{c.title}</span>
                     <span className="font-bold text-emerald-300 shrink-0">
-                      +{formatCurrencyVND(Math.round(c.price * 0.1))}
+                      +{formatCurrencyVND(Math.round(c.price * currentTier.courseRate))}
                     </span>
                   </li>
                 ))}
@@ -421,12 +601,12 @@ export default function AffiliatePage() {
                   <Crown className="w-3.5 h-3.5" /> Hội Viên Membership
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-display text-sm font-extrabold">
-                  20%
+                  {membershipPct}%
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Tự động tính 20% cho cả lần đăng ký đầu tiên và{" "}
-                <strong className="text-amber-200">trọn đời mọi kỳ gia hạn</strong> sau này:
+                Tự động tính {membershipPct}% ở hạng {currentTier.name} cho cả lần đăng ký đầu tiên
+                và <strong className="text-amber-200">trọn đời mọi kỳ gia hạn</strong> sau này:
               </p>
               <ul className="space-y-1.5 text-[11px]">
                 {(db.membershipPlans || [])
@@ -438,7 +618,7 @@ export default function AffiliatePage() {
                     >
                       <span className="truncate">{p.name}</span>
                       <span className="font-bold text-amber-300 shrink-0">
-                        +{formatCurrencyVND(Math.round(p.price * 0.2))}
+                        +{formatCurrencyVND(Math.round(p.price * currentTier.membershipRate))}
                       </span>
                     </li>
                   ))}
@@ -576,7 +756,8 @@ export default function AffiliatePage() {
         {affData.commissions.length === 0 ? (
           <div className="p-10 text-center text-xs sm:text-sm text-slate-400">
             Chưa có đơn hàng giới thiệu nào thành công. Hãy copy link ở trên gửi cho bạn bè, đồng
-            nghiệp hoặc đăng lên Facebook/Zalo để bắt đầu nhận hoa hồng 10% – 20%!
+            nghiệp hoặc đăng lên Facebook/Zalo để bắt đầu nhận hoa hồng {coursePct}% –{" "}
+            {membershipPct}%!
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -592,7 +773,9 @@ export default function AffiliatePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80">
-                {affData.commissions.map((c) => (
+                {affData.commissions.map((c) => {
+                  const appliedPct = Math.round(Number(c.commissionRate || 0) * 100);
+                  return (
                   <tr key={c.id} className="hover:bg-slate-900/40">
                     <td className="px-4 py-3 font-mono font-bold text-cyan-300">
                       {c.orderCode}
@@ -606,17 +789,24 @@ export default function AffiliatePage() {
                     </td>
                     <td className="px-4 py-3 text-slate-200 max-w-xs">
                       <div className="truncate">{c.itemTitle}</div>
-                      <span
-                        className={`inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold ${
-                          c.orderType === "membership"
-                            ? "bg-amber-500/15 text-amber-300"
-                            : "bg-cyan-500/15 text-cyan-300"
-                        }`}
-                      >
-                        {c.orderType === "membership"
-                          ? "Membership (20%)"
-                          : "Khóa Thương Mại (10%)"}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                            c.orderType === "membership"
+                              ? "bg-amber-500/15 text-amber-300"
+                              : "bg-cyan-500/15 text-cyan-300"
+                          }`}
+                        >
+                          {c.orderType === "membership"
+                            ? `Membership (${appliedPct}%)`
+                            : `Khóa Thương Mại (${appliedPct}%)`}
+                        </span>
+                        {c.referrerTier && (
+                          <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] font-bold">
+                            ★ {c.referrerTier} Sao
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-4 py-3 text-slate-300">
                       {formatCurrencyVND(c.orderAmount)}
@@ -648,7 +838,8 @@ export default function AffiliatePage() {
                       )}
                     </td>
                   </tr>
-                ))}
+                );
+                })}
               </tbody>
             </table>
           </div>

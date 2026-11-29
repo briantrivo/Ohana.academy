@@ -263,7 +263,7 @@ export default function MyLearningPage() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
             <Share2 className="w-4 h-4" />
-            Quyền Lợi Affiliate Ohana • Hoa Hồng 10% – 20%
+            Quyền Lợi Affiliate 1–3 Sao • Hoa Hồng Tới 30%
           </div>
           <div className="text-base font-bold text-white">
             {isAffiliateEligible
@@ -271,8 +271,8 @@ export default function MyLearningPage() {
               : "Mua khóa học hoặc đăng ký Membership để mở link giới thiệu nhận hoa hồng"}
           </div>
           <div className="text-xs text-slate-300">
-            Chia sẻ link giới thiệu nhận ngay <strong>10% Khóa Thương Mại</strong> và{" "}
-            <strong>20% Gói Hội Viên Membership</strong> (trọn đời các kỳ gia hạn).
+            Chia sẻ 1 link duy nhất nhận <strong>10%–16% Khóa Thương Mại</strong> và{" "}
+            <strong>20%–30% Gói Hội Viên Membership</strong> (tự động nâng cấp 1 → 2 → 3 Sao theo tích lũy).
           </div>
         </div>
         <Link

@@ -31,7 +31,12 @@ import {
 } from "lucide-react";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
-import { isUserAffiliateEligible } from "@/lib/affiliate";
+import {
+  AFFILIATE_TIERS,
+  AffiliateTierLevel,
+  getUserAffiliateTierProgress,
+  isUserAffiliateEligible,
+} from "@/lib/affiliate";
 import {
   getRemainingDays,
   isCourseInMembership,
@@ -715,6 +720,25 @@ export default function AdminStudioPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "toggle_user_affiliate", userId, enabled }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.db) setDbState(data.db);
+    }
+  };
+
+  const handleSetUserAffiliateTier = async (
+    userId: string,
+    tierOverride: AffiliateTierLevel | null
+  ) => {
+    const res = await fetch("/api/admin/affiliate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "set_user_affiliate_tier",
+        userId,
+        tierOverride,
+      }),
     });
     if (res.ok) {
       const data = await res.json();
@@ -1806,7 +1830,7 @@ export default function AdminStudioPage() {
                   {formatCurrencyVND(affRevenue)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
-                  Tỷ lệ: 10% Khóa Thương Mại • 20% Membership
+                  3 cấp: {AFFILIATE_TIERS.map((t) => `${t.shortLabel} (${Math.round(t.courseRate * 100)}%/${Math.round(t.membershipRate * 100)}%)`).join(" • ")}
                 </div>
               </div>
             </div>
@@ -1852,7 +1876,7 @@ export default function AdminStudioPage() {
               {filteredComms.length === 0 ? (
                 <div className="p-10 text-center text-xs text-slate-400">
                   Chưa có giao dịch hoa hồng Affiliate nào ở trạng thái này. Khi học viên chia sẻ link{" "}
-                  <code>?ref=...</code> và có đơn thanh toán thành công (SePay / duyệt tay), hoa hồng 10% / 20% sẽ tự động xuất hiện tại đây.
+                  <code>?ref=...</code> và có đơn thanh toán thành công (SePay / duyệt tay), hoa hồng 10% – 30% (theo cấp 1–3 Sao) sẽ tự động xuất hiện tại đây.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -1871,6 +1895,9 @@ export default function AdminStudioPage() {
                       {filteredComms.map((c) => {
                         const refUser = db.users.find((u) => u.id === c.referrerUserId);
                         const payout = refUser?.affiliatePayout;
+                        const refTierProg = refUser
+                          ? getUserAffiliateTierProgress(refUser, allComms)
+                          : null;
                         return (
                           <tr key={c.id} className="hover:bg-slate-900/40 align-top">
                             <td className="px-4 py-3">
@@ -1880,24 +1907,36 @@ export default function AdminStudioPage() {
                               <div className="text-slate-200 max-w-[200px] truncate mt-0.5">
                                 {c.itemTitle}
                               </div>
-                              <span
-                                className={`inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${
-                                  c.orderType === "membership"
-                                    ? "bg-amber-500/15 text-amber-300"
-                                    : "bg-cyan-500/15 text-cyan-300"
-                                }`}
-                              >
-                                {c.orderType === "membership"
-                                  ? `Membership (${Math.round(c.commissionRate * 100)}%)`
-                                  : `Khóa lẻ (${Math.round(c.commissionRate * 100)}%)`}
-                              </span>
+                              <div className="flex items-center gap-1 flex-wrap mt-1">
+                                <span
+                                  className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                                    c.orderType === "membership"
+                                      ? "bg-amber-500/15 text-amber-300"
+                                      : "bg-cyan-500/15 text-cyan-300"
+                                  }`}
+                                >
+                                  {c.orderType === "membership"
+                                    ? `Membership (${Math.round(c.commissionRate * 100)}%)`
+                                    : `Khóa lẻ (${Math.round(c.commissionRate * 100)}%)`}
+                                </span>
+                                {c.referrerTier && (
+                                  <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] font-bold">
+                                    ★ {c.referrerTier} Sao
+                                  </span>
+                                )}
+                              </div>
                             </td>
                             <td className="px-4 py-3">
-                              <div className="font-bold text-white">
-                                {refUser?.name || c.referrerName}{" "}
+                              <div className="font-bold text-white flex items-center gap-1.5 flex-wrap">
+                                <span>{refUser?.name || c.referrerName}</span>
                                 <span className="font-mono text-[10px] text-cyan-300">
                                   ({c.referralCode})
                                 </span>
+                                {refTierProg && (
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300">
+                                    ★ {refTierProg.currentTier.shortLabel}
+                                  </span>
+                                )}
                               </div>
                               <div className="text-[11px] text-slate-400">
                                 Zalo: {payout?.zaloPhone || refUser?.phone || c.referrerPhone || "Chưa cập nhật"} •{" "}
@@ -1997,14 +2036,14 @@ export default function AdminStudioPage() {
               )}
             </div>
 
-            {/* Partner Eligibility Management */}
+            {/* Partner Eligibility & Star Tier Management */}
             <div className="glow-card rounded-3xl p-6 space-y-4">
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
-                  Danh Sách Quyền Affiliate Của Tài Khoản ({db.users.length})
+                  Danh Sách Quyền &amp; Cấp Bậc Affiliate ({db.users.length})
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Học viên đã mua khóa học / Membership và Nhân sự nội bộ tự động được mở Affiliate. Anh có thể bấm bật thủ công cho bất kỳ CTV ngoài nào tại đây.
+                  Tự động thăng hạng 2 Sao (tích lũy ≥ 2tr) &amp; 3 Sao (tích lũy ≥ 10tr). Admin có thể bật quyền CTV hoặc đặc cách xét thẳng 2 Sao / 3 Sao cho từng đối tác tại đây.
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2014,52 +2053,117 @@ export default function AdminStudioPage() {
                     db.orders || [],
                     db.subscriptions || {}
                   );
+                  const tierProg = getUserAffiliateTierProgress(u, allComms);
+                  const coursePct = Math.round(tierProg.currentTier.courseRate * 100);
+                  const membershipPct = Math.round(tierProg.currentTier.membershipRate * 100);
+                  const activeOverride = u.affiliateTierOverride ?? null;
+
                   return (
                     <div
                       key={u.id}
-                      className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3"
+                      className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col gap-3"
                     >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-sm text-white truncate">
-                            {u.name}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              eligible
-                                ? "bg-emerald-500/20 text-emerald-300"
-                                : "bg-slate-800 text-slate-400"
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-bold text-sm text-white truncate">
+                              {u.name}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                eligible
+                                  ? "bg-emerald-500/20 text-emerald-300"
+                                  : "bg-slate-800 text-slate-400"
+                              }`}
+                            >
+                              {eligible ? "Đang mở Affiliate" : "Chưa mở"}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                tierProg.currentTier.level === 3
+                                  ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
+                                  : tierProg.currentTier.level === 2
+                                    ? "bg-amber-500/20 text-amber-200 border border-amber-400/40"
+                                    : "bg-cyan-500/15 text-cyan-200 border border-cyan-500/35"
+                              }`}
+                            >
+                              ★ {tierProg.currentTier.shortLabel} ({coursePct}%/{membershipPct}%)
+                            </span>
+                            {tierProg.isManualOverride && (
+                              <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px] font-bold">
+                                Đặc cách
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                            {u.email}
+                            {u.referralCode ? ` • Mã: ${u.referralCode}` : ""}
+                            {` • Tích lũy: ${formatCurrencyVND(tierProg.cumulativeEarned)}`}
+                          </div>
+                          {u.affiliatePayout?.accountNo && (
+                            <div className="text-[10px] font-mono text-cyan-300 mt-0.5">
+                              STK: {u.affiliatePayout.bankId} {u.affiliatePayout.accountNo} (
+                              {u.affiliatePayout.accountName})
+                            </div>
+                          )}
+                        </div>
+                        {u.role === "student" && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleToggleUserAffiliate(u.id, !u.affiliateEnabled)
+                            }
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
+                              u.affiliateEnabled
+                                ? "bg-amber-500/15 text-amber-300 border-amber-500/35"
+                                : "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
                             }`}
                           >
-                            {eligible ? "Đang mở Affiliate" : "Chưa mở"}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-400 truncate mt-0.5">
-                          {u.email}
-                          {u.referralCode ? ` • Mã: ${u.referralCode}` : ""}
-                        </div>
-                        {u.affiliatePayout?.accountNo && (
-                          <div className="text-[10px] font-mono text-cyan-300 mt-0.5">
-                            STK: {u.affiliatePayout.bankId} {u.affiliatePayout.accountNo} (
-                            {u.affiliatePayout.accountName})
-                          </div>
+                            {u.affiliateEnabled ? "Tắt cấp tay" : "+ Bật quyền CTV"}
+                          </button>
                         )}
                       </div>
-                      {u.role === "student" && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleToggleUserAffiliate(u.id, !u.affiliateEnabled)
-                          }
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
-                            u.affiliateEnabled
-                              ? "bg-amber-500/15 text-amber-300 border-amber-500/35"
-                              : "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
-                          }`}
-                        >
-                          {u.affiliateEnabled ? "Tắt cấp tay" : "+ Bật quyền CTV"}
-                        </button>
-                      )}
+
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 flex-wrap">
+                        <span className="text-[11px] text-slate-400 font-medium">
+                          Đặc cách hạng Sao:
+                        </span>
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleSetUserAffiliateTier(u.id, null)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+                              activeOverride === null
+                                ? "bg-cyan-500/20 text-cyan-200 border-cyan-400/50"
+                                : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
+                            }`}
+                          >
+                            Tự động
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleSetUserAffiliateTier(u.id, 2)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+                              activeOverride === 2
+                                ? "bg-amber-500/25 text-amber-200 border-amber-400/60"
+                                : "bg-slate-950 text-slate-400 border-slate-800 hover:border-amber-500/40"
+                            }`}
+                          >
+                            ★★ 2 Sao
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleSetUserAffiliateTier(u.id, 3)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+                              activeOverride === 3
+                                ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/60"
+                                : "bg-slate-950 text-slate-400 border-slate-800 hover:border-emerald-500/40"
+                            }`}
+                          >
+                            ★★★ 3 Sao
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}

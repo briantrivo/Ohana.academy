@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildClientStateView, getAuthUser } from "@/lib/auth";
 import {
+  AFFILIATE_TIERS,
   VIETQR_BANKS,
   generateReferralCode,
+  getUserAffiliateTierProgress,
   isUserAffiliateEligible,
   maskEmail,
 } from "@/lib/affiliate";
@@ -57,12 +59,18 @@ export async function GET(req: NextRequest) {
   const paidAmount = ownCommissions
     .filter((c) => c.status === "paid")
     .reduce((sum, c) => sum + c.commissionAmount, 0);
+  const tierProgress = getUserAffiliateTierProgress(
+    userRecord,
+    db.affiliateCommissions || []
+  );
 
   return NextResponse.json({
     eligible,
     user: sanitizeUser(userRecord),
     referralCode: userRecord.referralCode || null,
     payout: userRecord.affiliatePayout || null,
+    tierProgress,
+    tiers: AFFILIATE_TIERS,
     summary: {
       totalOrders: ownCommissions.filter((c) => c.status !== "cancelled").length,
       pendingAmount,
