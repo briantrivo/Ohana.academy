@@ -812,7 +812,8 @@ export const INITIAL_COURSES: Course[] = [
   {
     id: "course-gemini-pro-ai-account",
     slug: "tai-khoan-su-dung-va-van-hanh-ai-agent",
-    title: "TÀI KHOẢN SỬ DỤNG VÀ VẬN HÀNH AI AGENT",
+    title:
+      "TÀI KHOẢN GEMINI PRO ĐỂ SỬ DỤNG VÀ VẬN HÀNH AI AGENT VỚI HIỆU SUẤT CAO CỦA GOOGLE",
     tagline:
       "Cung cấp Model Gemini Pro sử dụng Antigravity, NoteBook LM, Google Flow, Dung lượng lưu trữ 5 TB, Google AI Studio để ứng dụng và thực hành AI.",
     subtitle:

@@ -103,7 +103,7 @@ export function CourseCard({ course }: { course: Course }) {
         {/* Body */}
         <div className="p-5">
           <Link href={`/courses/${course.slug}`}>
-            <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
+            <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition-colors line-clamp-3 leading-snug">
               {course.title}
             </h3>
           </Link>
