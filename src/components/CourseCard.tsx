@@ -52,17 +52,26 @@ export function CourseCard({ course }: { course: Course }) {
           icon: null,
         };
 
+  const isWidePoster =
+    course.thumbnail.includes("poster_") ||
+    course.thumbnail.includes("banner_tuan_");
+
   return (
     <div className="glow-card rounded-2xl overflow-hidden flex flex-col justify-between group">
       <div>
         {/* Thumbnail */}
-        <Link href={`/courses/${course.slug}`} className="block relative h-50 overflow-hidden">
+        <Link
+          href={`/courses/${course.slug}`}
+          className="block relative aspect-video bg-[#060913] overflow-hidden"
+        >
           <img
             src={course.thumbnail}
             alt={course.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className={`w-full h-full ${
+              isWidePoster ? "object-contain" : "object-cover"
+            } group-hover:scale-105 transition-transform duration-500`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090E] via-[#07090E]/20 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07090E] via-[#07090E]/45 to-transparent" />
 
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
             <span

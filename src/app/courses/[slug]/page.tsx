@@ -623,13 +623,25 @@ export default function CourseDetailPage() {
             {/* Right Sticky Action Card */}
             <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
               <div className="glow-card rounded-3xl overflow-hidden border border-cyan-500/35">
-                <div className="relative aspect-video">
-                  <img
-                    src={course.thumbnail}
-                    alt={course.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D121E] via-transparent to-transparent" />
+                <div className="relative bg-[#060913]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxImage({
+                        src: course.thumbnail,
+                        title: course.title,
+                      })
+                    }
+                    className="block w-full cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                    aria-label={`Phóng to ảnh bìa ${course.title}`}
+                  >
+                    <img
+                      src={course.thumbnail}
+                      alt={course.title}
+                      className="w-full h-auto block"
+                    />
+                  </button>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0D121E] to-transparent" />
                 </div>
 
                 <div className="p-6 space-y-5">

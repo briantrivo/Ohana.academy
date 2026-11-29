@@ -181,10 +181,11 @@ export function Navbar() {
             {!user ? (
               <Link
                 href={`/login?next=${encodeURIComponent(pathname || "/")}`}
-                className="px-4 py-2 rounded-xl btn-gradient text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-lg"
+                className="px-3 sm:px-4 py-2 rounded-xl btn-gradient text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 sm:gap-2 shadow-lg whitespace-nowrap shrink-0"
               >
-                <LogIn className="w-4 h-4" />
-                Đăng Nhập / Đăng Ký
+                <LogIn className="w-4 h-4 shrink-0" />
+                <span>Đăng Nhập</span>
+                <span className="hidden sm:inline">/ Đăng Ký</span>
               </Link>
             ) : (
               <>
