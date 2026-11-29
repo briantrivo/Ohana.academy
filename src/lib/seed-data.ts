@@ -556,7 +556,7 @@ export const INITIAL_COURSES: Course[] = [
     accessType: "commercial",
     price: 499000,
     originalPrice: 1990000,
-    thumbnail: "/ohana/banner_ohana_ai_mastery_cyber.jpg",
+    thumbnail: "/ohana/banner_xay_dung_5_ai_agent_24_7.jpg",
     scheduleInfo:
       "Tặng trọn bộ 5 AI Agent làm việc 24/7 • Workshop Thực Hành MIỄN PHÍ mỗi tháng • Quyền lợi Affiliate 10–20% toàn hệ thống Ohana AI Academy",
     instructor: {
