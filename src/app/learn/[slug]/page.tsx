@@ -25,6 +25,7 @@ import {
   Upload,
 } from "lucide-react";
 import { CourseResourcesSection } from "@/components/CourseResourcesSection";
+import { FreeCommunityZaloCard } from "@/components/FreeCommunityZaloCard";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
 import { isCourseInMembership } from "@/lib/membership";
@@ -941,6 +942,10 @@ export default function LearnCoursePage() {
                 </div>
               </div>
             </div>
+          )}
+
+          {course.accessType === "free" && (
+            <FreeCommunityZaloCard variant="sidebar" />
           )}
         </aside>
       </div>

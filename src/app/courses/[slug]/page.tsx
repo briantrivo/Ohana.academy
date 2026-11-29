@@ -29,6 +29,7 @@ import {
   X,
 } from "lucide-react";
 import { CourseResourcesSection } from "@/components/CourseResourcesSection";
+import { FreeCommunityZaloCard } from "@/components/FreeCommunityZaloCard";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
 import { formatVND } from "@/lib/video";
@@ -315,6 +316,12 @@ export default function CourseDetailPage() {
                   </span>
                 </div>
               </div>
+
+              {course.accessType === "free" && (
+                <FreeCommunityZaloCard
+                  onZoomQr={(src, title) => setLightboxImage({ src, title })}
+                />
+              )}
 
               {course.introVideoUrl && (
                 <div className="space-y-3">
