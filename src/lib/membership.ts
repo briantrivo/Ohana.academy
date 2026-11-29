@@ -134,16 +134,46 @@ export function computeExtendedExpiry(
 export const COURSE_AI_AGENT_BONUS_MEMBERSHIP_ID = "course-ai-agent-automation";
 export const COURSE_AI_AGENT_BONUS_MEMBERSHIP_DAYS = 30;
 
+export interface BonusMembershipOffer {
+  days: number;
+  promoSuffix: string;
+  grantPlanName: string;
+}
+
+const BONUS_MEMBERSHIP_OFFERS: Record<string, BonusMembershipOffer> = {
+  "course-ai-agent-automation": {
+    days: 30,
+    promoSuffix: "KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT",
+    grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+  },
+  "xay-dung-doi-quan-ai-agent-da-kenh": {
+    days: 30,
+    promoSuffix: "KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT",
+    grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+  },
+  "course-gemini-pro-ai-account": {
+    days: 30,
+    promoSuffix: "KHI MUA GÓI TÀI KHOẢN GEMINI PRO",
+    grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm Tài khoản Gemini Pro)",
+  },
+  "tai-khoan-su-dung-va-van-hanh-ai-agent": {
+    days: 30,
+    promoSuffix: "KHI MUA GÓI TÀI KHOẢN GEMINI PRO",
+    grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm Tài khoản Gemini Pro)",
+  },
+};
+
+export function getBonusMembershipOffer(
+  courseIdOrSlug: string | undefined
+): BonusMembershipOffer | null {
+  if (!courseIdOrSlug) return null;
+  return BONUS_MEMBERSHIP_OFFERS[courseIdOrSlug] || null;
+}
+
 export function getBonusMembershipDaysForCourse(
   courseIdOrSlug: string | undefined
 ): number {
-  if (
-    courseIdOrSlug === COURSE_AI_AGENT_BONUS_MEMBERSHIP_ID ||
-    courseIdOrSlug === "xay-dung-doi-quan-ai-agent-da-kenh"
-  ) {
-    return COURSE_AI_AGENT_BONUS_MEMBERSHIP_DAYS;
-  }
-  return 0;
+  return getBonusMembershipOffer(courseIdOrSlug)?.days || 0;
 }
 
 export function applySubscriptionGrant(params: {
@@ -227,16 +257,16 @@ export function fulfillPaidOrderBenefits(params: {
     if (targetCourse) targetCourse.studentsCount += 1;
   }
 
-  const bonusDays = getBonusMembershipDaysForCourse(
-    order.courseId || order.courseSlug
-  );
-  if (bonusDays > 0) {
+  const bonusOffer =
+    getBonusMembershipOffer(order.courseId) ||
+    getBonusMembershipOffer(order.courseSlug);
+  if (bonusOffer && bonusOffer.days > 0) {
     applySubscriptionGrant({
       subscriptions,
       userId: order.userId,
-      durationDays: bonusDays,
+      durationDays: bonusOffer.days,
       planId: "plan-monthly",
-      planName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+      planName: bonusOffer.grantPlanName,
       orderCode: order.orderCode,
       preserveActivePlan: true,
       nowMs,

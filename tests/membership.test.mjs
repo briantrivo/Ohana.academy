@@ -125,6 +125,8 @@ test("collectRecentMembershipLessons returns newest updated lessons first", () =
 test("course-ai-agent-automation grants 30 days bonus Membership idempotently and stacks onto active VIP", () => {
   assert.equal(getBonusMembershipDaysForCourse("course-ai-agent-automation"), 30);
   assert.equal(getBonusMembershipDaysForCourse("xay-dung-doi-quan-ai-agent-da-kenh"), 30);
+  assert.equal(getBonusMembershipDaysForCourse("course-gemini-pro-ai-account"), 30);
+  assert.equal(getBonusMembershipDaysForCourse("tai-khoan-su-dung-va-van-hanh-ai-agent"), 30);
   assert.equal(getBonusMembershipDaysForCourse("course-ohana-ai-academy"), 0);
 
   // 1. New buyer with no prior subscription -> gets 30 days Membership

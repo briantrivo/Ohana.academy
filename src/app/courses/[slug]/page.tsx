@@ -32,6 +32,7 @@ import { CourseResourcesSection } from "@/components/CourseResourcesSection";
 import { FreeCommunityZaloCard } from "@/components/FreeCommunityZaloCard";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { useLMS } from "@/context/LMSContext";
+import { getBonusMembershipOffer } from "@/lib/membership";
 import { formatVND } from "@/lib/video";
 import { Lesson } from "@/types/lms";
 
@@ -282,18 +283,24 @@ export default function CourseDetailPage() {
                   />
                 </div>
 
-                {course.id === "course-ai-agent-automation" && (
-                  <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/20 border border-amber-400/60 text-white text-xs sm:text-sm font-bold tracking-wide shadow-[0_0_24px_rgba(245,158,11,0.22)]">
-                    <Crown className="w-5 h-5 text-amber-300 shrink-0" />
-                    <span className="leading-snug">
-                      TẶNG NGAY{" "}
-                      <strong className="text-[1.3em] font-black text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]">
-                        1 THÁNG HỘI VIÊN ĐẦU TIÊN
-                      </strong>{" "}
-                      KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT
-                    </span>
-                  </div>
-                )}
+                {(() => {
+                  const bonusOffer =
+                    getBonusMembershipOffer(course.id) ||
+                    getBonusMembershipOffer(course.slug);
+                  if (!bonusOffer) return null;
+                  return (
+                    <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/20 border border-amber-400/60 text-white text-xs sm:text-sm font-bold tracking-wide shadow-[0_0_24px_rgba(245,158,11,0.22)]">
+                      <Crown className="w-5 h-5 text-amber-300 shrink-0" />
+                      <span className="leading-snug">
+                        TẶNG NGAY{" "}
+                        <strong className="text-[1.3em] font-black text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]">
+                          1 THÁNG HỘI VIÊN ĐẦU TIÊN
+                        </strong>{" "}
+                        {bonusOffer.promoSuffix}
+                      </span>
+                    </div>
+                  );
+                })()}
 
                 {renderStructuredSubtitle(course.subtitle)}
 
