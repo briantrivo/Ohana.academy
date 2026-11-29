@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLMS } from "@/context/LMSContext";
+import { getBonusMembershipDaysForCourse } from "@/lib/membership";
 import { formatVND } from "@/lib/video";
 import { Course } from "@/types/lms";
 
@@ -22,6 +23,7 @@ export function CourseCard({ course }: { course: Course }) {
   const { hasCourseAccess, getCourseProgress } = useLMS();
   const unlocked = hasCourseAccess(course);
   const progress = getCourseProgress(course);
+  const bonusMembershipDays = getBonusMembershipDaysForCourse(course.id);
   const totalLessons = course.chapters.reduce(
     (sum, ch) => sum + ch.lessons.length,
     0
@@ -107,6 +109,12 @@ export function CourseCard({ course }: { course: Course }) {
               {course.title}
             </h3>
           </Link>
+          {bonusMembershipDays > 0 && (
+            <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/10 border border-amber-400/50 text-[11px] font-extrabold text-amber-300 tracking-wide shadow-[0_0_12px_rgba(245,158,11,0.18)]">
+              <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span>TẶNG NGAY 1 THÁNG HỘI VIÊN</span>
+            </div>
+          )}
           {course.tagline && (
             <p className="text-xs font-semibold hero-tagline-accent mt-1.5 line-clamp-2 leading-snug">
               {course.tagline}
