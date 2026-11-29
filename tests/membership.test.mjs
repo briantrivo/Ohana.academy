@@ -6,6 +6,9 @@ import {
   getRemainingDays,
   canAccessCourseWithMembership,
   collectRecentMembershipLessons,
+  getBonusMembershipDaysForCourse,
+  applySubscriptionGrant,
+  fulfillPaidOrderBenefits,
 } from "../src/lib/membership.ts";
 
 const FIXED_NOW = Date.parse("2026-11-28T10:00:00.000Z");
@@ -117,4 +120,113 @@ test("collectRecentMembershipLessons returns newest updated lessons first", () =
   assert.equal(feed.length, 2);
   assert.equal(feed[0].lesson.id, "l2");
   assert.equal(feed[1].lesson.id, "l1");
+});
+
+test("course-ai-agent-automation grants 30 days bonus Membership idempotently and stacks onto active VIP", () => {
+  assert.equal(getBonusMembershipDaysForCourse("course-ai-agent-automation"), 30);
+  assert.equal(getBonusMembershipDaysForCourse("xay-dung-doi-quan-ai-agent-da-kenh"), 30);
+  assert.equal(getBonusMembershipDaysForCourse("course-ohana-ai-academy"), 0);
+
+  // 1. New buyer with no prior subscription -> gets 30 days Membership
+  const subs = {};
+  const granted = applySubscriptionGrant({
+    subscriptions: subs,
+    userId: "u-new",
+    durationDays: 30,
+    planId: "plan-monthly",
+    planName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+    orderCode: "OHANA900001",
+    preserveActivePlan: true,
+    nowMs: FIXED_NOW,
+  });
+  assert.equal(granted.expiresAt, "2026-12-28T10:00:00.000Z");
+  assert.equal(subs["u-new"].lastOrderCode, "OHANA900001");
+
+  // Re-running with the same orderCode is idempotent (must NOT add another 30 days)
+  const dupGrant = applySubscriptionGrant({
+    subscriptions: subs,
+    userId: "u-new",
+    durationDays: 30,
+    planId: "plan-monthly",
+    planName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+    orderCode: "OHANA900001",
+    preserveActivePlan: true,
+    nowMs: FIXED_NOW + 60_000,
+  });
+  assert.equal(dupGrant.expiresAt, "2026-12-28T10:00:00.000Z");
+
+  // 2. Existing active VIP member -> stacks +30 days while keeping existing VIP plan name
+  const subsVip = {
+    "u-vip": {
+      userId: "u-vip",
+      planId: "plan-yearly",
+      planName: "Gói Hội Viên VIP 12 Tháng",
+      startedAt: "2026-11-01T10:00:00.000Z",
+      expiresAt: "2027-01-10T10:00:00.000Z",
+      lastOrderCode: "OHANA800001",
+      updatedAt: "2026-11-01T10:00:00.000Z",
+    },
+  };
+  const stacked = applySubscriptionGrant({
+    subscriptions: subsVip,
+    userId: "u-vip",
+    durationDays: 30,
+    planId: "plan-monthly",
+    planName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+    orderCode: "OHANA900002",
+    preserveActivePlan: true,
+    nowMs: FIXED_NOW,
+  });
+  assert.equal(stacked.expiresAt, "2027-02-09T10:00:00.000Z");
+  assert.equal(stacked.planName, "Gói Hội Viên VIP 12 Tháng");
+  assert.equal(stacked.planId, "plan-yearly");
+});
+
+test("fulfillPaidOrderBenefits unlocks course AND activates 30-day VIP only for course-ai-agent-automation", () => {
+  const courses = [
+    { id: "course-ai-agent-automation", studentsCount: 10 },
+    { id: "course-ohana-ai-academy", studentsCount: 20 },
+  ];
+  const enrollments = {};
+  const subscriptions = {};
+
+  // Paying regular course only enrolls course (no free VIP)
+  const rRegular = fulfillPaidOrderBenefits({
+    order: {
+      orderCode: "OHANA910001",
+      orderType: "course",
+      courseId: "course-ohana-ai-academy",
+      courseSlug: "ohana-ai-academy-thuc-chien",
+      courseTitle: "OHANA AI ACADEMY",
+      userId: "u-1",
+    },
+    courses,
+    enrollments,
+    subscriptions,
+    nowMs: FIXED_NOW,
+  });
+  assert.equal(rRegular.bonusMembershipGranted, false);
+  assert.deepEqual(enrollments["u-1"], ["course-ohana-ai-academy"]);
+  assert.equal(subscriptions["u-1"], undefined);
+
+  // Paying 5 AI Agent unlocks course AND activates 30-day VIP immediately
+  const rBonus = fulfillPaidOrderBenefits({
+    order: {
+      orderCode: "OHANA910002",
+      orderType: "course",
+      courseId: "course-ai-agent-automation",
+      courseSlug: "xay-dung-doi-quan-ai-agent-da-kenh",
+      courseTitle: "XÂY DỰNG 5 AI AGENT",
+      userId: "u-2",
+    },
+    courses,
+    enrollments,
+    subscriptions,
+    nowMs: FIXED_NOW,
+  });
+  assert.equal(rBonus.bonusMembershipGranted, true);
+  assert.deepEqual(enrollments["u-2"], ["course-ai-agent-automation"]);
+  assert.equal(courses[0].studentsCount, 11);
+  assert.equal(isSubscriptionActive(subscriptions["u-2"], FIXED_NOW), true);
+  assert.equal(getRemainingDays(subscriptions["u-2"], FIXED_NOW), 30);
 });

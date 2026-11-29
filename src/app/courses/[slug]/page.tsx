@@ -283,10 +283,14 @@ export default function CourseDetailPage() {
                 </div>
 
                 {course.id === "course-ai-agent-automation" && (
-                  <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/15 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-wide shadow-[0_0_20px_rgba(245,158,11,0.16)]">
-                    <Crown className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 shrink-0" />
-                    <span>
-                      TẶNG NGAY 1 THÁNG HỘI VIÊN ĐẦU TIÊN KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT
+                  <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/20 border border-amber-400/60 text-white text-xs sm:text-sm font-bold tracking-wide shadow-[0_0_24px_rgba(245,158,11,0.22)]">
+                    <Crown className="w-5 h-5 text-amber-300 shrink-0" />
+                    <span className="leading-snug">
+                      TẶNG NGAY{" "}
+                      <strong className="text-[1.3em] font-black text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]">
+                        1 THÁNG HỘI VIÊN ĐẦU TIÊN
+                      </strong>{" "}
+                      KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT
                     </span>
                   </div>
                 )}

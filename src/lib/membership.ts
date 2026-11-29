@@ -131,6 +131,122 @@ export function computeExtendedExpiry(
   };
 }
 
+export const COURSE_AI_AGENT_BONUS_MEMBERSHIP_ID = "course-ai-agent-automation";
+export const COURSE_AI_AGENT_BONUS_MEMBERSHIP_DAYS = 30;
+
+export function getBonusMembershipDaysForCourse(
+  courseIdOrSlug: string | undefined
+): number {
+  if (
+    courseIdOrSlug === COURSE_AI_AGENT_BONUS_MEMBERSHIP_ID ||
+    courseIdOrSlug === "xay-dung-doi-quan-ai-agent-da-kenh"
+  ) {
+    return COURSE_AI_AGENT_BONUS_MEMBERSHIP_DAYS;
+  }
+  return 0;
+}
+
+export function applySubscriptionGrant(params: {
+  subscriptions: Record<string, UserSubscriptionLike>;
+  userId: string;
+  durationDays: number;
+  planId: string;
+  planName: string;
+  orderCode?: string;
+  preserveActivePlan?: boolean;
+  nowMs?: number;
+}): UserSubscriptionLike {
+  const {
+    subscriptions,
+    userId,
+    durationDays,
+    planId,
+    planName,
+    orderCode,
+    preserveActivePlan = false,
+    nowMs = Date.now(),
+  } = params;
+  const prevSub = subscriptions[userId];
+  if (orderCode && prevSub?.lastOrderCode === orderCode) {
+    return prevSub;
+  }
+  const keepExistingMeta =
+    preserveActivePlan && Boolean(prevSub && isSubscriptionActive(prevSub, nowMs));
+  const extended = computeExtendedExpiry(prevSub?.expiresAt, durationDays, nowMs);
+  const nextSub: UserSubscriptionLike = {
+    userId,
+    planId: keepExistingMeta && prevSub ? prevSub.planId : planId,
+    planName: keepExistingMeta && prevSub ? prevSub.planName : planName,
+    startedAt: prevSub?.startedAt || extended.startedAt,
+    expiresAt: extended.expiresAt,
+    lastOrderCode: orderCode || prevSub?.lastOrderCode,
+    updatedAt: new Date(nowMs).toISOString(),
+  };
+  subscriptions[userId] = nextSub;
+  return nextSub;
+}
+
+export function fulfillPaidOrderBenefits(params: {
+  order: {
+    orderCode: string;
+    orderType?: "course" | "membership";
+    planId?: string;
+    durationDays?: number;
+    courseId: string;
+    courseSlug?: string;
+    courseTitle: string;
+    userId: string;
+  };
+  courses: { id: string; studentsCount: number }[];
+  enrollments: Record<string, string[]>;
+  subscriptions: Record<string, UserSubscriptionLike>;
+  nowMs?: number;
+}): { bonusMembershipGranted: boolean } {
+  const { order, courses, enrollments, subscriptions, nowMs = Date.now() } = params;
+
+  if (order.orderType === "membership") {
+    applySubscriptionGrant({
+      subscriptions,
+      userId: order.userId,
+      durationDays: order.durationDays || 30,
+      planId: order.planId || "plan-monthly",
+      planName: order.courseTitle,
+      orderCode: order.orderCode,
+      preserveActivePlan: false,
+      nowMs,
+    });
+    return { bonusMembershipGranted: false };
+  }
+
+  if (!enrollments[order.userId]) {
+    enrollments[order.userId] = [];
+  }
+  if (!enrollments[order.userId].includes(order.courseId)) {
+    enrollments[order.userId].push(order.courseId);
+    const targetCourse = courses.find((c) => c.id === order.courseId);
+    if (targetCourse) targetCourse.studentsCount += 1;
+  }
+
+  const bonusDays = getBonusMembershipDaysForCourse(
+    order.courseId || order.courseSlug
+  );
+  if (bonusDays > 0) {
+    applySubscriptionGrant({
+      subscriptions,
+      userId: order.userId,
+      durationDays: bonusDays,
+      planId: "plan-monthly",
+      planName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
+      orderCode: order.orderCode,
+      preserveActivePlan: true,
+      nowMs,
+    });
+    return { bonusMembershipGranted: true };
+  }
+
+  return { bonusMembershipGranted: false };
+}
+
 export function isSubscriptionActive(
   sub: UserSubscriptionLike | null | undefined,
   nowMs: number = Date.now()

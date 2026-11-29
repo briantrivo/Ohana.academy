@@ -4,7 +4,7 @@ import {
   createCommissionForPaidOrder,
   generateReferralCode,
 } from "@/lib/affiliate";
-import { computeExtendedExpiry } from "@/lib/membership";
+import { fulfillPaidOrderBenefits } from "@/lib/membership";
 import { readServerDb, writeServerDb } from "@/lib/server-db";
 
 function safeEqual(a: string, b: string): boolean {
@@ -93,30 +93,13 @@ export async function POST(req: NextRequest) {
           if (usedCoupon) usedCoupon.usedCount += 1;
         }
 
-        if (order.orderType === "membership") {
-          db.subscriptions = db.subscriptions || {};
-          const prevSub = db.subscriptions[order.userId];
-          const days = order.durationDays || 30;
-          const extended = computeExtendedExpiry(prevSub?.expiresAt, days);
-          db.subscriptions[order.userId] = {
-            userId: order.userId,
-            planId: order.planId || "plan-monthly",
-            planName: order.courseTitle,
-            startedAt: prevSub?.startedAt || extended.startedAt,
-            expiresAt: extended.expiresAt,
-            lastOrderCode: order.orderCode,
-            updatedAt: new Date().toISOString(),
-          };
-        } else {
-          if (!db.enrollments[order.userId]) {
-            db.enrollments[order.userId] = [];
-          }
-          if (!db.enrollments[order.userId].includes(order.courseId)) {
-            db.enrollments[order.userId].push(order.courseId);
-            const course = db.courses.find((c) => c.id === order.courseId);
-            if (course) course.studentsCount += 1;
-          }
-        }
+        db.subscriptions = db.subscriptions || {};
+        fulfillPaidOrderBenefits({
+          order,
+          courses: db.courses,
+          enrollments: db.enrollments,
+          subscriptions: db.subscriptions,
+        });
 
         // Mở quyền Affiliate cho người mua mới & tính hoa hồng theo cấp bậc (1–3 Sao) cho người giới thiệu
         const buyer = db.users.find((u) => u.id === order.userId);

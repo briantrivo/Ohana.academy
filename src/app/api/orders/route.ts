@@ -9,7 +9,7 @@ import { buildClientStateView, getAuthUser } from "@/lib/auth";
 import { evaluateCoupon } from "@/lib/coupons";
 import {
   canAccessCourseWithMembership,
-  computeExtendedExpiry,
+  fulfillPaidOrderBenefits,
 } from "@/lib/membership";
 import { readServerDb, writeServerDb } from "@/lib/server-db";
 import { ActivationCode, CertificateRecord, Course, LMSDatabase, Order, UserProfile } from "@/types/lms";
@@ -134,17 +134,12 @@ export async function POST(req: NextRequest) {
           if (usedCoupon) usedCoupon.usedCount += 1;
         }
         db.subscriptions = db.subscriptions || {};
-        const prevSub = db.subscriptions[authUser.id];
-        const extended = computeExtendedExpiry(prevSub?.expiresAt, plan.durationDays);
-        db.subscriptions[authUser.id] = {
-          userId: authUser.id,
-          planId: plan.id,
-          planName: plan.name,
-          startedAt: prevSub?.startedAt || extended.startedAt,
-          expiresAt: extended.expiresAt,
-          lastOrderCode: orderCode,
-          updatedAt: new Date().toISOString(),
-        };
+        fulfillPaidOrderBenefits({
+          order: newOrder,
+          courses: db.courses,
+          enrollments: db.enrollments,
+          subscriptions: db.subscriptions,
+        });
       }
 
       await writeServerDb(db);
@@ -212,11 +207,13 @@ export async function POST(req: NextRequest) {
         );
         if (usedCoupon) usedCoupon.usedCount += 1;
       }
-      if (!db.enrollments[authUser.id]) db.enrollments[authUser.id] = [];
-      if (!db.enrollments[authUser.id].includes(course.id)) {
-        db.enrollments[authUser.id].push(course.id);
-      }
-      course.studentsCount += 1;
+      db.subscriptions = db.subscriptions || {};
+      fulfillPaidOrderBenefits({
+        order: newOrder,
+        courses: db.courses,
+        enrollments: db.enrollments,
+        subscriptions: db.subscriptions,
+      });
     }
 
     await writeServerDb(db);
@@ -269,23 +266,15 @@ export async function PATCH(req: NextRequest) {
         );
         if (usedCoupon) usedCoupon.usedCount += 1;
       }
-      if (order.orderType === "membership") {
-        if (!wasAlreadyPaid) {
-          db.subscriptions = db.subscriptions || {};
-          const prevSub = db.subscriptions[order.userId];
-          const days = order.durationDays || 30;
-          const extended = computeExtendedExpiry(prevSub?.expiresAt, days);
-          db.subscriptions[order.userId] = {
-            userId: order.userId,
-            planId: order.planId || "plan-monthly",
-            planName: order.courseTitle,
-            startedAt: prevSub?.startedAt || extended.startedAt,
-            expiresAt: extended.expiresAt,
-            lastOrderCode: order.orderCode,
-            updatedAt: new Date().toISOString(),
-          };
-        }
-      } else {
+      if (!wasAlreadyPaid) {
+        db.subscriptions = db.subscriptions || {};
+        fulfillPaidOrderBenefits({
+          order,
+          courses: db.courses,
+          enrollments: db.enrollments,
+          subscriptions: db.subscriptions,
+        });
+      } else if (order.orderType !== "membership") {
         if (!db.enrollments[order.userId]) db.enrollments[order.userId] = [];
         if (!db.enrollments[order.userId].includes(order.courseId)) {
           db.enrollments[order.userId].push(order.courseId);
