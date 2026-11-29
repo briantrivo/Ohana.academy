@@ -87,6 +87,102 @@ export default function CourseDetailPage() {
   const titleSeparator = hasShortPrefix && titleMatch ? titleMatch[2] : null;
   const titleMain = hasShortPrefix && titleMatch ? titleMatch[3] : course.title;
 
+  const renderStructuredSubtitle = (text: string) => {
+    const rawLines = text.split(/\r?\n/);
+    const hasBullets = rawLines.some((l) => /^\s*[-+]\s+/.test(l));
+    if (!hasBullets) {
+      return (
+        <p className="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+          {text}
+        </p>
+      );
+    }
+
+    type Block =
+      | { kind: "paragraph"; text: string }
+      | { kind: "item"; text: string; subItems: string[] };
+
+    const blocks: Block[] = [];
+    for (const raw of rawLines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (line.startsWith("+ ")) {
+        const subText = line.slice(2).trim();
+        const last = blocks[blocks.length - 1];
+        if (last && last.kind === "item") {
+          last.subItems.push(subText);
+        } else {
+          blocks.push({ kind: "item", text: subText, subItems: [] });
+        }
+      } else if (line.startsWith("- ")) {
+        blocks.push({ kind: "item", text: line.slice(2).trim(), subItems: [] });
+      } else {
+        blocks.push({ kind: "paragraph", text: line });
+      }
+    }
+
+    const renderBoldPrefix = (content: string, accentClass = "text-white font-semibold") => {
+      const colonIdx = content.indexOf(":");
+      if (colonIdx > 0 && colonIdx <= 68) {
+        const lead = content.slice(0, colonIdx + 1);
+        const rest = content.slice(colonIdx + 1);
+        return (
+          <>
+            <span className={accentClass}>{lead}</span>
+            {rest}
+          </>
+        );
+      }
+      return content;
+    };
+
+    return (
+      <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+        {blocks.map((block, idx) => {
+          if (block.kind === "paragraph") {
+            return (
+              <p key={idx} className="text-slate-200">
+                {block.text}
+              </p>
+            );
+          }
+
+          const isGiftLead = /quà tặng|5 ai agent/i.test(block.text) && block.subItems.length > 0;
+          return (
+            <div key={idx} className="space-y-2">
+              <div className="flex items-start gap-2.5">
+                {isGiftLead ? (
+                  <Gift className="w-4 h-4 text-amber-300 shrink-0 mt-1" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-1" />
+                )}
+                <p className={isGiftLead ? "text-amber-200 font-semibold" : "text-slate-200"}>
+                  {isGiftLead
+                    ? block.text
+                    : renderBoldPrefix(block.text, "text-white font-semibold")}
+                </p>
+              </div>
+
+              {block.subItems.length > 0 && (
+                <ul className="ml-5 sm:ml-6 pl-3.5 sm:pl-4 py-2.5 pr-3 rounded-r-xl border-l-2 border-amber-400/60 bg-gradient-to-r from-amber-500/[0.07] via-cyan-500/[0.04] to-transparent space-y-1.5">
+                  {block.subItems.map((sub, sIdx) => (
+                    <li
+                      key={sIdx}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-slate-100 leading-relaxed"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0 mt-1" />
+                      <span>{renderBoldPrefix(sub, "text-cyan-300 font-bold")}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   const toggleChapter = (id: string) => {
     setOpenChapters((prev) => ({
       ...prev,
@@ -184,9 +280,7 @@ export default function CourseDetailPage() {
                   />
                 </div>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                  {course.subtitle}
-                </p>
+                {renderStructuredSubtitle(course.subtitle)}
 
                 {course.scheduleInfo && (
                   <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-300 font-semibold">
