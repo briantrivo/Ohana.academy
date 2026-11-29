@@ -1078,9 +1078,9 @@ export const INITIAL_COURSES: Course[] = [
   {
     id: "course-free-ai-starter",
     slug: "nhap-mon-ai-ung-dung-cho-nguoi-moi",
-    title: "Nhập Môn AI Ứng Dụng — Tạo Bộ Ảnh Thương Hiệu & Video AI Đầu Tiên Trong 60 Phút",
+    title: "KHÓA HỌC AI ỨNG DỤNG - THỰC CHIẾN CÔNG VIỆC & ĐỜI SỐNG",
     subtitle:
-      "Khóa học cộng đồng MIỄN PHÍ 100% từ Ohana Academy giúp người mới bắt đầu tự tay làm chủ các công cụ AI phổ biến nhất hiện nay.",
+      "Khóa học cộng đồng MIỄN PHÍ 100% từ Ohana Academy giúp người mới bắt đầu tự tay làm chủ các công cụ AI phổ biến nhất để phục vụ công việc hiện tại của học viên.\n\nNgoài ra với kiến thức này bạn có thể ứng dụng xu thế công nghệ để tạo ra nguồn thu nhập thứ 2 và có một cộng đồng chất lượng để giao lưu hợp tác kinh doanh cùng cộng đồng Ohana.\n\nTuy là khóa miễn phí nhưng bạn sẽ nhận được rất nhiều giá trị, những kiến thức thực chiến và sẽ ứng dụng được nhiều kiến thức trong lĩnh vực công nghệ và trong kinh doanh.\n\nChào mừng bạn đến với khóa học dành cho Cộng Đồng lần đầu tiên biết đến Ohana Career và hãy tận hưởng các khóa học của chúng tôi bên dưới nhé.",
     category: "Cộng Đồng Miễn Phí",
     accessType: "free",
     price: 0,
