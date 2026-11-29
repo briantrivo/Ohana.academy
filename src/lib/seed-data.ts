@@ -1085,55 +1085,216 @@ export const INITIAL_COURSES: Course[] = [
     accessType: "free",
     price: 0,
     thumbnail: "/ohana/banner_khoa_hoc_ai_ung_dung.jpg",
+    introVideoUrl:
+      "https://www.youtube.com/watch?v=Rt0-a5nXVw8&list=PLRdJ-g96H2DE",
+    scheduleInfo:
+      "Miễn phí 100% cho cộng đồng • Đã cập nhật trọn bộ 2 Chuyên đề lớn (12 Tập Video HD • 3 giờ 16 phút)",
     instructor: {
-      name: "Đội Ngũ Giảng Viên Ohana AI",
-      role: "Ohana Community Education",
+      name: "Brian Võ (Võ Quốc Trí)",
+      role: "Founder & Market Director — Ohana AI Academy",
       avatar: "/ohana/astronixa_logo.jpg",
     },
     level: "Người mới bắt đầu",
-    totalDuration: "1 giờ 20 phút",
+    totalDuration: "3 giờ 16 phút",
     studentsCount: 1850,
     rating: 4.9,
     badge: "Miễn phí 100%",
     highlights: [
-      "Mở khóa học ngay trong 1 chạm không tốn chi phí",
-      "Làm quen giao diện ChatGPT, Gemini, công cụ tạo ảnh và tạo video ngắn",
-      "Nhận bộ 20 câu lệnh (Prompt) mẫu áp dụng ngay vào công việc văn phòng & bán hàng",
+      "Mở khóa học miễn phí 100% trong 1 chạm — trọn bộ 2 chuyên đề thực chiến (12 tập Video HD chuẩn)",
+      "Thay đổi tư duy Hành Động & Kết Quả (X = Y), nắm bắt xu thế công nghệ Big Data & bài toán quản trị giá trị thời gian",
+      "Làm chủ Traffic AI Agent & Funnel Marketing 0đ: Quy tắc 20 điểm chạm, chuẩn hóa Profile Zalo và Phễu 4 tầng 3-7-30-30-30",
+      "Thực chiến Antigravity, 3 AI Agent tự tạo Content/Banner/Video đa kênh, kiến trúc Skill/Workflow & kết nối cộng đồng Ohana Career",
     ],
     certificateIssuer: "Cộng Đồng Học Tập Ohana Academy",
     createdAt: "2026-11-12T00:00:00.000Z",
     chapters: [
       {
         id: "ch-free-1",
-        title: "Khởi động nhanh cùng Trí tuệ Nhân tạo (AI)",
+        title:
+          "Bài 1: Tư Duy Hành Động & Kết Quả, Xu Thế Công Nghệ & Giá Trị Thời Gian — Võ Quốc Trí (Trọn Bộ 6 Tập)",
+        subtitle:
+          "Công thức X = Y, kinh doanh hệ thống công nghệ, giải mã dòng tiền Big Data và bài toán 80 năm tỷ phú thời gian",
         lessons: [
           {
-            id: "les-free-1",
-            title: "Bài 1: Toàn cảnh bản đồ công cụ AI 2026 — Chọn đúng công cụ cho đúng việc",
-            duration: "22:15",
-            videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+            id: "les-free-1-1",
+            title:
+              "[Tập 1/6] Công Thức X = Y (Hành Động & Kết Quả): Đi Làm Kiếm Tiền Khác Tạo Dựng Tài Sản Thế Nào?",
+            duration: "17:57",
+            videoUrl:
+              "https://www.youtube.com/watch?v=Rt0-a5nXVw8&list=PLRdJ-g96H2DE",
             isFreePreview: true,
-            summary: "Phân biệt rõ nhóm AI văn bản, AI thiết kế hình ảnh, AI dựng video và AI tự động hóa để không bị ngợp.",
+            summary:
+              "Phân tích rõ công thức X = Y giữa hành động và kết quả, sự khác biệt cốt lõi giữa đi làm kiếm thu nhập tuyến tính và xây dựng tài sản bền vững.",
+            resources: [
+              {
+                title: "Mở trọn bộ Danh sách phát YouTube Bài 1 (6 Tập)",
+                url: "https://www.youtube.com/playlist?list=PLRdJ-g96H2DE",
+              },
+            ],
           },
           {
-            id: "les-free-2",
-            title: "Bài 2: Thực hành viết 5 câu lệnh đầu tiên giúp tiết kiệm 2 giờ làm việc mỗi ngày",
-            duration: "26:30",
-            videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+            id: "les-free-1-2",
+            title:
+              "[Tập 2/6] Muốn Kết Quả Mới Phải Bỏ Hành Động Cũ: Xác Lập Mục Tiêu & Đánh Thức Khao Khát Lớn",
+            duration: "18:55",
+            videoUrl:
+              "https://www.youtube.com/watch?v=ZHSp596-j8I&list=PLRdJ-g96H2DE",
             isFreePreview: true,
-            summary: "Áp dụng ngay vào viết bài đăng mạng xã hội, tóm tắt họp, soạn email và lên kịch bản video ngắn.",
+            summary:
+              "Cách phá vỡ thói quen cũ để tạo đột phá mới, thiết lập mục tiêu rõ ràng và đánh thức động lực hành động mạnh mẽ.",
+          },
+          {
+            id: "les-free-1-3",
+            title:
+              "[Tập 3/6] So Sánh Kinh Doanh Truyền Thống vs Hệ Thống Công Nghệ: Bí Mật Nhân Bản Cấp Số Nhân",
+            duration: "08:55",
+            videoUrl:
+              "https://www.youtube.com/watch?v=42oGBNOSHDI&list=PLRdJ-g96H2DE",
+            isFreePreview: true,
+            summary:
+              "So sánh trực diện mô hình kinh doanh truyền thống với mô hình hệ thống công nghệ và cơ chế đòn bẩy nhân bản cấp số nhân.",
+          },
+          {
+            id: "les-free-1-4",
+            title:
+              "[Tập 4/6] Dòng Tiền Đang Đổ Về Đâu? Giải Mã Định Giá Tỷ Đô Của Facebook, Zalo & MoMo Big Data",
+            duration: "09:09",
+            videoUrl:
+              "https://www.youtube.com/watch?v=WeWinEZqTfY&list=PLRdJ-g96H2DE",
+            isFreePreview: true,
+            summary:
+              "Nhận diện xu hướng dịch chuyển dòng tiền toàn cầu và bí mật sức mạnh dữ liệu lớn (Big Data) phía sau các nền tảng tỷ đô.",
+          },
+          {
+            id: "les-free-1-5",
+            title:
+              "[Tập 5/6] Bạn Thuộc Vai Trò Nào Trong Kỷ Nguyên App? Tư Duy Lựa Chọn Quan Trọng Hơn Nỗ Lực!",
+            duration: "06:38",
+            videoUrl:
+              "https://www.youtube.com/watch?v=ZwwCL9IAMfc&list=PLRdJ-g96H2DE",
+            isFreePreview: true,
+            summary:
+              "Định vị vai trò của bản thân trong kỷ nguyên ứng dụng số & AI: lựa chọn đúng nền tảng và xu thế quan trọng hơn nỗ lực đơn lẻ.",
+          },
+          {
+            id: "les-free-1-6",
+            title:
+              "[Tập 6/6] Chúng Ta Sinh Ra Đều Là Tỷ Phú Thời Gian: Bài Toán 80 Năm Cuộc Đời Khiến Bạn Thức Tỉnh",
+            duration: "17:45",
+            videoUrl:
+              "https://www.youtube.com/watch?v=E5DmG7lEUi8&list=PLRdJ-g96H2DE",
+            isFreePreview: true,
+            summary:
+              "Góc nhìn sâu sắc về giá trị quỹ thời gian 80 năm cuộc đời và chiến lược đầu tư thời gian thông minh để kiến tạo tự do tài chính.",
+          },
+        ],
+      },
+      {
+        id: "ch-free-2",
+        title:
+          "Bài 2: Xây Nguồn Khách Hàng Vô Tận Với Traffic AI Agent & Funnel Marketing 0đ — Võ Quốc Trí (Trọn Bộ 6 Tập)",
+        subtitle:
+          "Inbound Marketing 0đ, chuẩn hóa Profile Zalo, Phễu 4 tầng 3-7-30-30-30, Antigravity & 3 AI Agent đa kênh",
+        lessons: [
+          {
+            id: "les-free-2-1",
+            title:
+              "[Tập 1/6] Cách Xây Nguồn Khách Hàng Tự Tìm Đến 0đ: Outbound vs Inbound & Quy Tắc 20 Điểm Chạm",
+            duration: "09:46",
+            videoUrl:
+              "https://www.youtube.com/watch?v=7D4bmOtybrY&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Phân biệt Outbound và Inbound Marketing 0đ cùng Quy tắc 20 điểm chạm giúp xây dựng nguồn khách hàng chủ động tìm đến mỗi ngày.",
+            resources: [
+              {
+                title: "Mở trọn bộ Danh sách phát YouTube Bài 2 (6 Tập)",
+                url: "https://www.youtube.com/playlist?list=PLHhoCPIawago",
+              },
+            ],
+          },
+          {
+            id: "les-free-2-2",
+            title:
+              "[Tập 2/6] Cách Chuẩn Hóa Profile Zalo Uy Tín & Gom 3 Tệp Data Khách Hàng Vàng Dùng AI",
+            duration: "15:14",
+            videoUrl:
+              "https://www.youtube.com/watch?v=cvp8ByV908A&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Quy trình chuẩn hóa Profile Zalo cá nhân tạo niềm tin ngay lập tức và chiến lược thu gom 3 tệp dữ liệu khách hàng chất lượng bằng AI.",
+          },
+          {
+            id: "les-free-2-3",
+            title:
+              "[Tập 3/6] Bí Mật Phễu Marketing 4 Tầng & Công Thức 3-7-30-30-30 Biến Khách Lạ Thành VIP",
+            duration: "28:24",
+            videoUrl:
+              "https://www.youtube.com/watch?v=l3mwlrkxBDM&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Giải mã cấu trúc Phễu Marketing 4 tầng và công thức nuôi dưỡng 3-7-30-30-30 chuyển hóa khách hàng lạnh thành khách hàng VIP trung thành.",
+          },
+          {
+            id: "les-free-2-4",
+            title:
+              "[Tập 4/6] Đóng Gói Bộ Quà 0đ Thu Data Tự Động & Demo Simple Zalo Kết Bạn Tiềm Năng",
+            duration: "21:51",
+            videoUrl:
+              "https://www.youtube.com/watch?v=Wq0q0CDhkgw&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Hướng dẫn đóng gói Lead Magnet (Bộ quà tặng 0đ) hút data tự động và thực hành demo kết nối tệp khách hàng tiềm năng trên Zalo.",
+          },
+          {
+            id: "les-free-2-5",
+            title:
+              "[Tập 5/6] Thực Chiến Antigravity & 3 AI Agent Tự Tạo Content, Banner, Video Đa Kênh",
+            duration: "21:44",
+            videoUrl:
+              "https://www.youtube.com/watch?v=9OwZ849UnTw&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Thực hành trực tiếp với Antigravity và mô hình 3 AI Agent phối hợp tự động sản xuất nội dung, thiết kế banner và dựng video đa nền tảng.",
+          },
+          {
+            id: "les-free-2-6",
+            title:
+              "[Tập 6/6] Kiến Trúc Skill, Workflow Tự Động & Hệ Sinh Thái SaaS Ohana AI (Tập Cuối)",
+            duration: "19:41",
+            videoUrl:
+              "https://www.youtube.com/watch?v=huyctzehhEk&list=PLHhoCPIawago",
+            isFreePreview: true,
+            summary:
+              "Tổng hợp kiến trúc Skill & Workflow vận hành tự động và bức tranh ứng dụng hệ sinh thái SaaS Ohana AI để mở rộng thu nhập bền vững.",
             quiz: [
               {
                 id: "q-free-1",
-                question: "Khi giao việc cho AI viết nội dung, thông tin nào dưới đây giúp kết quả sát thực tế nhất?",
+                question:
+                  "Trong Bài 1 (Tư Duy Hành Động & Kết Quả), nguyên tắc cốt lõi để tạo ra kết quả mới khác biệt là gì?",
                 options: [
-                  "Chỉ ghi vỏn vẹn 2 từ 'Viết bài'",
-                  "Nêu rõ Vai trò, Đối tượng người đọc, Mục tiêu bài viết và Giọng văn mong muốn",
-                  "Không cho biết sản phẩm đang bán là gì",
-                  "Viết câu lệnh không dấu tối nghĩa",
+                  "Giữ nguyên hành động cũ và chờ may mắn thay đổi",
+                  "Thay đổi hành động (X), lựa chọn đúng xu thế công nghệ & quản trị quỹ thời gian để xây dựng tài sản bền vững",
+                  "Chỉ tập trung vào công việc thủ công lặp lại mỗi ngày",
+                  "Không cần xác lập mục tiêu rõ ràng",
                 ],
                 correctIndex: 1,
-                explanation: "Cung cấp rõ Vai trò + Ngữ cảnh + Đối tượng + Giọng văn giúp AI tạo ra nội dung sắc bén ngay lần đầu.",
+                explanation:
+                  "Theo công thức X = Y, muốn có kết quả mới phải thay đổi hành động, nắm bắt xu thế công nghệ và sử dụng đòn bẩy hệ thống.",
+              },
+              {
+                id: "q-free-2",
+                question:
+                  "Trong Bài 2 (Traffic AI Agent & Funnel Marketing 0đ), công thức nào giúp chuyển hóa khách lạ thành khách hàng VIP bền vững?",
+                options: [
+                  "Gửi tin nhắn spam liên tục một lần duy nhất",
+                  "Chuẩn hóa Profile uy tín, đóng gói quà 0đ hút data, áp dụng Phễu 4 tầng & Quy tắc 20 điểm chạm kết hợp 3 AI Agent đa kênh",
+                  "Không cần chuẩn hóa thương hiệu cá nhân",
+                  "Chỉ bán hàng ngay ở lần chạm đầu tiên không chăm sóc",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Sự kết hợp giữa Inbound 0đ, Phễu 4 tầng (3-7-30-30-30), Lead Magnet và AI Agent tự động giúp nuôi dưỡng niềm tin và chuyển đổi tự nhiên.",
               },
             ],
           },
