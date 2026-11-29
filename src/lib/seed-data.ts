@@ -546,62 +546,72 @@ export const INITIAL_COURSES: Course[] = [
   {
     id: "course-ai-agent-automation",
     slug: "xay-dung-doi-quan-ai-agent-da-kenh",
-    title: "Xây Dựng Đội Quân AI Agent Tự Động Hóa Xuất Bản Đa Kênh",
+    title: "TUẦN 02 - Content Engine & Hệ Thống AI Agent",
+    tagline:
+      "Hệ Thống Content 30 Ngày Thương Hiệu & Trợ Lý AI Agent Tự Động Hóa Công Việc",
     subtitle:
-      "Làm chủ quy trình vận hành tự động từ nghiên cứu thị trường, thiết kế ấn phẩm đến đăng bài đa nền tảng cho chủ doanh nghiệp & đội nhóm.",
+      "Sản phẩm đầu ra: Ma trận 30 ngày bài viết mang phong cách thương hiệu cá nhân hóa + Trợ lý AI Agent tự động hóa công việc hàng ngày.\n\n• Buổi 3 (Online) — Hệ thống Content 30 ngày thương hiệu: Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng.\n• Buổi 4 (Online) — Hệ thống AI Agent tự động hóa công việc: Xây dựng trợ lý AI chuyên trách xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ và lập báo cáo.",
     category: "AI Agent & Vận Hành",
     accessType: "commercial",
-    price: 1990000,
-    originalPrice: 3990000,
+    price: 499000,
+    originalPrice: 1990000,
     thumbnail: "/ohana/banner_ohana_ai_mastery_cyber.jpg",
+    scheduleInfo:
+      "Chuyên đề TUẦN 02 • Gồm 2 buổi học Online thực chiến: Buổi 3 (Hệ thống Content 30 ngày thương hiệu) & Buổi 4 (Hệ thống AI Agent tự động hóa công việc)",
     instructor: {
       name: "Brian Võ (Võ Quốc Trí)",
       role: "Market Director — Astronixa Ohana",
       avatar: "/ohana/astronixa_logo.jpg",
     },
-    level: "Nâng cao thực chiến",
-    totalDuration: "6 giờ Video + Bộ mẫu",
+    level: "Thực chiến ứng dụng",
+    totalDuration: "2 Buổi Online + Bộ mẫu",
     studentsCount: 312,
     rating: 4.9,
-    badge: "Best Seller",
+    badge: "Tuần 02 • Best Seller",
     highlights: [
-      "Kiến trúc phối hợp nhiều AI Agent (Nghiên cứu tin tức, Sáng tạo nội dung, Xuất bản & Báo cáo)",
-      "Mẫu lịch trình 21 điểm chạm truyền thông mỗi tuần không tốn sức người",
-      "Tích hợp trực tiếp YouTube, Vimeo, Facebook Fanpage, Zalo và Ohana Super App",
+      "Buổi 3 (Online) — Hệ thống Content 30 ngày thương hiệu: Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng",
+      "Buổi 4 (Online) — Hệ thống AI Agent tự động hóa công việc: Xây dựng trợ lý AI chuyên trách xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ và lập báo cáo",
+      "Sở hữu trọn bộ quy trình Ma trận 30 ngày bài viết + Trợ lý AI Agent riêng áp dụng ngay cho công việc và kinh doanh",
     ],
     certificateIssuer: "Ohana Academy — Astronixa Ecosystem",
     createdAt: "2026-11-10T00:00:00.000Z",
     chapters: [
       {
         id: "ch-ag-1",
-        title: "Chương 1: Kiến trúc Đội quân AI Agent cho Doanh nghiệp tinh gọn",
+        title: "TUẦN 02: Content Engine & Hệ Thống AI Agent",
+        subtitle: "Sản phẩm: Ma trận 30 ngày bài viết + Trợ lý ảo riêng",
+        bannerUrl: "/ohana/banner_tuan_02_content_agent.jpg",
         lessons: [
           {
             id: "les-ag-1",
-            title: "Bài 1: Phân vai chuyên môn hóa cho từng AI Agent (Content, Video, Market Intel)",
-            duration: "28:10",
-            videoUrl: "https://www.youtube.com/watch?v=F4Zu5ZZAG7I",
+            title: "Buổi 3 (Online): Hệ thống Content 30 ngày thương hiệu",
+            duration: "45:00",
+            videoUrl: "https://www.youtube.com/watch?v=jHv63Uvk5VA",
             isFreePreview: true,
-            summary: "Cách thiết kế quy trình phối hợp 4 trợ lý AI độc lập tránh chồng chéo và chống lặp bài.",
+            summary:
+              "Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng.",
           },
           {
             id: "les-ag-2",
-            title: "Bài 2: Thiết lập quy trình kiểm duyệt & Báo cáo nghiệm thu tự động bằng hình ảnh",
-            duration: "34:50",
-            videoUrl: "https://vimeo.com/76979871",
-            summary: "Đảm bảo mọi bài đăng lên các kênh đều có ảnh chụp minh chứng và lưu vết trạng thái rõ ràng.",
+            title: "Buổi 4 (Online): Hệ thống AI Agent tự động hóa công việc",
+            duration: "50:00",
+            videoUrl: "https://www.youtube.com/watch?v=F4Zu5ZZAG7I",
+            summary:
+              "Xây dựng trợ lý AI chuyên trách xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ và lập báo cáo.",
             quiz: [
               {
                 id: "q-ag-1",
-                question: "Nguyên tắc quan trọng nhất để tránh đăng trùng lặp nội dung trong hệ thống tự động là gì?",
+                question:
+                  "Đâu là 2 trụ cột chính trong chuyên đề Tuần 02 — Content Engine & Hệ Thống AI Agent?",
                 options: [
-                  "Chạy càng nhiều lịch hẹn giờ trùng nhau càng tốt",
-                  "Lưu và kiểm tra trạng thái thực thi (State Check) trước mỗi ca xuất bản",
-                  "Xóa toàn bộ nhật ký sau mỗi 5 phút",
-                  "Không cần kiểm tra trạng thái",
+                  "Chỉ viết bài thủ công mỗi ngày không cần lên lịch",
+                  "Hệ thống Content 30 ngày thương hiệu tự động lên lịch + Trợ lý AI Agent xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ & lập báo cáo",
+                  "Chỉ sử dụng AI để dịch văn bản đơn lẻ",
+                  "Không cần cá nhân hóa phong cách thương hiệu",
                 ],
                 correctIndex: 1,
-                explanation: "Kiểm tra file trạng thái trước khi chạy giúp đảm bảo mỗi ca chỉ xuất bản đúng 1 lần duy nhất.",
+                explanation:
+                  "Chuyên đề Tuần 02 giúp học viên làm chủ đồng thời Hệ thống Content 30 ngày thương hiệu và Hệ thống AI Agent tự động hóa công việc.",
               },
             ],
           },
