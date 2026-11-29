@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useLMS } from "@/context/LMSContext";
 import { VIETQR_BANKS } from "@/lib/affiliate";
-import { formatVND } from "@/lib/video";
+import { formatCurrencyVND } from "@/lib/video";
 import { AffiliateCommission, AffiliatePayoutInfo } from "@/types/lms";
 
 interface AffiliateResponse {
@@ -260,26 +260,7 @@ export default function AffiliatePage() {
   }
 
   const refCode = affData.referralCode || "";
-  const shareLinks = [
-    {
-      key: "home",
-      title: "Link Trang Chủ Ohana Academy",
-      badge: "10% Khóa lẻ • 20% VIP",
-      url: `${origin}/?ref=${encodeURIComponent(refCode)}`,
-    },
-    {
-      key: "membership",
-      title: "Link Đăng Ký Hội Viên VIP Membership",
-      badge: "Hoa hồng 20% trọn đời gia hạn",
-      url: `${origin}/membership?ref=${encodeURIComponent(refCode)}`,
-    },
-    ...commercialCourses.map((c) => ({
-      key: c.id,
-      title: `Link Khóa: ${c.title}`,
-      badge: `Hoa hồng 10% (~${formatVND(Math.round(c.price * 0.1))}/đơn)`,
-      url: `${origin}/courses/${c.slug}?ref=${encodeURIComponent(refCode)}`,
-    })),
-  ];
+  const unifiedRefUrl = `${origin}/?ref=${encodeURIComponent(refCode)}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-20 space-y-8">
@@ -295,17 +276,18 @@ export default function AffiliatePage() {
             <span className="text-cyan-300 font-mono">{refCode}</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-            Chia sẻ link giới thiệu bên dưới: khách bấm link được lưu cookie <strong>30 ngày</strong>{" "}
-            và gắn trọn đời khi đăng ký/mua hàng. Nhận{" "}
-            <strong className="text-cyan-300">10% Khóa Thương Mại</strong> và{" "}
-            <strong className="text-amber-300">20% Gói Hội Viên Membership</strong> (bao gồm cả các
-            kỳ gia hạn sau).
+            Chỉ cần chia sẻ <strong>1 link duy nhất</strong> bên dưới: khi khách truy cập qua link,
+            hệ thống lưu cookie <strong>30 ngày</strong> &amp; gắn mã trọn đời khi đăng ký. Khách
+            mua bất kỳ sản phẩm nào trên trang đều tự tính hoa hồng{" "}
+            <strong className="text-cyan-300">10% Gói/Khóa Thương Mại</strong> và{" "}
+            <strong className="text-amber-300">20% Gói Hội Viên Membership</strong> (bao gồm cả
+            các kỳ gia hạn sau).
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => handleCopy(`${origin}/?ref=${encodeURIComponent(refCode)}`, "hero")}
+          onClick={() => handleCopy(unifiedRefUrl, "hero")}
           className="px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 shrink-0 shadow-lg cursor-pointer"
         >
           {copiedKey === "hero" ? (
@@ -314,7 +296,7 @@ export default function AffiliatePage() {
             </>
           ) : (
             <>
-              <Copy className="w-4 h-4" /> Copy Link Giới Thiệu Chính
+              <Copy className="w-4 h-4" /> Copy Link Affiliate Của Bạn
             </>
           )}
         </button>
@@ -325,7 +307,7 @@ export default function AffiliatePage() {
         <div className="glow-card rounded-2xl p-5">
           <div className="text-xs text-slate-400">Tổng hoa hồng phát sinh</div>
           <div className="font-display text-2xl font-extrabold text-white mt-1">
-            {formatVND(affData.summary.totalEarned)}
+            {formatCurrencyVND(affData.summary.totalEarned)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
             Từ {affData.summary.totalOrders} đơn giới thiệu thành công
@@ -334,7 +316,7 @@ export default function AffiliatePage() {
         <div className="glow-card rounded-2xl p-5 border border-amber-500/30">
           <div className="text-xs text-amber-300">Chờ Admin chuyển khoản</div>
           <div className="font-display text-2xl font-extrabold text-amber-300 mt-1">
-            {formatVND(affData.summary.pendingAmount)}
+            {formatCurrencyVND(affData.summary.pendingAmount)}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
             Admin đối soát &amp; chuyển về STK bên dưới
@@ -343,7 +325,7 @@ export default function AffiliatePage() {
         <div className="glow-card rounded-2xl p-5 border border-emerald-500/30">
           <div className="text-xs text-emerald-300">Đã nhận về tài khoản</div>
           <div className="font-display text-2xl font-extrabold text-emerald-400 mt-1">
-            {formatVND(affData.summary.paidAmount)}
+            {formatCurrencyVND(affData.summary.paidAmount)}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">Đã hoàn tất chi trả</div>
         </div>
@@ -358,46 +340,117 @@ export default function AffiliatePage() {
         </div>
       </div>
 
-      {/* Main Grid: Share Links + Payout Settings */}
+      {/* Main Grid: Unified Share Link + Payout Settings */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Share Links */}
-        <div className="lg:col-span-7 glow-card rounded-3xl p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
-            <Link2 className="w-5 h-5 text-cyan-400" />
-            Bộ Link Chia Sẻ Giới Thiệu Của Bạn
-          </h2>
-          <div className="space-y-3">
-            {shareLinks.map((item) => (
-              <div
-                key={item.key}
-                className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+        {/* Left: Single Unified Share Link */}
+        <div className="lg:col-span-7 glow-card rounded-3xl p-6 space-y-5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
+              <Link2 className="w-5 h-5 text-cyan-400" />
+              Link Chia Sẻ Giới Thiệu Duy Nhất (Toàn Hệ Thống)
+            </h2>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+              1 Link • Ghi nhận mọi đơn hàng
+            </span>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/35 space-y-3">
+            <div className="text-xs text-slate-300 leading-relaxed">
+              Chỉ cần copy <strong>1 đường link duy nhất</strong> này gửi cho khách. Khách mua bất
+              kỳ khóa học, tài khoản AI hoặc gói Hội Viên Membership nào trên Ohana Academy đều tự
+              động ghi nhận hoa hồng cho mã <strong className="text-cyan-300 font-mono">{refCode}</strong>.
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                readOnly
+                aria-label="Link Affiliate duy nhất của bạn"
+                value={unifiedRefUrl}
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-mono text-cyan-300"
+              />
+              <button
+                type="button"
+                onClick={() => handleCopy(unifiedRefUrl, "unified")}
+                className="px-4 py-2.5 rounded-xl btn-gradient text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="text-xs sm:text-sm font-bold text-white">
-                    {item.title}
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
-                    {item.badge}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    readOnly
-                    value={item.url}
-                    className="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-cyan-300"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.url, item.key)}
-                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    {copiedKey === item.key ? "Đã chép" : "Copy"}
-                  </button>
-                </div>
+                {copiedKey === "unified" ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" /> Đã chép
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" /> Copy Link
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Automatic Commission Rules across all products */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="p-4 rounded-2xl bg-slate-900/75 border border-cyan-500/30 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-extrabold text-cyan-300 uppercase tracking-wide">
+                  Gói / Khóa Thương Mại
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-display text-sm font-extrabold">
+                  10%
+                </span>
               </div>
-            ))}
+              <p className="text-[11px] text-slate-400">
+                Tự động tính 10% giá trị thanh toán khi khách mua bất kỳ sản phẩm thương mại nào:
+              </p>
+              <ul className="space-y-1.5 text-[11px]">
+                {commercialCourses.map((c) => (
+                  <li
+                    key={c.id}
+                    className="flex items-center justify-between gap-2 text-slate-200 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800/80"
+                  >
+                    <span className="truncate">{c.title}</span>
+                    <span className="font-bold text-emerald-300 shrink-0">
+                      +{formatCurrencyVND(Math.round(c.price * 0.1))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/30 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-extrabold text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
+                  <Crown className="w-3.5 h-3.5" /> Hội Viên Membership
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-display text-sm font-extrabold">
+                  20%
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400">
+                Tự động tính 20% cho cả lần đăng ký đầu tiên và{" "}
+                <strong className="text-amber-200">trọn đời mọi kỳ gia hạn</strong> sau này:
+              </p>
+              <ul className="space-y-1.5 text-[11px]">
+                {(db.membershipPlans || [])
+                  .filter((p) => p.active)
+                  .map((p) => (
+                    <li
+                      key={p.id}
+                      className="flex items-center justify-between gap-2 text-slate-200 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800/80"
+                    >
+                      <span className="truncate">{p.name}</span>
+                      <span className="font-bold text-amber-300 shrink-0">
+                        +{formatCurrencyVND(Math.round(p.price * 0.2))}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-slate-900/50 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+            💡 <strong className="text-slate-200">Cơ chế ghi nhận tự động:</strong> Dù khách bấm
+            vào link trang chủ rồi tự tìm mua khóa học hay gói Membership bất kỳ (ngay lập tức hoặc
+            trong vòng 30 ngày), đơn hàng vẫn tự động gắn mã <span className="text-cyan-300 font-mono">{refCode}</span>{" "}
+            và báo ngay cho Admin chuyển khoản hoa hồng về tài khoản ngân hàng bên cạnh.
           </div>
         </div>
 
@@ -566,10 +619,10 @@ export default function AffiliatePage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-slate-300">
-                      {formatVND(c.orderAmount)}
+                      {formatCurrencyVND(c.orderAmount)}
                     </td>
                     <td className="px-4 py-3 font-display font-extrabold text-sm text-emerald-400">
-                      +{formatVND(c.commissionAmount)}
+                      +{formatCurrencyVND(c.commissionAmount)}
                     </td>
                     <td className="px-4 py-3">
                       {c.status === "paid" ? (

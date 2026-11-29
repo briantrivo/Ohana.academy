@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { AFFILIATE_COOKIE_DAYS, AFFILIATE_COOKIE_NAME } from "@/lib/affiliate";
 
-export function ReferralTracker() {
+function ReferralTrackerInner() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams?.toString() || "";
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -25,7 +27,15 @@ export function ReferralTracker() {
         window.localStorage.setItem(AFFILIATE_COOKIE_NAME, cleanRef);
       } catch {}
     }
-  }, [pathname]);
+  }, [pathname, searchKey]);
 
   return null;
+}
+
+export function ReferralTracker() {
+  return (
+    <Suspense fallback={null}>
+      <ReferralTrackerInner />
+    </Suspense>
+  );
 }

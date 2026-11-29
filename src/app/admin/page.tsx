@@ -37,7 +37,7 @@ import {
   isCourseInMembership,
   isSubscriptionActive,
 } from "@/lib/membership";
-import { buildVietQrUrl, formatVND } from "@/lib/video";
+import { buildVietQrUrl, formatCurrencyVND, formatVND } from "@/lib/video";
 import {
   AffiliateCommission,
   CourseAccessType,
@@ -748,7 +748,7 @@ export default function AdminStudioPage() {
         <div className="glow-card rounded-2xl p-5">
           <div className="text-xs text-slate-400">Doanh thu VietQR đã thu</div>
           <div className="font-display text-2xl font-extrabold text-emerald-400 mt-1">
-            {formatVND(stats.revenue)}
+            {formatCurrencyVND(stats.revenue)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
             {stats.paidCount} đơn hàng thành công
@@ -1781,7 +1781,7 @@ export default function AdminStudioPage() {
                   Hoa hồng chờ chuyển khoản
                 </div>
                 <div className="font-display text-2xl font-extrabold text-amber-300 mt-1">
-                  {formatVND(pendingTotal)}
+                  {formatCurrencyVND(pendingTotal)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
                   {allComms.filter((c) => c.status === "pending").length} giao dịch cần chi trả
@@ -1792,7 +1792,7 @@ export default function AdminStudioPage() {
                   Hoa hồng đã chi trả
                 </div>
                 <div className="font-display text-2xl font-extrabold text-emerald-400 mt-1">
-                  {formatVND(paidTotal)}
+                  {formatCurrencyVND(paidTotal)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
                   {allComms.filter((c) => c.status === "paid").length} giao dịch hoàn tất
@@ -1803,7 +1803,7 @@ export default function AdminStudioPage() {
                   Tổng doanh số từ kênh Affiliate
                 </div>
                 <div className="font-display text-2xl font-extrabold text-cyan-300 mt-1">
-                  {formatVND(affRevenue)}
+                  {formatCurrencyVND(affRevenue)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
                   Tỷ lệ: 10% Khóa Thương Mại • 20% Membership
@@ -1917,11 +1917,11 @@ export default function AdminStudioPage() {
                               <div className="font-semibold text-white">{c.buyerName}</div>
                               <div className="text-[11px] text-slate-400">{c.buyerEmail}</div>
                               <div className="text-[11px] text-slate-500 mt-0.5">
-                                Đơn: {formatVND(c.orderAmount)}
+                                Đơn: {formatCurrencyVND(c.orderAmount)}
                               </div>
                             </td>
                             <td className="px-4 py-3 font-display font-extrabold text-sm text-emerald-400 whitespace-nowrap">
-                              {formatVND(c.commissionAmount)}
+                              {formatCurrencyVND(c.commissionAmount)}
                             </td>
                             <td className="px-4 py-3">
                               {c.status === "paid" ? (

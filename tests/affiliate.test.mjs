@@ -40,6 +40,14 @@ test("calculateAffiliateCommission applies 10% for commercial courses and 20% fo
     rate: 0.1,
     amount: 0,
   });
+  assert.deepEqual(calculateAffiliateCommission("course", 499000), {
+    rate: 0.1,
+    amount: 49900,
+  });
+  assert.deepEqual(calculateAffiliateCommission("course", 500000), {
+    rate: 0.1,
+    amount: 50000,
+  });
 });
 
 test("isUserAffiliateEligible unlocks only for buyers, members, internal/admin, or admin-granted CTV", () => {

@@ -89,6 +89,11 @@ export function formatVND(amount: number): string {
   return new Intl.NumberFormat("vi-VN").format(amount) + "đ";
 }
 
+export function formatCurrencyVND(amount: number): string {
+  const safe = Math.max(0, Math.round(Number(amount) || 0));
+  return new Intl.NumberFormat("vi-VN").format(safe) + "đ";
+}
+
 export function buildVietQrUrl(params: {
   amount: number;
   orderCode: string;
