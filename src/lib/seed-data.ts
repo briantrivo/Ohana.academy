@@ -810,6 +810,101 @@ export const INITIAL_COURSES: Course[] = [
     ],
   },
   {
+    id: "course-gemini-pro-ai-account",
+    slug: "tai-khoan-su-dung-va-van-hanh-ai-agent",
+    title: "TÀI KHOẢN SỬ DỤNG VÀ VẬN HÀNH AI AGENT",
+    tagline:
+      "Cung cấp Model Gemini Pro sử dụng Antigravity, NoteBook LM, Google Flow, Dung lượng lưu trữ 5 TB, Google AI Studio để ứng dụng và thực hành AI.",
+    subtitle:
+      "- Ứng dụng Gemini: Tận hưởng giới hạn sử dụng cao gấp bốn lần so với khi không sử dụng gói Google AI, cùng với quyền truy cập vào mẫu Gemini 4 Neon, Deep Research và nhiều hơn nữa.\n- Gemini Notebook: Mở rộng khả năng tiếp cận với đối tác nghiên cứu của chúng tôi thông qua các bản tóm tắt bằng âm thanh và video, bài kiểm tra trắc nghiệm và nhiều nội dung khác.\n- Google Flow: Tận dụng tối đa quyền truy cập vào studio sáng tạo AI của chúng tôi để tạo ra những cảnh quay và câu chuyện điện ảnh với các mô hình tạo sinh tiên tiến của Google.\n- Dung lượng lưu trữ 5 TB: Tổng dung lượng lưu trữ cho Google Photos, Drive và Gmail.\n- Google AI Studio: Tận dụng tối đa khả năng tạo mẫu, thử nghiệm và xây dựng với mô hình Gemini 4 Neon và các mô hình tạo phương tiện của chúng tôi.\n- Gemini trong Android Studio: Tăng tốc quá trình phát triển ứng dụng Android của bạn với những giới hạn được mở rộng cho các mô hình Gemini tốt nhất của chúng tôi để hỗ trợ trí tuệ nhân tạo (AI) hiệu quả.\n- Google Antigravity: Giới hạn tỷ lệ truy cập vào các mô hình tiên tiến, bao gồm Gemini 4 Carbon và Opus 5.5, trong Google Antigravity, nền tảng phát triển tác nhân của chúng tôi. Flex by Google Pay, một thẻ tín dụng đồng thương hiệu.\n- Gemini trong Chrome: Tăng cường khả năng truy cập vào tính năng tự động duyệt web của Chrome để hỗ trợ bạn hoàn thành các tác vụ. Ảnh, tập tin và email của bạn sẽ vẫn được bảo mật, ngay cả khi bạn chia sẻ dung lượng lưu trữ.\n- Google Health Premium: Nhận hướng dẫn cá nhân hóa được xây dựng bằng Gemini sau khi ghép nối thiết bị Pixel Watch hoặc Fitbit.\n- Google Flow Music: Nhận quyền truy cập vào Gemini 4 Carbon, Nano Banana Pro và nhiều hơn nữa.",
+    category: "Tài Khoản AI & Công Cụ",
+    accessType: "commercial",
+    price: 500000,
+    thumbnail: "/ohana/poster_tai_khoan_gemini_pro_5tb.jpg",
+    scheduleInfo:
+      "Dùng chính Gmail cá nhân tham gia Family Gemini Pro • Không cần đổi Gmail • Bảo mật tuyệt đối & có chế độ bảo hành",
+    instructor: {
+      name: "Brian Võ & Đội Ngũ Kỹ Thuật Ohana",
+      role: "Hỗ Trợ Cấp Tài Khoản & Vận Hành AI",
+      avatar: "/ohana/astronixa_logo.jpg",
+    },
+    level: "Mọi học viên & Chủ kinh doanh",
+    totalDuration: "Kích hoạt trực tiếp Gmail cá nhân • 5 TB",
+    studentsCount: 168,
+    rating: 5.0,
+    badge: "Gemini Pro • 5 TB • Bảo Hành",
+    highlights: [
+      "Dùng chính Gmail cá nhân tham gia gói Family Gemini Pro — không cần dùng tài khoản lạ, bảo mật an toàn tuyệt đối bằng hệ thống của Google",
+      "5 TB dung lượng lưu trữ Google Drive, Gmail & Google Photos kèm quyền truy cập Gemini 4 Carbon/Neon, Deep Research và Nano Banana Pro",
+      "Mở rộng hạn mức Google Antigravity (Gemini 4 Carbon & Opus 5.5), NoteBook LM Pro, Google Flow, Google AI Studio & Gemini trong Chrome",
+      "Quy trình kích hoạt 3 bước siêu nhanh (Gửi Gmail → Thêm vào Family → Sử dụng trực tiếp) kèm hỗ trợ kỹ thuật & bảo hành từ đội ngũ Ohana",
+    ],
+    faqs: [
+      {
+        question: "Tôi có cần đổi sang Gmail khác hay dùng tài khoản lạ không?",
+        answer:
+          "Không cần. Bạn gửi chính Gmail cá nhân đang sử dụng để đội ngũ Ohana thêm vào gói Family Gemini Pro. Toàn bộ ảnh, tập tin và email của bạn vẫn bảo mật riêng tư tuyệt đối theo cơ chế của Google.",
+      },
+      {
+        question: "Cần lưu ý gì sau khi tham gia Family Gemini Pro để được bảo hành?",
+        answer:
+          "Bạn sử dụng đúng Gmail đã đăng ký, không tự ý thoát nhóm Family hoặc thay đổi cài đặt liên quan. Dung lượng 5 TB hiển thị theo cơ chế chia sẻ Family của gói Google AI Pro / Google One và được bảo hành theo thời gian thông báo khi mua.",
+      },
+    ],
+    certificateIssuer: "Ohana Academy — Astronixa Ecosystem",
+    createdAt: "2026-11-29T08:00:00.000Z",
+    chapters: [
+      {
+        id: "ch-gem-1",
+        title: "HƯỚNG DẪN KÍCH HOẠT & VẬN HÀNH TÀI KHOẢN GEMINI PRO 5 TB",
+        subtitle:
+          "3 bước tham gia Family bằng chính Gmail cá nhân, kích hoạt Google Antigravity, NoteBook LM, Google Flow & lưu ý bảo hành",
+        bannerUrl: "/ohana/poster_tai_khoan_gemini_pro_5tb.jpg",
+        lessons: [
+          {
+            id: "les-gem-1",
+            title:
+              "Hướng Dẫn 3 Bước Kích Hoạt Family Gemini Pro 5 TB & Thực Hành Vận Hành AI Agent",
+            duration: "21:44",
+            videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw",
+            summary:
+              "Bước 1: Gửi Gmail cá nhân muốn tham gia Family sau khi thanh toán VietQR. Bước 2: Đội ngũ Ohana thêm Gmail của bạn vào gói Family Gemini Pro 5 TB. Bước 3: Xác nhận lời mời và sử dụng ngay Gemini 4, Antigravity, NoteBook LM Pro, Google Flow, AI Studio trực tiếp trên Gmail cá nhân.",
+            quiz: [
+              {
+                id: "q-gem-1",
+                question:
+                  "Khi đăng ký gói Tài khoản Family Gemini Pro 5 TB tại Ohana Academy, bạn sử dụng email nào để tham gia?",
+                options: [
+                  "Bắt buộc phải mua lại một email lạ của người khác",
+                  "Dùng chính Gmail cá nhân của bạn — ảnh, tệp tin và email vẫn được Google bảo mật riêng tư tuyệt đối",
+                  "Không cần dùng tài khoản Google",
+                  "Phải chia sẻ mật khẩu Gmail cho người khác",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Bạn chỉ cần cung cấp địa chỉ Gmail cá nhân để nhận lời mời vào Family — không cần đổi Gmail và không bao giờ phải chia sẻ mật khẩu.",
+              },
+              {
+                id: "q-gem-2",
+                question:
+                  "Để đảm bảo quyền lợi bảo hành trọn vẹn sau khi tham gia gói Family Gemini Pro 5 TB, người dùng cần lưu ý điều gì?",
+                options: [
+                  "Tự ý thoát khỏi nhóm Family rồi tham gia lại liên tục",
+                  "Sử dụng đúng Gmail đã đăng ký, không tự ý thoát nhóm Family hoặc tự thay đổi cài đặt liên quan",
+                  "Xóa toàn bộ tài khoản Google ngay sau khi kích hoạt",
+                  "Không có bất kỳ lưu ý nào khi sử dụng",
+                ],
+                correctIndex: 1,
+                explanation:
+                  "Giữ nguyên trạng thái thành viên Family trên đúng Gmail đã đăng ký giúp hệ thống duy trì ổn định dung lượng 5 TB, hạn mức Gemini 4 & quyền lợi bảo hành.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "course-ohana-career-partner",
     slug: "quy-trinh-phat-trien-thi-truong-ohana-career",
     title: "SALE & NETWORK - ĐÀO TẠO XÂY HỆ THỐNG BÁN HÀNG SẢN PHẨM SỐ OHANA",
