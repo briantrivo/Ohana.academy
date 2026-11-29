@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Building2,
   CheckCircle2,
@@ -113,6 +114,18 @@ export function CourseCard({ course }: { course: Course }) {
             <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/10 border border-amber-400/50 text-[11px] font-extrabold text-amber-300 tracking-wide shadow-[0_0_12px_rgba(245,158,11,0.18)]">
               <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>TẶNG NGAY 1 THÁNG HỘI VIÊN</span>
+            </div>
+          )}
+          {(course.id === "course-ohana-ai-academy" ||
+            course.slug === "ohana-ai-academy-thuc-chien") && (
+            <div className="mt-2 inline-flex items-start gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600/25 via-cyan-500/20 to-amber-500/15 border border-cyan-400/55 text-[11px] font-bold leading-snug shadow-[0_0_16px_rgba(34,211,238,0.2)]">
+              <Award className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+              <span>
+                <span className="text-cyan-300 font-black">Khóa Cao Cấp</span>{" "}
+                <span className="text-amber-200">
+                  Chứng chỉ tốt nghiệp từ Viện Phát Triển Khoa Học Công Nghệ &amp; Giáo Dục Cấp
+                </span>
+              </span>
             </div>
           )}
           {course.tagline && (
