@@ -557,7 +557,7 @@ export const INITIAL_COURSES: Course[] = [
       avatar: "/ohana/astronixa_logo.jpg",
     },
     level: "Thực chiến ứng dụng",
-    totalDuration: "3 Buổi Online + Bộ 5 AI Agent",
+    totalDuration: "2 Buổi Thực Chiến (42 phút) + Bộ 5 AI Agent",
     studentsCount: 312,
     rating: 4.9,
     badge: "Best Seller • Tặng 5 AI Agent",
@@ -579,29 +579,21 @@ export const INITIAL_COURSES: Course[] = [
         lessons: [
           {
             id: "les-ag-1",
-            title: "Buổi 3 (Online): Hệ thống Content 30 ngày thương hiệu",
-            duration: "45:00",
-            videoUrl: "https://www.youtube.com/watch?v=jHv63Uvk5VA",
-            isFreePreview: true,
-            summary:
-              "Lên ý tưởng, cấu trúc bài viết và phong cách cá nhân hóa với AI, tự động lên lịch nội dung cả tháng.",
-          },
-          {
-            id: "les-ag-2",
-            title: "Buổi 4 (Online): Hệ thống AI Agent tự động hóa công việc",
-            duration: "50:00",
-            videoUrl: "https://www.youtube.com/watch?v=F4Zu5ZZAG7I",
-            summary:
-              "Xây dựng trợ lý AI chuyên trách xử lý văn bản, tóm tắt dữ liệu, nghiên cứu đối thủ và lập báo cáo.",
-          },
-          {
-            id: "les-ag-3",
             title:
-              "Thực Chiến Antigravity & 3 AI Agent Tự Tạo Content, Banner, Video Đa Kênh",
+              "Buổi 1: Thực Chiến Antigravity & 3 AI Agent Tự Tạo Content, Banner, Video Đa Kênh",
             duration: "21:44",
             videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw",
             summary:
               "Hướng dẫn thực chiến triển khai Google Antigravity kết hợp 3 AI Agent tự động sản xuất nội dung, thiết kế banner và dựng video quảng bá đa nền tảng.",
+          },
+          {
+            id: "les-ag-2",
+            title:
+              "Buổi 2: Kiến Trúc Skill, Workflow Tự Động & Hệ Sinh Thái SaaS Ohana AI",
+            duration: "19:41",
+            videoUrl: "https://www.youtube.com/watch?v=huyctzehhEk",
+            summary:
+              "Tổng hợp kiến trúc Skill & Workflow vận hành tự động và lộ trình triển khai Hệ sinh thái SaaS Ohana AI giúp tự động hóa công việc 24/7.",
             quiz: [
               {
                 id: "q-ag-1",
