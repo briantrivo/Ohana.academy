@@ -18,6 +18,7 @@ import {
   Video,
 } from "lucide-react";
 import { CourseCard } from "@/components/CourseCard";
+import { InstructorShowcaseSection } from "@/components/InstructorShowcaseSection";
 import { useLMS } from "@/context/LMSContext";
 import { CourseAccessType } from "@/types/lms";
 
@@ -383,6 +384,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 4. GIẢNG VIÊN & NHÀ ĐÀO TẠO VÕ QUỐC TRÍ */}
+      <InstructorShowcaseSection />
     </div>
   );
 }
