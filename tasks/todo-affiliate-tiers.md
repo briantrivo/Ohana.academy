@@ -10,4 +10,4 @@
 - [x] **Task 4**: UI Cổng Affiliate (`src/app/affiliate/page.tsx`, `src/app/affiliate/layout.tsx`)
 - [x] **Task 5**: UI Admin & Copy toàn hệ thống (`src/app/admin/page.tsx`, `src/app/my-learning/page.tsx`, `src/app/layout.tsx`, `src/lib/seed-data.ts`)
 - [x] **Task 6**: Full Tests (`16/16`), Build (`next build`), Supabase Migration (`affiliate_tier_override`, `referrer_tier`), Git Push & Vercel Deploy (`--prod`)
-- [ ] **Task 7**: Live Browser & API Verification trên `https://ohanaai-academy.vercel.app`
+- [x] **Task 7**: Live Browser & API Verification trên `https://ohanaai-academy.vercel.app`
