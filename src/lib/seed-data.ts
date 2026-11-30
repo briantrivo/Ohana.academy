@@ -22,7 +22,7 @@ export const INITIAL_ACTIVATION_CODES: ActivationCode[] = [
   },
   {
     code: "HOCBONG-OHANA-AI",
-    label: "Mã học bổng 100% khóa OHANA AI ACADEMY (Dành cho khách VIP/Offline)",
+    label: "Mã học bổng 100% khóa OHANA AI EXPERT (Dành cho khách VIP/Offline)",
     targetCourseId: "course-ohana-ai-academy",
     maxUses: 50,
     usedCount: 4,
@@ -136,14 +136,14 @@ export const INITIAL_COURSES: Course[] = [
   {
     id: "course-ohana-ai-academy",
     slug: "ohana-ai-academy-thuc-chien",
-    title: "OHANA AI ACADEMY — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
+    title: "OHANA AI EXPERT — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
     subtitle:
       'Khóa đào tạo 4 Tuần Chuyên Sâu (8 buổi Online + 4 buổi Workshop Kèm Cặp 1:1). Phá vỡ bẫy "biết nhiều – làm ít", đóng gói cỗ máy AI Marketing, Video, Content & AI Agent tự động chốt đơn trên Zalo và Fanpage.',
     category: "AI Kinh Doanh Thực Chiến",
     accessType: "commercial",
     price: 6600000,
     originalPrice: 12999000,
-    thumbnail: "/ohana/banner_ohana_ai_academy_cyber.jpg",
+    thumbnail: "/ohana/banner_ohana_ai_expert_cyber.jpg",
     introVideoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
     scheduleInfo:
       "Khai giảng Tháng 12/2026 • Lớp quy mô nhỏ từ 10 học viên • Quỹ Khuyến Học Astronixa tài trợ 49% (Tiết kiệm 6.399.000đ)",
@@ -655,7 +655,7 @@ export const INITIAL_COURSES: Course[] = [
               },
               {
                 id: "q3",
-                question: "Đơn vị bảo chứng và cấp Giấy chứng nhận tốt nghiệp cho khóa Ohana AI Academy là đơn vị nào?",
+                question: "Đơn vị bảo chứng và cấp Giấy chứng nhận tốt nghiệp cho khóa Ohana AI Expert là đơn vị nào?",
                 options: [
                   "Không có đơn vị bảo chứng",
                   "Viện Phát Triển Khoa Học Công Nghệ & Giáo Dục (kết hợp cùng Hệ sinh thái Astronixa Ohana)",
@@ -1672,7 +1672,7 @@ export function createInitialDatabase(): LMSDatabase {
         orderCode: "OHANA882910",
         courseId: "course-ohana-ai-academy",
         courseSlug: "ohana-ai-academy-thuc-chien",
-        courseTitle: "OHANA AI ACADEMY — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
+        courseTitle: "OHANA AI EXPERT — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
         userId: "user-demo-paid",
         customerName: "Nguyễn Minh Hoàng",
         customerEmail: "hoang.nguyen@gmail.com",

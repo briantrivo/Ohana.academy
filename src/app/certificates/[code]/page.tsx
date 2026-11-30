@@ -30,7 +30,7 @@ export default function CertificateVerifyPage() {
 
   const displayCert = cert || {
     code: params.code,
-    courseTitle: "OHANA AI ACADEMY — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
+    courseTitle: "OHANA AI EXPERT — Làm Chủ AI Kinh Doanh Tạo Doanh Số Thực Chiến",
     studentName: user?.name || "Học viên Ohana Academy",
     studentEmail: user?.email || "hocvien@ohana.vn",
     issuer: "Viện Phát Triển Khoa Học Công Nghệ & Giáo Dục",
