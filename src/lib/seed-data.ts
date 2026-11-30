@@ -127,6 +127,106 @@ export const SAMPLE_MEMBERSHIP_COURSE: Course = {
         },
       ],
     },
+    {
+      id: "ch-mem-coaching-inbound",
+      title: "Coaching Hội Viên — Ứng Dụng AI Xây Nguồn Khách Hàng Vô Tận",
+      subtitle:
+        "Chuỗi 6 buổi Coaching thực chiến từ kênh YouTube Ohana (mở khóa học thử 2 tập đầu tiên)",
+      lessons: [
+        {
+          id: "les-mem-pl-01",
+          title:
+            "Cách Xây Nguồn Khách Hàng Tự Tìm Đến 0đ: Outbound vs Inbound & Quy Tắc 20 Điểm Chạm (Tập 1/6)",
+          duration: "09:46",
+          videoUrl: "https://www.youtube.com/watch?v=7D4bmOtybrY&list=PLSI-BpiVeoqs",
+          isFreePreview: true,
+          publishedAt: "2026-11-30T10:00:00.000Z",
+          summary:
+            "Phân biệt chiến lược Outbound và Inbound Marketing 0đ, cách ứng dụng quy tắc 20 điểm chạm để khách hàng chủ động tìm đến và tin tưởng trước khi mua.",
+        },
+        {
+          id: "les-mem-pl-02",
+          title:
+            "Cách Chuẩn Hóa Profile Zalo Uy Tín & Gom 3 Tệp Data Khách Hàng Vàng Dùng AI (Tập 2/6)",
+          duration: "15:14",
+          videoUrl: "https://www.youtube.com/watch?v=cvp8ByV908A&list=PLSI-BpiVeoqs",
+          isFreePreview: true,
+          publishedAt: "2026-11-30T11:00:00.000Z",
+          summary:
+            "Hướng dẫn tối ưu Profile Zalo cá nhân chuyên nghiệp, tạo ấn tượng ngay từ giây đầu tiên và phương pháp gom 3 tệp khách hàng tiềm năng chất lượng cao bằng AI.",
+        },
+        {
+          id: "les-mem-pl-03",
+          title:
+            "Bí Mật Phễu Marketing 4 Tầng & Công Thức 3-7-30-30-30 Biến Khách Lạ Thành VIP (Tập 3/6)",
+          duration: "28:24",
+          videoUrl: "https://www.youtube.com/watch?v=l3mwlrkxBDM&list=PLSI-BpiVeoqs",
+          publishedAt: "2026-11-30T12:00:00.000Z",
+          summary:
+            "Thiết kế phễu Marketing 4 tầng bài bản và lộ trình chăm sóc 3-7-30-30-30 giúp chuyển đổi khách hàng lạ thành khách trung thành và đối tác đồng hành.",
+        },
+        {
+          id: "les-mem-pl-04",
+          title:
+            "Đóng Gói Bộ Quà 0đ Thu Data Tự Động & Demo Simple Zalo Kết Bạn Tiềm Năng (Tập 4/6)",
+          duration: "21:51",
+          videoUrl: "https://www.youtube.com/watch?v=Wq0q0CDhkgw&list=PLSI-BpiVeoqs",
+          publishedAt: "2026-11-30T13:00:00.000Z",
+          summary:
+            "Thực hành đóng gói Lead Magnet 0đ hấp dẫn để thu hút khách hàng tiềm năng tự động và kết hợp quy trình kết bạn đúng tệp trên Zalo.",
+        },
+        {
+          id: "les-mem-pl-05",
+          title:
+            "Thực Chiến Antigravity & 3 AI Agent Tự Tạo Content, Banner, Video Đa Kênh (Tập 5/6)",
+          duration: "21:44",
+          videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw&list=PLSI-BpiVeoqs",
+          publishedAt: "2026-11-30T14:00:00.000Z",
+          summary:
+            "Vận hành Google Antigravity cùng 3 AI Agent tự động viết content, thiết kế banner thương hiệu và sản xuất video marketing đồng bộ đa kênh.",
+        },
+        {
+          id: "les-mem-pl-06",
+          title:
+            "Kiến Trúc Skill, Workflow Tự Động & Hệ Sinh Thái SaaS Ohana AI (Tập 6/6 - Tập Cuối)",
+          duration: "19:41",
+          videoUrl: "https://www.youtube.com/watch?v=huyctzehhEk&list=PLSI-BpiVeoqs",
+          publishedAt: "2026-11-30T15:00:00.000Z",
+          summary:
+            "Tổng hợp kiến trúc Skill & Workflow tự động hóa toàn diện, kết nối hệ sinh thái SaaS Ohana AI để nhân bản hệ thống tạo khách hàng bền vững.",
+          quiz: [
+            {
+              id: "q-mem-pl-1",
+              question:
+                "Trong Tập 1 & Tập 2 Coaching Hội Viên, hai yếu tố nền tảng giúp xây nguồn khách hàng 0đ tự tìm đến là gì?",
+              options: [
+                "Chạy quảng cáo ngân sách lớn ngay từ ngày đầu",
+                "Kết hợp Inbound 20 điểm chạm với Profile Zalo chuẩn hóa uy tín và 3 tệp Data khách hàng vàng",
+                "Chỉ gửi tin nhắn spam hàng loạt không cần profile",
+                "Không cần chia sẻ giá trị cho khách hàng",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Khi profile Zalo uy tín kết hợp chiến lược Inbound đúng tệp 20 điểm chạm, khách hàng sẽ chủ động tìm hiểu và tin tưởng bạn tự nhiên.",
+            },
+            {
+              id: "q-mem-pl-2",
+              question:
+                "Vai trò của Phễu Marketing 4 tầng, Bộ Quà 0đ và 3 AI Agent trong chuỗi bài học là gì?",
+              options: [
+                "Chỉ dùng để lưu trữ video ngoại tuyến",
+                "Thu hút data tự động, nuôi dưỡng theo công thức 3-7-30-30-30 và duy trì xuất bản content/banner/video đa kênh liên tục",
+                "Thay thế hoàn toàn sản phẩm chính",
+                "Chỉ áp dụng cho doanh nghiệp trên 500 nhân sự",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Phễu 4 tầng + Lead Magnet 0đ giúp gom và nuôi dưỡng data bài bản, còn hệ thống AI Agent đảm bảo nội dung truyền thông chạy đều đặn mỗi ngày.",
+            },
+          ],
+        },
+      ],
+    },
   ],
   createdAt: "2026-11-28T08:00:00.000Z",
 };

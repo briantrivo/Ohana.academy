@@ -90,6 +90,6 @@ test("every chapter across all seeded courses has a valid end-of-chapter review 
     }
   }
 
-  assert.equal(chapterCount, 16);
-  assert.ok(seenQuestionIds.size >= 36);
+  assert.equal(chapterCount, 17);
+  assert.ok(seenQuestionIds.size >= 38);
 });
