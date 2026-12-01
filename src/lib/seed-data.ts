@@ -245,7 +245,7 @@ export const SAMPLE_COACHING_MEMBERSHIP_COURSE: Course = {
   includedInMembership: false,
   price: 25000000,
   thumbnail: "/ohana/banner_coaching_chuyen_doi_so.jpg",
-  introVideoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+  introVideoUrl: "https://youtu.be/WfeTxDgc2FY",
   scheduleInfo:
     "Gói Hội Viên Coaching 1 Năm (365 ngày) • 2 Buổi Coaching xu hướng AI mới/tháng • Kèm Full quyền lợi Hội Viên Năm & Cơ hội đồng hành Cổ Phần Dự Án Số",
   instructor: {
@@ -305,7 +305,7 @@ export const SAMPLE_COACHING_MEMBERSHIP_COURSE: Course = {
           title:
             "Giai Đoạn 1: Audit Mô Hình Kinh Doanh & Thiết Kế Kiến Trúc Chuyển Đổi Số AI",
           duration: "25:00",
-          videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+          videoUrl: "https://youtu.be/WfeTxDgc2FY",
           isFreePreview: true,
           publishedAt: "2026-12-01T08:00:00.000Z",
           summary:
