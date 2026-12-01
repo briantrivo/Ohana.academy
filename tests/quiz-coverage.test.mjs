@@ -44,6 +44,7 @@ test("every chapter across all seeded courses has a valid end-of-chapter review 
   const src = fs.readFileSync(seedPath, "utf8");
   const courseIds = [
     "course-ohana-ai-membership-hub",
+    "course-coaching-chuyen-doi-so",
     "course-ohana-ai-academy",
     "course-ai-agent-automation",
     "course-gemini-pro-ai-account",
@@ -90,6 +91,6 @@ test("every chapter across all seeded courses has a valid end-of-chapter review 
     }
   }
 
-  assert.equal(chapterCount, 17);
-  assert.ok(seenQuestionIds.size >= 38);
+  assert.equal(chapterCount, 18);
+  assert.ok(seenQuestionIds.size >= 40);
 });

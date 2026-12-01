@@ -26,6 +26,7 @@ export interface CourseAccessLike {
   id: string;
   accessType: string;
   includedInMembership?: boolean;
+  price?: number;
 }
 
 export interface UserAccessLike {
@@ -136,30 +137,64 @@ export const COURSE_AI_AGENT_BONUS_MEMBERSHIP_DAYS = 30;
 
 export interface BonusMembershipOffer {
   days: number;
+  cardBadge: string;
+  promoPrefix: string;
+  promoHighlight: string;
   promoSuffix: string;
+  grantPlanId?: string;
   grantPlanName: string;
 }
 
 const BONUS_MEMBERSHIP_OFFERS: Record<string, BonusMembershipOffer> = {
   "course-ai-agent-automation": {
     days: 30,
+    cardBadge: "TẶNG NGAY 1 THÁNG HỘI VIÊN",
+    promoPrefix: "TẶNG NGAY",
+    promoHighlight: "1 THÁNG HỘI VIÊN ĐẦU TIÊN",
     promoSuffix: "KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT",
     grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
   },
   "xay-dung-doi-quan-ai-agent-da-kenh": {
     days: 30,
+    cardBadge: "TẶNG NGAY 1 THÁNG HỘI VIÊN",
+    promoPrefix: "TẶNG NGAY",
+    promoHighlight: "1 THÁNG HỘI VIÊN ĐẦU TIÊN",
     promoSuffix: "KHI MUA KHÓA HỌC XÂY DỰNG 5 AI AGENT",
     grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm khóa 5 AI Agent)",
   },
   "course-gemini-pro-ai-account": {
     days: 30,
+    cardBadge: "TẶNG NGAY 1 THÁNG HỘI VIÊN",
+    promoPrefix: "TẶNG NGAY",
+    promoHighlight: "1 THÁNG HỘI VIÊN ĐẦU TIÊN",
     promoSuffix: "KHI MUA GÓI TÀI KHOẢN GEMINI PRO",
     grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm Tài khoản Gemini Pro)",
   },
   "tai-khoan-su-dung-va-van-hanh-ai-agent": {
     days: 30,
+    cardBadge: "TẶNG NGAY 1 THÁNG HỘI VIÊN",
+    promoPrefix: "TẶNG NGAY",
+    promoHighlight: "1 THÁNG HỘI VIÊN ĐẦU TIÊN",
     promoSuffix: "KHI MUA GÓI TÀI KHOẢN GEMINI PRO",
     grantPlanName: "Gói Hội Viên 1 Tháng (Tặng kèm Tài khoản Gemini Pro)",
+  },
+  "course-coaching-chuyen-doi-so": {
+    days: 365,
+    cardBadge: "FULL HỘI VIÊN 1 NĂM + 2 BUỔI COACHING/THÁNG",
+    promoPrefix: "ĐẶC QUYỀN",
+    promoHighlight: "FULL HỘI VIÊN VIP 1 NĂM (365 NGÀY)",
+    promoSuffix: "+ 2 BUỔI COACHING/THÁNG & CƠ HỘI CHIA CỔ PHẦN DỰ ÁN SỐ",
+    grantPlanId: "plan-yearly",
+    grantPlanName: "Gói Hội Viên VIP 12 Tháng (Kèm Coaching Chuyển Đổi Số)",
+  },
+  "coaching-chuyen-doi-so-ai": {
+    days: 365,
+    cardBadge: "FULL HỘI VIÊN 1 NĂM + 2 BUỔI COACHING/THÁNG",
+    promoPrefix: "ĐẶC QUYỀN",
+    promoHighlight: "FULL HỘI VIÊN VIP 1 NĂM (365 NGÀY)",
+    promoSuffix: "+ 2 BUỔI COACHING/THÁNG & CƠ HỘI CHIA CỔ PHẦN DỰ ÁN SỐ",
+    grantPlanId: "plan-yearly",
+    grantPlanName: "Gói Hội Viên VIP 12 Tháng (Kèm Coaching Chuyển Đổi Số)",
   },
 };
 
@@ -265,7 +300,7 @@ export function fulfillPaidOrderBenefits(params: {
       subscriptions,
       userId: order.userId,
       durationDays: bonusOffer.days,
-      planId: "plan-monthly",
+      planId: bonusOffer.grantPlanId || "plan-monthly",
       planName: bonusOffer.grantPlanName,
       orderCode: order.orderCode,
       preserveActivePlan: true,
@@ -297,7 +332,13 @@ export function getRemainingDays(
 }
 
 export function isCourseInMembership(course: CourseAccessLike): boolean {
-  return course.accessType === "membership" || Boolean(course.includedInMembership);
+  if (course.accessType === "membership") {
+    if (Number(course.price || 0) > 0 && course.includedInMembership === false) {
+      return false;
+    }
+    return true;
+  }
+  return Boolean(course.includedInMembership);
 }
 
 export function canAccessCourseWithMembership(

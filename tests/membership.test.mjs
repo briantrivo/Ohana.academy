@@ -232,3 +232,82 @@ test("fulfillPaidOrderBenefits unlocks course AND activates 30-day VIP only for 
   assert.equal(isSubscriptionActive(subscriptions["u-2"], FIXED_NOW), true);
   assert.equal(getRemainingDays(subscriptions["u-2"], FIXED_NOW), 30);
 });
+
+test("25M annual Coaching package is isolated from ordinary 299k membership and grants 365-day VIP on purchase", () => {
+  const ordinaryMember = { id: "u-299k", role: "student" };
+  const ordinarySub = {
+    userId: "u-299k",
+    planId: "plan-monthly",
+    planName: "Gói Hội Viên 1 Tháng",
+    startedAt: "2026-11-28T10:00:00.000Z",
+    expiresAt: "2026-12-28T10:00:00.000Z",
+    updatedAt: "2026-11-28T10:00:00.000Z",
+  };
+  const coachingCourse = {
+    id: "course-coaching-chuyen-doi-so",
+    accessType: "membership",
+    includedInMembership: false,
+    price: 25_000_000,
+    studentsCount: 12,
+  };
+  const regularMembershipCourse = {
+    id: "course-ohana-ai-membership-hub",
+    accessType: "membership",
+    includedInMembership: true,
+    price: 0,
+    studentsCount: 128,
+  };
+
+  // Ordinary 299k/month member accesses regular hub, NOT 25M Coaching
+  assert.equal(
+    canAccessCourseWithMembership(regularMembershipCourse, ordinaryMember, [], ordinarySub, FIXED_NOW),
+    true
+  );
+  assert.equal(
+    canAccessCourseWithMembership(coachingCourse, ordinaryMember, [], ordinarySub, FIXED_NOW),
+    false
+  );
+
+  // Buying 25M Coaching grants BOTH Coaching enrollment AND 365 days VIP Membership
+  assert.equal(getBonusMembershipDaysForCourse("course-coaching-chuyen-doi-so"), 365);
+  const enrollments = {};
+  const subscriptions = {};
+  const res = fulfillPaidOrderBenefits({
+    order: {
+      orderCode: "OHANA925000",
+      orderType: "course",
+      courseId: "course-coaching-chuyen-doi-so",
+      courseSlug: "coaching-chuyen-doi-so-ai",
+      courseTitle: "COACHING CHUYỂN ĐỔI SỐ",
+      userId: "u-coach",
+    },
+    courses: [coachingCourse],
+    enrollments,
+    subscriptions,
+    nowMs: FIXED_NOW,
+  });
+
+  assert.equal(res.bonusMembershipGranted, true);
+  assert.deepEqual(enrollments["u-coach"], ["course-coaching-chuyen-doi-so"]);
+  assert.equal(getRemainingDays(subscriptions["u-coach"], FIXED_NOW), 365);
+  assert.equal(
+    canAccessCourseWithMembership(
+      coachingCourse,
+      { id: "u-coach", role: "student" },
+      enrollments["u-coach"],
+      subscriptions["u-coach"],
+      FIXED_NOW
+    ),
+    true
+  );
+  assert.equal(
+    canAccessCourseWithMembership(
+      regularMembershipCourse,
+      { id: "u-coach", role: "student" },
+      enrollments["u-coach"],
+      subscriptions["u-coach"],
+      FIXED_NOW
+    ),
+    true
+  );
+});

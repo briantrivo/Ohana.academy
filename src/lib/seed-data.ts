@@ -231,8 +231,145 @@ export const SAMPLE_MEMBERSHIP_COURSE: Course = {
   createdAt: "2026-11-28T08:00:00.000Z",
 };
 
+export const SAMPLE_COACHING_MEMBERSHIP_COURSE: Course = {
+  id: "course-coaching-chuyen-doi-so",
+  slug: "coaching-chuyen-doi-so-ai",
+  title:
+    "COACHING CHUYỂN ĐỔI SỐ AI — Tư Vấn Chiến Lược Theo Mô Hình Kinh Doanh Của Bạn",
+  tagline:
+    "Đồng hành thiết kế hệ thống AI theo đúng mô hình kinh doanh của bạn — Kèm Full quyền lợi Hội Viên VIP 1 Năm, 2 buổi Coaching/tháng & cơ hội cùng làm dự án chia Cổ Phần Doanh Nghiệp.",
+  subtitle:
+    "- Coaching chuyển đổi số AI theo mô hình kinh doanh của bạn: Khảo sát thực tế quy trình, tư vấn kiến trúc AI Agent, Marketing, bán hàng & vận hành phù hợp đúng ngành nghề của bạn.\n- Full quyền lợi của Hội Viên năm (365 ngày VIP): Tự động mở khóa toàn bộ Kho bài học AI & Automation cập nhật hàng tuần, thư viện Prompt, tài liệu & Group Zalo VIP.\n- Được 2 Buổi Coaching chuyên sâu mỗi tháng (24 buổi/năm): Cập nhật liên tục xu hướng công nghệ AI mới nhất, công cụ tiên phong và tháo gỡ trực tiếp vướng mắc triển khai.\n- Kết hợp đồng hành cùng làm dự án sản phẩm số, được cùng chia Cổ Phần Doanh Nghiệp trong hệ sinh thái Astronixa — Ohana.\n- Được chia sẻ, giao lưu & kết nối cùng Cộng đồng học viên Khóa Coaching gồm các chủ doanh nghiệp, nhà sáng lập và đối tác chiến lược.\n- Được ưu tiên biết trước Chiến lược và Dự án mới, đón đầu cơ hội hợp tác liên tục trong xu thế công nghệ hiện nay.",
+  category: "Hội Viên Membership",
+  accessType: "membership",
+  includedInMembership: false,
+  price: 25000000,
+  thumbnail: "/ohana/banner_coaching_chuyen_doi_so.jpg",
+  introVideoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+  scheduleInfo:
+    "Gói Hội Viên Coaching 1 Năm (365 ngày) • 2 Buổi Coaching xu hướng AI mới/tháng • Kèm Full quyền lợi Hội Viên Năm & Cơ hội đồng hành Cổ Phần Dự Án Số",
+  instructor: {
+    name: "Brian Võ (Võ Quốc Trí) & Ban Điều Hành Astronixa",
+    role: "Market Director & AI Strategy Lead — Astronixa Ohana",
+    avatar: "/ohana/astronixa_logo.jpg",
+  },
+  level: "Chủ Doanh Nghiệp & Đối Tác Chiến Lược",
+  totalDuration: "1 Năm (24 Buổi Coaching + Full VIP 365 ngày)",
+  studentsCount: 36,
+  rating: 5.0,
+  badge: "VIP Coaching 1:1 • Cổ Phần Dự Án",
+  targetAudience: [
+    {
+      title: "Chủ Doanh Nghiệp & Founder",
+      description:
+        "Cần tư vấn chiến lược chuyển đổi số AI bài bản theo đúng mô hình kinh doanh để tăng doanh thu, giảm chi phí nhân sự vận hành.",
+      outcome: "Sở hữu lộ trình & hệ thống AI vận hành thực tế cho doanh nghiệp",
+    },
+    {
+      title: "Leader & Đối Tác Kinh Doanh",
+      description:
+        "Muốn nắm bắt xu hướng công nghệ AI mới nhất mỗi tháng qua 2 buổi Coaching trực tiếp và áp dụng ngay cho đội ngũ.",
+      outcome: "Luôn đi trước thị trường 6–12 tháng về công cụ & tự động hóa AI",
+    },
+    {
+      title: "Nhà Đầu Tư & Đồng Sáng Lập Sản Phẩm Số",
+      description:
+        "Tìm kiếm môi trường đồng hành làm dự án công nghệ thật, chia sẻ lợi ích lâu dài và cơ hội cùng chia Cổ Phần Doanh Nghiệp.",
+      outcome: "Ưu tiên biết trước chiến lược, dự án mới & tham gia hợp tác cổ phần",
+    },
+  ],
+  highlights: [
+    "Coaching chuyển đổi số AI trực tiếp theo mô hình kinh doanh riêng của bạn",
+    "Full quyền lợi của Hội Viên VIP trọn 1 Năm (365 ngày học không giới hạn)",
+    "Tham gia 2 Buổi Coaching mỗi tháng cập nhật xu hướng & công nghệ AI mới nhất",
+    "Kết hợp đồng hành cùng làm dự án sản phẩm số & cơ hội chia Cổ Phần Doanh Nghiệp",
+    "Giao lưu, kết nối và học hỏi trực tiếp trong Cộng đồng học viên Khóa Coaching",
+    "Ưu tiên biết trước Chiến lược và Dự án mới — hợp tác liên tục theo xu thế công nghệ",
+  ],
+  gifts: [
+    "Kích hoạt ngay Full quyền lợi Hội Viên VIP 1 Năm (365 ngày)",
+    "24 Buổi Coaching xu hướng công nghệ AI mới nhất trong 12 tháng (2 buổi/tháng)",
+    "Tư vấn chiến lược Chuyển đổi số AI theo mô hình kinh doanh riêng",
+    "Đặc quyền vào Cộng đồng Coaching & ưu tiên hợp tác dự án số chia Cổ Phần",
+  ],
+  certificateIssuer: "Ohana Academy & Astronixa Ecosystem",
+  chapters: [
+    {
+      id: "ch-coach-01",
+      title: "Lộ Trình Coaching Chuyển Đổi Số AI & Đồng Hành Dự Án (12 Tháng)",
+      subtitle:
+        "Khung tư vấn chiến lược 1:1, chuỗi 2 buổi Coaching/tháng & cơ chế hợp tác dự án sản phẩm số",
+      lessons: [
+        {
+          id: "les-coach-01",
+          title:
+            "Giai Đoạn 1: Audit Mô Hình Kinh Doanh & Thiết Kế Kiến Trúc Chuyển Đổi Số AI",
+          duration: "25:00",
+          videoUrl: "https://www.youtube.com/watch?v=CZDqmPXM26A",
+          isFreePreview: true,
+          publishedAt: "2026-12-01T08:00:00.000Z",
+          summary:
+            "Đánh giá điểm nghẽn hiện tại trong mô hình kinh doanh, xác định các quy trình ưu tiên tự động hóa bằng AI (Marketing, Sales, CSKH, Vận hành) và chốt KPI chuyển đổi số theo từng quý.",
+        },
+        {
+          id: "les-coach-02",
+          title:
+            "Giai Đoạn 2: Chuỗi 2 Buổi Coaching / Tháng — Cập Nhật Xu Hướng Công Nghệ AI Mới Nhất",
+          duration: "22:00",
+          videoUrl: "https://www.youtube.com/watch?v=9OwZ849UnTw",
+          publishedAt: "2026-12-01T09:00:00.000Z",
+          summary:
+            "Lịch sinh hoạt cố định 2 buổi Coaching mỗi tháng cùng Ban Điều Hành: cập nhật model AI mới, hệ thống AI Agent tự động hóa và tối ưu trực tiếp chiến dịch cho từng học viên Coaching.",
+        },
+        {
+          id: "les-coach-03",
+          title:
+            "Giai Đoạn 3: Đồng Hành Xây Dự Án Sản Phẩm Số, Cộng Đồng Coaching & Cơ Chế Cổ Phần",
+          duration: "20:00",
+          videoUrl: "https://www.youtube.com/watch?v=huyctzehhEk",
+          publishedAt: "2026-12-01T10:00:00.000Z",
+          summary:
+            "Cơ chế giao lưu Cộng đồng học viên Khóa Coaching, ưu tiên tiếp cận chiến lược dự án mới của hệ sinh thái Astronixa — Ohana và quy trình cùng làm sản phẩm số để chia Cổ Phần Doanh Nghiệp.",
+          quiz: [
+            {
+              id: "q-coach-1",
+              question:
+                "Thành viên đăng ký gói Coaching Chuyển Đổi Số AI (25.000.000đ/năm) nhận được tần suất Coaching cập nhật xu hướng công nghệ mới là bao nhiêu?",
+              options: [
+                "Chỉ 1 buổi duy nhất cả năm",
+                "2 Buổi Coaching mỗi tháng (24 buổi/năm) kèm Full quyền lợi Hội Viên VIP 1 Năm",
+                "Chỉ xem tài liệu PDF không có buổi Coaching",
+                "Chỉ hỗ trợ khi mua thêm gói lẻ khác",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Gói Coaching 1 Năm bao gồm 2 buổi Coaching chuyên sâu mỗi tháng về xu hướng AI mới nhất cùng toàn bộ quyền lợi Hội Viên Năm (365 ngày).",
+            },
+            {
+              id: "q-coach-2",
+              question:
+                "Ngoài quyền lợi học tập & tư vấn mô hình kinh doanh, học viên Coaching còn có đặc quyền hợp tác nào nổi bật?",
+              options: [
+                "Không có quyền lợi cộng đồng hay hợp tác dự án",
+                "Giao lưu Cộng đồng Coaching, ưu tiên biết trước Chiến lược & Dự án mới và cơ hội đồng hành làm sản phẩm số chia Cổ Phần Doanh Nghiệp",
+                "Chỉ được học lại video cũ năm trước",
+                "Không được truy cập Kho Hội Viên Membership",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Học viên Coaching được đồng hành làm dự án sản phẩm số cùng hệ sinh thái, ưu tiên biết trước chiến lược mới và cơ hội chia Cổ Phần Doanh Nghiệp.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  createdAt: "2026-12-01T08:00:00.000Z",
+};
+
 export const INITIAL_COURSES: Course[] = [
   SAMPLE_MEMBERSHIP_COURSE,
+  SAMPLE_COACHING_MEMBERSHIP_COURSE,
   {
     id: "course-ohana-ai-academy",
     slug: "ohana-ai-academy-thuc-chien",

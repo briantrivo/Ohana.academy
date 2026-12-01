@@ -16,7 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLMS } from "@/context/LMSContext";
-import { getBonusMembershipDaysForCourse } from "@/lib/membership";
+import { getBonusMembershipOffer } from "@/lib/membership";
 import { formatVND } from "@/lib/video";
 import { Course } from "@/types/lms";
 
@@ -24,7 +24,8 @@ export function CourseCard({ course }: { course: Course }) {
   const { hasCourseAccess, getCourseProgress } = useLMS();
   const unlocked = hasCourseAccess(course);
   const progress = getCourseProgress(course);
-  const bonusMembershipDays = getBonusMembershipDaysForCourse(course.id);
+  const bonusOffer =
+    getBonusMembershipOffer(course.id) || getBonusMembershipOffer(course.slug);
   const totalLessons = course.chapters.reduce(
     (sum, ch) => sum + ch.lessons.length,
     0
@@ -110,10 +111,10 @@ export function CourseCard({ course }: { course: Course }) {
               {course.title}
             </h3>
           </Link>
-          {bonusMembershipDays > 0 && (
+          {bonusOffer && (
             <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/10 border border-amber-400/50 text-[11px] font-extrabold text-amber-300 tracking-wide shadow-[0_0_12px_rgba(245,158,11,0.18)]">
               <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span>TẶNG NGAY 1 THÁNG HỘI VIÊN</span>
+              <span>{bonusOffer.cardBadge}</span>
             </div>
           )}
           {(course.id === "course-ohana-ai-academy" ||
@@ -174,7 +175,7 @@ export function CourseCard({ course }: { course: Course }) {
       {/* Footer Price & CTA */}
       <div className="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
         <div>
-          {course.accessType === "membership" ? (
+          {course.accessType === "membership" && (!course.price || course.price <= 0) ? (
             <div>
               <span className="text-[18px] leading-tight font-extrabold font-display flex items-center gap-1.5">
                 <Crown className="w-4 h-4 text-amber-300 shrink-0" />
@@ -182,6 +183,23 @@ export function CourseCard({ course }: { course: Course }) {
               </span>
               <span className="block text-[11px] text-slate-400 mt-0.5">
                 Gói Hội Viên Cập Nhật
+              </span>
+            </div>
+          ) : course.accessType === "membership" && course.price > 0 ? (
+            <div>
+              {course.originalPrice && course.originalPrice > course.price && (
+                <span className="block text-xs text-slate-500 line-through">
+                  {formatVND(course.originalPrice)}
+                </span>
+              )}
+              <div className="flex items-baseline gap-1 flex-wrap">
+                <span className="text-[22px] sm:text-[24px] leading-tight font-extrabold font-display price-metallic-gold">
+                  {formatVND(course.price)}
+                </span>
+                <span className="text-xs font-bold text-amber-300">/ Năm</span>
+              </div>
+              <span className="block text-[10px] text-emerald-300 font-semibold mt-0.5">
+                Coaching 1:1 + Full VIP 1 Năm
               </span>
             </div>
           ) : course.accessType === "internal" ? (

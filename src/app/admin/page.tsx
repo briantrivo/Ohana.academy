@@ -61,6 +61,7 @@ type AdminTab =
   | "users";
 
 const OHANA_THUMBNAILS = [
+  { label: "Banner Coaching Chuyển Đổi Số", url: "/ohana/banner_coaching_chuyen_doi_so.jpg" },
   { label: "Banner Ohana AI Expert Cyber", url: "/ohana/banner_ohana_ai_expert_cyber.jpg" },
   { label: "Banner Ohana AI Academy Cyber", url: "/ohana/banner_ohana_ai_academy_cyber.jpg" },
   { label: "Banner Ohana AI Mastery", url: "/ohana/banner_ohana_ai_mastery_cyber.jpg" },

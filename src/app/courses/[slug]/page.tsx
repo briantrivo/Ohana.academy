@@ -292,9 +292,9 @@ export default function CourseDetailPage() {
                     <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/20 border border-amber-400/60 text-white text-xs sm:text-sm font-bold tracking-wide shadow-[0_0_24px_rgba(245,158,11,0.22)]">
                       <Crown className="w-5 h-5 text-amber-300 shrink-0" />
                       <span className="leading-snug">
-                        TẶNG NGAY{" "}
+                        {bonusOffer.promoPrefix}{" "}
                         <strong className="text-[1.3em] font-black text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]">
-                          1 THÁNG HỘI VIÊN ĐẦU TIÊN
+                          {bonusOffer.promoHighlight}
                         </strong>{" "}
                         {bonusOffer.promoSuffix}
                       </span>
@@ -687,7 +687,7 @@ export default function CourseDetailPage() {
                 </div>
 
                 <div className="p-6 space-y-5">
-                  {course.accessType === "membership" ? (
+                  {course.accessType === "membership" && (!course.price || course.price <= 0) ? (
                     <div>
                       <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 font-display flex items-center gap-2">
                         <Crown className="w-6 h-6 text-amber-400" />
@@ -717,18 +717,25 @@ export default function CourseDetailPage() {
                     </div>
                   ) : (
                     <div>
-                      <div className="flex items-baseline gap-3 flex-wrap">
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
                         <span className="text-[36px] sm:text-[40px] leading-none font-extrabold font-display price-metallic-gold">
                           {formatVND(course.price)}
                         </span>
+                        {course.accessType === "membership" && (
+                          <span className="text-base sm:text-lg font-extrabold text-amber-300">
+                            / Năm
+                          </span>
+                        )}
                         {course.originalPrice && course.originalPrice > course.price && (
                           <span className="text-base text-rose-400 line-through font-semibold">
                             {formatVND(course.originalPrice)}
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-emerald-400 font-semibold mt-1">
-                        ✓ Thanh toán VietQR tự động kích hoạt sau 3 giây
+                      <div className="text-xs text-emerald-400 font-semibold mt-1.5">
+                        {course.accessType === "membership"
+                          ? "✓ Kích hoạt ngay 365 ngày Hội Viên VIP + Lộ trình Coaching 1 Năm"
+                          : "✓ Thanh toán VietQR tự động kích hoạt sau 3 giây"}
                       </div>
                     </div>
                   )}
@@ -779,7 +786,7 @@ export default function CourseDetailPage() {
                         Hoặc đăng ký tài khoản mới kèm mã nhân sự nội bộ
                       </div>
                     </div>
-                  ) : course.accessType === "membership" ? (
+                  ) : course.accessType === "membership" && (!course.price || course.price <= 0) ? (
                     <Link
                       href="/membership"
                       className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:opacity-95 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg"
