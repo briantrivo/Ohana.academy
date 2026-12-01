@@ -936,6 +936,71 @@ export const INITIAL_COURSES: Course[] = [
     price: 499000,
     originalPrice: 1990000,
     thumbnail: "/ohana/banner_xay_dung_5_ai_agent_24_7.jpg",
+    introVideoUrl:
+      "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+    demoPlaylist: {
+      heading: "Video Demo Minh Họa Thực Tế — Hệ Thống 5 AI Agent 24/7",
+      subheading:
+        "Chọn trực tiếp từng Trợ Lý AI bên dưới để xem quy trình vận hành thực chiến, hoặc phát trọn bộ Playlist tự động.",
+      playlistUrl:
+        "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+      items: [
+        {
+          id: "demo-all-playlist",
+          badge: "Trọn Bộ Playlist",
+          title: "Phát Liên Tục 5 AI Agent",
+          description:
+            "Xem tuần tự toàn bộ danh sách video demo thực tế (tự động cập nhật video mới).",
+          videoUrl:
+            "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+        },
+        {
+          id: "demo-agent-1-post",
+          badge: "Trợ Lý 1 • Demo 2/5",
+          title: "AI Đăng Bài Cá Nhân Đa Kênh",
+          description:
+            "Tự động lên bài 3 ca/ngày lên Zalo & Facebook, chạy ngầm xây thương hiệu cá nhân.",
+          videoUrl:
+            "https://www.youtube.com/watch?v=DMxaH71CRdI&list=PLBgiViakV3WU",
+        },
+        {
+          id: "demo-agent-2-flow",
+          badge: "Trợ Lý 2 • Demo 3/5",
+          title: "AI Video Marketing Google Flow",
+          description:
+            "Vũ Tư AI tạo video Marketing thu hút khách hàng & xuất bản đa kênh tự động.",
+          videoUrl:
+            "https://www.youtube.com/watch?v=dbm0Ok9z2H4&list=PLBgiViakV3WU",
+        },
+        {
+          id: "demo-agent-3-lp",
+          badge: "Trợ Lý 3 • Demo 1/5",
+          title: "AI Làm Landing Page Phễu 9 Tầng",
+          description:
+            "Thiết kế trang bán hàng siêu chuyển đổi, cài 1 lần nhân bản mọi chiến dịch.",
+          videoUrl:
+            "https://www.youtube.com/watch?v=8iNdnTCmsBo&list=PLBgiViakV3WU",
+        },
+        {
+          id: "demo-agent-4-remotion",
+          badge: "Trợ Lý 4 • Video Remotion",
+          title: "AI Dựng Video Remotion",
+          description:
+            "Quảng bá chi tiết sản phẩm dịch vụ (đang cập nhật nối tiếp trong Playlist).",
+          videoUrl:
+            "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+        },
+        {
+          id: "demo-agent-5-care",
+          badge: "Trợ Lý 5 • Demo 4/5",
+          title: "AI Tin Tức & CSKH Google News",
+          description:
+            "Tự động tổng hợp tin tức, xuất poster 1080×1920 hâm nóng khách hàng Zalo & FB.",
+          videoUrl:
+            "https://www.youtube.com/watch?v=3dChy1a_QB8&list=PLBgiViakV3WU",
+        },
+      ],
+    },
     scheduleInfo:
       "Tặng trọn bộ 5 AI Agent làm việc 24/7 • Workshop Thực Hành MIỄN PHÍ mỗi tháng • Quyền lợi Affiliate 1–3 Sao (10–30%) toàn hệ thống Ohana AI Academy",
     instructor: {

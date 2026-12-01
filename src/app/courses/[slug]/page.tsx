@@ -50,6 +50,7 @@ export default function CourseDetailPage() {
   const course = db.courses.find((c) => c.slug === params.slug);
 
   const [openChapters, setOpenChapters] = useState<Record<string, boolean>>({});
+  const [activeDemoItemId, setActiveDemoItemId] = useState<string | null>(null);
   const [previewLesson, setPreviewLesson] = useState<Lesson | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
@@ -345,16 +346,108 @@ export default function CourseDetailPage() {
                 />
               )}
 
-              {course.introVideoUrl && (
-                <div className="space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-                    Video Giới Thiệu Chương Trình Đào Tạo
+              {course.demoPlaylist ? (
+                (() => {
+                  const demo = course.demoPlaylist;
+                  const activeItem =
+                    demo.items.find((it) => it.id === activeDemoItemId) ||
+                    demo.items[0];
+                  const activeVideoUrl =
+                    activeItem?.videoUrl || demo.playlistUrl;
+                  return (
+                    <div className="glow-card rounded-2xl p-4 sm:p-5 border border-cyan-500/30 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                            <PlayCircle className="w-3.5 h-3.5 text-cyan-400" />
+                            Playlist Video Minh Họa Thực Chiến
+                          </div>
+                          <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
+                            {demo.heading}
+                          </h2>
+                          {demo.subheading && (
+                            <p className="text-xs text-slate-300 leading-relaxed">
+                              {demo.subheading}
+                            </p>
+                          )}
+                        </div>
+                        <a
+                          href={demo.playlistUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-xs font-bold transition-colors"
+                        >
+                          Mở trọn Playlist YouTube
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+
+                      <VideoPlayer
+                        videoUrl={activeVideoUrl}
+                        title={`${activeItem?.title || demo.heading} — ${course.title}`}
+                      />
+
+                      {demo.items.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          {demo.items.map((item) => {
+                            const isSelected = activeItem?.id === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => setActiveDemoItemId(item.id)}
+                                className={`text-left p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
+                                  isSelected
+                                    ? "bg-cyan-500/15 border-cyan-400/70 shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                                    : "bg-slate-900/70 border-slate-800 hover:border-slate-600 hover:bg-slate-900"
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span
+                                    className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                                      isSelected
+                                        ? "bg-cyan-400/20 text-cyan-300 border border-cyan-400/40"
+                                        : "bg-slate-800 text-slate-300 border border-slate-700"
+                                    }`}
+                                  >
+                                    {item.badge}
+                                  </span>
+                                  <PlayCircle
+                                    className={`w-4 h-4 shrink-0 ${
+                                      isSelected
+                                        ? "text-cyan-300"
+                                        : "text-slate-500"
+                                    }`}
+                                  />
+                                </div>
+                                <div>
+                                  <div className="text-xs font-bold text-white leading-snug">
+                                    {item.title}
+                                  </div>
+                                  <p className="text-[11px] text-slate-400 mt-0.5 leading-snug line-clamp-2">
+                                    {item.description}
+                                  </p>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()
+              ) : (
+                course.introVideoUrl && (
+                  <div className="space-y-3">
+                    <div className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                      Video Giới Thiệu Chương Trình Đào Tạo
+                    </div>
+                    <VideoPlayer
+                      videoUrl={course.introVideoUrl}
+                      title={`Giới thiệu ${course.title}`}
+                    />
                   </div>
-                  <VideoPlayer
-                    videoUrl={course.introVideoUrl}
-                    title={`Giới thiệu ${course.title}`}
-                  />
-                </div>
+                )
               )}
 
               {course.targetAudience && course.targetAudience.length > 0 && (

@@ -34,6 +34,21 @@ export interface CourseResource {
   uploadedAt?: string;
 }
 
+export interface CourseDemoVideoItem {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  videoUrl: string;
+}
+
+export interface CourseDemoPlaylist {
+  heading: string;
+  subheading?: string;
+  playlistUrl: string;
+  items: CourseDemoVideoItem[];
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -66,6 +81,7 @@ export interface Course {
   originalPrice?: number;
   thumbnail: string;
   introVideoUrl?: string;
+  demoPlaylist?: CourseDemoPlaylist;
   scheduleInfo?: string;
   instructor: {
     name: string;

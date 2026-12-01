@@ -56,6 +56,14 @@ export async function POST(req: NextRequest) {
       price: Number(body.price || 0),
       originalPrice: body.originalPrice ? Number(body.originalPrice) : undefined,
       thumbnail: body.thumbnail || "/ohana/banner_ohana_ai_academy_cyber.jpg",
+      introVideoUrl:
+        body.introVideoUrl !== undefined
+          ? body.introVideoUrl
+          : existingCourse?.introVideoUrl,
+      demoPlaylist:
+        body.demoPlaylist !== undefined
+          ? body.demoPlaylist
+          : existingCourse?.demoPlaylist,
       instructor: body.instructor || {
         name: "Brian Võ (Võ Quốc Trí)",
         role: "Market Director — Astronixa Ohana",
