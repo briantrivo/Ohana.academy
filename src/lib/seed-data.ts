@@ -937,67 +937,67 @@ export const INITIAL_COURSES: Course[] = [
     originalPrice: 1990000,
     thumbnail: "/ohana/banner_xay_dung_5_ai_agent_24_7.jpg",
     introVideoUrl:
-      "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+      "https://www.youtube.com/watch?v=isDIvwtXXQM&list=PLTEf73vzgtqc",
     demoPlaylist: {
       heading: "Video Demo Minh Họa Thực Tế — Hệ Thống 5 AI Agent 24/7",
       subheading:
-        "Chọn trực tiếp từng Trợ Lý AI bên dưới để xem quy trình vận hành thực chiến, hoặc phát trọn bộ Playlist tự động.",
+        "Chọn trực tiếp từng Trợ Lý AI bên dưới để xem quy trình vận hành thực chiến, hoặc phát trọn bộ Playlist 5/5.",
       playlistUrl:
-        "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+        "https://www.youtube.com/watch?v=isDIvwtXXQM&list=PLTEf73vzgtqc",
       items: [
         {
           id: "demo-all-playlist",
-          badge: "Trọn Bộ Playlist",
+          badge: "Trọn Bộ Playlist (5/5)",
           title: "Phát Liên Tục 5 AI Agent",
           description:
-            "Xem tuần tự toàn bộ danh sách video demo thực tế (tự động cập nhật video mới).",
+            "Xem tuần tự trọn bộ 5 video demo quy trình AI Automation thực chiến 24/7.",
           videoUrl:
-            "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+            "https://www.youtube.com/watch?v=isDIvwtXXQM&list=PLTEf73vzgtqc",
         },
         {
           id: "demo-agent-1-post",
-          badge: "Trợ Lý 1 • Demo 2/5",
+          badge: "Trợ Lý 1 • 0:45",
           title: "AI Đăng Bài Cá Nhân Đa Kênh",
           description:
-            "Tự động lên bài 3 ca/ngày lên Zalo & Facebook, chạy ngầm xây thương hiệu cá nhân.",
+            "Tự động đăng bài 3 ca/ngày lên Zalo & Facebook, chạy ngầm xây thương hiệu cá nhân.",
           videoUrl:
-            "https://www.youtube.com/watch?v=DMxaH71CRdI&list=PLBgiViakV3WU",
+            "https://www.youtube.com/watch?v=BHXaKwenakk&list=PLTEf73vzgtqc",
         },
         {
           id: "demo-agent-2-flow",
-          badge: "Trợ Lý 2 • Demo 3/5",
+          badge: "Trợ Lý 2 • 0:49",
           title: "AI Video Marketing Google Flow",
           description:
             "Vũ Tư AI tạo video Marketing thu hút khách hàng & xuất bản đa kênh tự động.",
           videoUrl:
-            "https://www.youtube.com/watch?v=dbm0Ok9z2H4&list=PLBgiViakV3WU",
+            "https://www.youtube.com/watch?v=iC1E4ZGe0LE&list=PLTEf73vzgtqc",
         },
         {
           id: "demo-agent-3-lp",
-          badge: "Trợ Lý 3 • Demo 1/5",
+          badge: "Trợ Lý 3 • 0:50",
           title: "AI Làm Landing Page Phễu 9 Tầng",
           description:
             "Thiết kế trang bán hàng siêu chuyển đổi, cài 1 lần nhân bản mọi chiến dịch.",
           videoUrl:
-            "https://www.youtube.com/watch?v=8iNdnTCmsBo&list=PLBgiViakV3WU",
+            "https://www.youtube.com/watch?v=isDIvwtXXQM&list=PLTEf73vzgtqc",
         },
         {
           id: "demo-agent-4-remotion",
-          badge: "Trợ Lý 4 • Video Remotion",
-          title: "AI Dựng Video Remotion",
+          badge: "Trợ Lý 4 • 0:55",
+          title: "AI Dựng Video Remotion Full HD",
           description:
-            "Quảng bá chi tiết sản phẩm dịch vụ (đang cập nhật nối tiếp trong Playlist).",
+            "Biến 1 video gốc thành series Full HD 16:9 & bộ SEO YouTube quảng bá sản phẩm.",
           videoUrl:
-            "https://youtube.com/playlist?list=PLBgiViakV3WU&si=Wt-lhDdG6OHmoSoA",
+            "https://www.youtube.com/watch?v=7u_U0op0pGc&list=PLTEf73vzgtqc",
         },
         {
           id: "demo-agent-5-care",
-          badge: "Trợ Lý 5 • Demo 4/5",
+          badge: "Trợ Lý 5 • 0:47",
           title: "AI Tin Tức & CSKH Google News",
           description:
             "Tự động tổng hợp tin tức, xuất poster 1080×1920 hâm nóng khách hàng Zalo & FB.",
           videoUrl:
-            "https://www.youtube.com/watch?v=3dChy1a_QB8&list=PLBgiViakV3WU",
+            "https://www.youtube.com/watch?v=l5o9WqLNmP0&list=PLTEf73vzgtqc",
         },
       ],
     },
